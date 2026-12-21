@@ -1,0 +1,66 @@
+/* Machine-activity arc — a highlight that travels the card's border while an
+   agent is ACTUALLY working the card (amber-slow when the heartbeat is gone).
+   Queued/attached cards do NOT animate — that's the footer's named-agent chip.
+   The tone rides --kanban-tone, set inline from the column meta. Painted as an
+   overlay ring (mask keeps only the border band) so the card stays flat.
+
+   SELENA RESTYLE (2026-11-06): gold-on-dark brand. The arc's fallback tone
+   (used when no inline --kanban-tone is set) is literal brand gold — Gold
+   #DDB33F in light mode, Gold Light #F4DE8A in dark mode. The stale (no
+   heartbeat) crawl keeps the same gold instead of the old amber #fbbf24.
+   Radius stays `inherit`: the card's own corner radius is set by the card
+   component, not by this file — see the report for that limitation. */
+
+@property --kanban-arc-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* Brand gold fallback per mode. NOTE: an inline --kanban-tone (set from the
+   column meta) still wins over this fallback — inline custom properties beat
+   stylesheet rules. If a column meta still carries a non-gold tone, that tone
+   shows; the tone source lives in TS, not CSS, and cannot be overridden here
+   without touching it. */
+:root .kanban-arc {
+  --kanban-arc-gold: #DDB33F;
+}
+
+:root.dark .kanban-arc {
+  --kanban-arc-gold: #F4DE8A;
+}
+
+.kanban-arc {
+  pointer-events: none;
+  position: absolute;
+  inset: -1px; /* sit on the card's own border line */
+  border-radius: inherit;
+  padding: 1.5px; /* arc thickness */
+  background: conic-gradient(
+    from var(--kanban-arc-angle),
+    transparent 0deg,
+    var(--kanban-tone, var(--kanban-arc-gold, #DDB33F)) 55deg,
+    transparent 110deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: kanban-arc-spin 2.2s linear infinite;
+}
+
+/* Running but no heartbeat: gold crawl — still claimed, health unknown. */
+.kanban-arc--stale {
+  --kanban-tone: #DDB33F;
+  animation-duration: 6s;
+}
+
+@keyframes kanban-arc-spin {
+  to {
+    --kanban-arc-angle: 360deg;
+  }
+}

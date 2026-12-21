@@ -1,0 +1,121 @@
+--- /opt/botforge-b-web/src/lib/selena/botforge.ts	2026-11-04 13:52:33.554656358 +0000
++++ /opt/botforge-c-web/src/lib/selena/botforge.ts	2026-11-04 14:19:53.932442564 +0000
+@@ -21,7 +21,7 @@
+ //
+ // Choke point: the ONLY way web code reaches forge state is
+ // runBotforgeHelper(), which spawns the server-side helper with a
+-// CLEAN env (PATH + HERMES_HOME=<user root> + HOME=<user root>/home).
++// CLEAN env (PATH + HERMES_HOME=<user root> + HOME=<user root>/home + BOTFORGE_USERS_BASE=<users root>).
+ // No route calls any forge tool, Hermes CLI, or profile path
+ // directly. The helper path comes ONLY from the server env var
+ // BOTFORGE_USER_HELPER — never from a request, never hardcoded to a
+@@ -318,6 +318,13 @@
+ export function runBotforgeHelper(root: string, payload: Record<string, unknown>): Promise<HelperResult> {
+   const helper = process.env.BOTFORGE_USER_HELPER;
+   if (!helper) return Promise.resolve({ ok: false, error: "helper_not_configured" });
++  // WORKER C (integration with the real helper): the real helper
++  // requires (a) user_root in the stdin payload, resolved here from the
++  // server-side root argument only (never from any client value), and
++  // (b) BOTFORGE_USERS_BASE in its env (equal to BOTFORGE_USERS_ROOT,
++  // the parent of users/). The stub needed neither, so the web layer
++  // sent neither; with the real helper every op failed closed (502)
++  // until this fix. No client-supplied value reaches the helper.
+   return new Promise((resolve) => {
+     const child = execFile(
+       helper,
+@@ -329,7 +336,8 @@
+           PATH: process.env.PATH || "/usr/bin:/bin",
+           HERMES_HOME: root,
+           HOME: path.join(root, "home"),
+-          // Cast only: at runtime the env is exactly these 3 vars.
++          BOTFORGE_USERS_BASE: process.env.BOTFORGE_USERS_ROOT || "", 
++          // Cast only: at runtime the env is exactly these 4 vars (PATH, HERMES_HOME, HOME, BOTFORGE_USERS_BASE).
+           // (Node's ProcessEnv type demands NODE_ENV; adding it here
+           // would break the clean-env contract, so it is NOT added.)
+         } as unknown as NodeJS.ProcessEnv,
+@@ -343,13 +351,25 @@
+         }
+         try {
+           const parsed = JSON.parse(String(stdout).trim().split("\n").pop() || "{}") as HelperResult;
+-          resolve(parsed && typeof parsed === "object" ? parsed : { ok: false, error: "helper_bad_output" });
++          if (!parsed || typeof parsed !== "object") { resolve({ ok: false, error: "helper_bad_output" }); return; }
++          // WORKER C: the real helper wraps results as
++          // {ok, data: {...}} while the stub returned them flat.
++          // Unwrap one level so routes keep reading helper.bot_id /
++          // helper.template / helper.result. Error responses have no
++          // data field and pass through unchanged (including the real
++          // helper's "not found" string, which the delete route treats
++          // as idempotent alongside the stub spelling "not_found").
++          if (parsed.ok && parsed.data && typeof parsed.data === "object") {
++            resolve({ ...(parsed.data as Record<string, unknown>), ok: true });
++          } else {
++            resolve(parsed);
++          }
+         } catch {
+           resolve({ ok: false, error: "helper_bad_output" });
+         }
+       },
+     );
+-    child.stdin?.end(JSON.stringify(payload));
++    child.stdin?.end(JSON.stringify({ ...payload, user_root: root }));
+   });
+ }
+ 
+--- /opt/botforge-b-web/src/app/selena/api/botforge/route.ts	2026-11-04 13:51:24.354901356 +0000
++++ /opt/botforge-c-web/src/app/selena/api/botforge/route.ts	2026-11-04 14:10:08.106567716 +0000
+@@ -65,6 +65,10 @@
+       bot_id: agentId,
+       display_name: displayName,
+       persona,
++      // WORKER C: the real helper stores persona text only via soul_md
++      // (it ignores a bare "persona" field); without this the created
++      // profile kept the template SOUL while the DB held the persona.
++      soul_md: persona,
+       routines: Array.isArray(body.routines) ? body.routines : [],
+       explicit_fast_schedule: body.explicitFastSchedule === true,
+     });
+--- /opt/botforge-b-web/src/app/selena/api/botforge/[agentId]/route.ts	2026-11-04 13:51:24.356110235 +0000
++++ /opt/botforge-c-web/src/app/selena/api/botforge/[agentId]/route.ts	2026-11-04 14:10:08.106981439 +0000
+@@ -74,6 +74,8 @@
+   try {
+     const helper = await runBotforgeHelper(root, {
+       op: "update", bot_id: agentId, display_name: displayName, persona,
++      // WORKER C: same soul_md mapping as create (see create route).
++      soul_md: persona,
+       routines: Array.isArray(body.routines) ? body.routines : undefined,
+       explicit_fast_schedule: body.explicitFastSchedule === true,
+     });
+@@ -109,7 +111,10 @@
+     const helper = await runBotforgeHelper(root, { op: "delete", bot_id: agentId });
+     // "not_found" inside the owner's own root is idempotent: the
+     // profile is already gone, so the registry row may be removed.
+-    if (!helper.ok && helper.error !== "not_found") {
++    // WORKER C: the real helper spells the missing-profile error
++    // "not found"; the stub spelled it "not_found". Both mean the
++    // profile is already gone, so both are idempotent here.
++    if (!helper.ok && helper.error !== "not_found" && helper.error !== "not found") {
+       return NextResponse.json({ error: { code: 502, message: "فشل حذف ملف البوت" } }, { status: 502 });
+     }
+     if (row.selenaBotId) {
+--- /opt/botforge-b-web/src/app/selena/api/botforge/[agentId]/ask/route.ts	2026-11-04 13:51:24.357310989 +0000
++++ /opt/botforge-c-web/src/app/selena/api/botforge/[agentId]/ask/route.ts	2026-11-04 14:10:08.107161028 +0000
+@@ -45,9 +45,18 @@
+     return NextResponse.json({ error: { code: 429, message: "يوجد تشغيلان جاريان بالفعل لهذا المستخدم" } }, { status: 429 });
+   }
+   try {
++    // WORKER C: the real helper ask is a READ-ONLY tool run
++    // (cron list under the Bot profile); it returns result, never a
++    // model reply, and the user text is deliberately NOT forwarded as
++    // a "prompt" (the helper refuses prompts rather than fabricating
++    // a model turn). reply here is that tool output, labelled below.
+     const helper = await runBotforgeHelper(resolved.root, { op: "ask", bot_id: agentId, text });
+     if (!helper.ok) return NextResponse.json({ error: { code: 502, message: "فشل تنفيذ سؤال البوت" } }, { status: 502 });
+-    return NextResponse.json({ agentId, status: "done", reply: typeof helper.reply === "string" ? helper.reply : "" });
++    const reply = typeof helper.reply === "string" ? helper.reply
++      : typeof helper.result === "string" ? helper.result : "";
++    return NextResponse.json({ agentId, status: "done", reply,
++      tool: typeof helper.tool === "string" ? helper.tool : null,
++      readOnly: true, modelTurn: false });
+   } finally {
+     releaseRun(a.uid);
+   }

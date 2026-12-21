@@ -1,0 +1,36 @@
+/* Selena theme — minimal non-token overrides.
+   ONLY the two things design tokens cannot express in this app. Each rule
+   is reviewed below; this file contains NO display / overflow / animation /
+   transition / height / width / margin / padding / position rules and NO
+   !important. Nothing here hides, moves, or stops any element.
+
+   Rule 1 — body font face.
+   WHY A RULE AT ALL: the body face comes from var(--dt-font-sans), which
+   themes/context.tsx applyTheme() paints INLINE on <html> from the Selena
+   preset's SYSTEM_SANS stack. An inline custom property beats any
+   stylesheet variable redefinition, so no --var can change the body face.
+   This single inherited-face rule is the only non-!important path, and it
+   changes nothing but the typeface: elements with an explicit face
+   (font-sans utilities via --font-sans, CJK stacks, .wordmark, code/mono)
+   keep theirs; everything else inherits Inter / IBM Plex Sans Arabic.
+   The stack after the two brand faces is the preset's own system stack,
+   so emoji/CJK/missing-glyph fallback is unchanged. */
+
+body {
+  font-family: 'Inter', 'IBM Plex Sans Arabic', 'Segoe WPC', 'Segoe UI', -apple-system, BlinkMacSystemFont,
+    'SF Pro Text', 'SF Pro Display', system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji', emoji;
+}
+
+/* Rule 2 — wordmark face.
+   WHY: the brand wordmark is SELENA in IBM Plex Sans Bold with wide luxury
+   tracking (selena-brand-identity.md). The live .wordmark renders in the
+   'Collapse' display face. Only the face and the tracking change; size,
+   position, colour (gold via text-midground) and the .fit-text container
+   sizing are untouched, so the fitted lettering still fills the same width. */
+
+.wordmark {
+  font-family: 'IBM Plex Sans Arabic', 'Inter', 'Segoe WPC', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}

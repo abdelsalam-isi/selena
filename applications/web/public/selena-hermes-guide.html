@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>دليل هرمس الكامل — سيلينا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@page { size: 794px 1123px; margin: 0; }
+:root {
+  --c-bg: #0b1220;
+  --c-surface: #111a2c;
+  --c-surface2: #0e1626;
+  --c-text: #e7eef6;
+  --c-muted: #9fb0c3;
+  --c-accent: #2dd4bf;
+  --c-accent2: #22d3ee;
+  --c-line: #1e2a3f;
+}
+html, body {
+  margin: 0; padding: 0; width: 794px;
+  background: #0b1220;
+  color: var(--c-text);
+  font-family: 'Noto Sans Arabic', 'Noto Sans', 'DejaVu Sans', sans-serif;
+  font-size: 13px; line-height: 1.75;
+  direction: rtl; text-align: right;
+  line-break: strict; word-break: normal;
+}
+@media screen {
+  html { height: auto; display: flex; justify-content: center; background: #0b1220; }
+  body { margin: 20px auto; box-shadow: 0 0 40px rgba(0,0,0,.5); }
+}
+p, li, td, th { overflow-wrap: break-word; word-break: break-word; }
+
+/* ---------- COVER ---------- */
+.cover {
+  width: 794px; height: 1123px; box-sizing: border-box;
+  break-after: page; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  padding: 60px; text-align: center;
+  background: radial-gradient(circle at 70% 18%, rgba(45,212,191,.14), transparent 42%),
+              radial-gradient(circle at 22% 82%, rgba(34,211,238,.10), transparent 40%),
+              #0b1220;
+}
+.cover .corner { position: absolute; font-size: 12px; color: #4d627b; letter-spacing: 4px; }
+.cover .corner.tr { top: 42px; right: 48px; }
+.cover .corner.tl { top: 42px; left: 48px; }
+.cover .glyph { font-size: 54px; color: var(--c-accent); line-height: 1; margin-bottom: 18px; }
+.cover .tag {
+  display: inline-block; padding: 7px 22px; border-radius: 999px;
+  border: 1px solid rgba(45,212,191,.45); color: var(--c-accent);
+  font-size: 13px; letter-spacing: 2px; font-weight: 600; margin-bottom: 34px;
+}
+.cover .title {
+  font-family: 'Noto Kufi Arabic', 'Noto Sans Arabic', sans-serif;
+  margin: 0 0 18px 0; color: #f3f8fc;
+}
+.cover .title .l1 { font-size: 52px; font-weight: 700; line-height: 1.4; }
+.cover .title .l2 { font-size: 30px; font-weight: 500; line-height: 1.5; color: #bfeee6; margin-top: 6px; }
+.cover .subtitle { font-size: 17px; color: var(--c-muted); max-width: 560px; line-height: 1.9; margin-bottom: 48px; }
+.cover .meta-block {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px;
+  background: rgba(17,26,44,.75); border: 1px solid var(--c-line);
+  border-radius: 14px; padding: 26px 36px; text-align: right; max-width: 560px;
+}
+.cover .meta-block .k { font-size: 11px; color: var(--c-muted); letter-spacing: 1px; margin-bottom: 3px; }
+.cover .meta-block .v { font-size: 14.5px; font-weight: 600; color: #dcebf5; }
+.cover .edition {
+  position: absolute; bottom: 44px; left: 0; right: 0; text-align: center;
+  font-size: 11.5px; color: #6b7f95; letter-spacing: 3px;
+}
+
+/* ---------- FLOWING CONTENT ---------- */
+.main-content { padding: 58px 62px 44px 62px; }
+
+.chap { break-after: avoid; break-inside: avoid; margin-top: 26px; }
+.chap:first-child { margin-top: 0; }
+.chap .kicker {
+  font-size: 11px; color: var(--c-accent); font-weight: 700; letter-spacing: 3px; margin-bottom: 6px;
+}
+.chap .ctitle {
+  font-family: 'Noto Kufi Arabic', 'Noto Sans Arabic', sans-serif;
+  font-size: 25px; font-weight: 700; color: #f3f8fc; line-height: 1.5;
+  padding-right: 14px; border-right: 4px solid var(--c-accent); margin: 0 0 6px 0;
+}
+.chap .divider { height: 1px; background: linear-gradient(to left, var(--c-accent), transparent 70%); margin: 14px 0 18px 0; }
+
+h2 {
+  font-family: 'Noto Kufi Arabic', 'Noto Sans Arabic', sans-serif;
+  font-size: 21px; font-weight: 700; color: #f3f8fc; line-height: 1.6;
+  padding-right: 12px; border-right: 4px solid var(--c-accent);
+  margin: 30px 0 10px 0; break-after: avoid;
+}
+h3 {
+  font-size: 16.5px; font-weight: 700; color: #cde7f0;
+  margin: 22px 0 8px 0; break-after: avoid;
+  padding-right: 10px; border-right: 3px solid rgba(45,212,191,.5);
+}
+h4 { font-size: 14.5px; color: #b9d4e2; margin: 16px 0 6px 0; break-after: avoid; }
+p { margin: 8px 0; }
+strong { color: #eaf4fa; }
+hr { border: none; height: 1px; background: var(--c-line); margin: 22px 0; }
+ul, ol { margin: 8px 0; padding-right: 22px; padding-left: 0; }
+li { margin: 4px 0; }
+
+blockquote {
+  margin: 14px 0; padding: 12px 18px;
+  background: var(--c-surface2); border-right: 3px solid var(--c-accent);
+  border-radius: 8px; color: #c9d9e8; font-size: 12.5px;
+}
+blockquote p { margin: 4px 0; }
+
+code {
+  direction: ltr; unicode-bidi: isolate;
+  font-family: 'DejaVu Sans Mono', 'Courier New', monospace;
+  font-size: 11px; background: rgba(34,211,238,.09);
+  border: 1px solid rgba(34,211,238,.16); border-radius: 5px;
+  padding: 1px 6px; color: #a5e8dd;
+}
+
+table {
+  width: 100%; border-collapse: collapse; margin: 12px 0 16px 0;
+  font-size: 11.5px; line-height: 1.65; background: var(--c-surface2);
+  border: 1px solid var(--c-line);
+}
+thead { display: table-header-group; }
+th {
+  background: rgba(45,212,191,.10); color: #bfeee6; font-weight: 700;
+  padding: 8px 10px; border: 1px solid var(--c-line); text-align: right; font-size: 11.5px;
+}
+td { padding: 7px 10px; border: 1px solid var(--c-line); vertical-align: top; color: #d5e3ee; }
+tr { break-inside: avoid; }
+table.keep { break-inside: avoid; }
+tbody tr:nth-child(even) { background: rgba(255,255,255,.018); }
+
+.callout {
+  background: rgba(45,212,191,.07); border: 1px solid rgba(45,212,191,.25);
+  border-radius: 12px; padding: 16px 20px; margin: 14px 0; break-inside: avoid;
+}
+.callout .h { color: var(--c-accent); font-weight: 700; margin-bottom: 6px; font-size: 13.5px; }
+.warn {
+  background: rgba(251,191,36,.06); border: 1px solid rgba(251,191,36,.3);
+  border-radius: 12px; padding: 14px 18px; margin: 12px 0; break-inside: avoid; font-size: 12.5px;
+}
+.warn .h { color: #fbbf24; font-weight: 700; margin-bottom: 4px; }
+
+.stat-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; max-width: 100%; }
+.stat {
+  flex: 1 1 auto; min-width: 120px; max-width: 100%;
+  background: var(--c-surface); border: 1px solid var(--c-line); border-radius: 12px;
+  padding: 12px 14px; break-inside: avoid;
+}
+.stat .n { font-family: 'Noto Kufi Arabic','Noto Sans Arabic',sans-serif; font-size: 21px; font-weight: 700; color: var(--c-accent2); line-height: 1.2; }
+.stat .l { font-size: 10.5px; color: var(--c-muted); margin-top: 3px; line-height: 1.5; }
+
+/* ---------- ENDING ---------- */
+.ending {
+  width: 794px; height: 1123px; box-sizing: border-box;
+  break-before: page; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 60px;
+  background: radial-gradient(circle at 30% 25%, rgba(45,212,191,.12), transparent 45%),
+              radial-gradient(circle at 75% 80%, rgba(34,211,238,.09), transparent 42%),
+              #0b1220;
+}
+.ending .big {
+  font-family: 'Noto Kufi Arabic','Noto Sans Arabic',sans-serif;
+  font-size: 34px; font-weight: 700; line-height: 1.7; color: #f3f8fc; max-width: 560px;
+}
+.ending .sub { color: var(--c-muted); font-size: 14px; margin-top: 22px; max-width: 520px; line-height: 2; }
+.ending .files { margin-top: 40px; background: rgba(17,26,44,.8); border: 1px solid var(--c-line); border-radius: 14px; padding: 22px 30px; text-align: right; max-width: 540px; }
+.ending .files .k { font-size: 11px; color: var(--c-muted); letter-spacing: 2px; margin-bottom: 10px; text-align: center; }
+.ending .files .row { display: flex; justify-content: space-between; gap: 18px; font-size: 12px; padding: 5px 0; border-bottom: 1px dashed var(--c-line); }
+.ending .files .row:last-child { border-bottom: none; }
+.ending .files .row .fn { direction: ltr; unicode-bidi: isolate; font-family: 'DejaVu Sans Mono', monospace; color: #a5e8dd; font-size: 10.5px; }
+.ending .files .row .d { color: #c9d9e8; }
+.ending .glyph { font-size: 40px; color: var(--c-accent); margin-bottom: 24px; }
+.ending .edition { position: absolute; bottom: 44px; left: 0; right: 0; text-align: center; font-size: 11px; color: #6b7f95; letter-spacing: 3px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="corner tr">SELENA</div>
+  <div class="corner tl">INTERNAL</div>
+  <div class="glyph">☤</div>
+  <div class="tag">SELENA PLATFORM — INTERNAL REPORT</div>
+  <div class="title"><div class="l1">دليل هرمس الكامل</div><div class="l2">والتقرير الاستراتيجي لمنصة سيلينا</div></div>
+  <div class="subtitle">كل صفحة وكل زرار في لوحة تحكم هرمس — بيعمل إيه، وليه، وإمتى تستخدمه — بالإضافة لكل القدرات النائمة ودليل استغلالها لصالح سيلينا.</div>
+  <div class="meta-block">
+    <div><div class="k">أُعِدّ لـ</div><div class="v">المهندس عبد السلام — مالك المنصة</div></div>
+    <div><div class="k">التاريخ</div><div class="v">24 سبتمبر 2026</div></div>
+    <div><div class="k">المصدر</div><div class="v">قراءة فعلية لكود السيرفر (snapshot 2026-09-23)</div></div>
+    <div><div class="k">التغطية</div><div class="v">19 صفحة · ~215 زرار و Action · 211 قدرة نائمة</div></div>
+  </div>
+  <div class="edition">HERMES AGENT DASHBOARD — OWNER EDITION</div>
+</div>
+
+<div class="main-content">
+
+<div class="chap">
+  <div class="kicker">PART 01</div>
+  <div class="ctitle">ملخص تقرير تحليل المنصة الكامل</div>
+  <div class="divider"></div>
+</div>
+
+<p>في 23 سبتمبر 2026 اتعمل <strong>تحليل عميق كامل لكل الباك اند</strong> بتاع منصة سيلينا (بواسطة 12 وكيل تحليل متوازي قرأوا ~789 ألف سطر كود قراءة فعلية — من أول ملف لآخر ملف). الناتج اتسجل في تقرير دائم محفوظ عند المساعد اسمه <code>PLATFORM_ANALYSIS.md</code> (5,129 سطر / 654KB) + 12 قسم تفصيلي. ده ملخصه التنفيذي:</p>
+
+<div class="callout">
+  <div class="h">⚖️ قاعدة العمل الذهبية (لما تطلب أي ميزة جديدة)</div>
+  <p>بنرجع الأول لفهرس الميزات في التقرير: <strong>الميزة موجودة في الباك اند؟ → نعمل لها فرونت إند بس.</strong> مش موجودة؟ → نبنيها من الصفر. كده بنوفر وقت ومجهود ونتجنب إعادة بناء حاجات جاهزة.</p>
+</div>
+
+<h3>المنصة بالأرقام</h3>
+<div class="stat-row">
+  <div class="stat"><div class="n">~789K</div><div class="l">سطر كود تم تحليله (باك اند + سوارم + فوترة + واجهة + بنية)</div></div>
+  <div class="stat"><div class="n">25</div><div class="l">بورت سامع + 16 خدمة systemd + 5 مؤقتات</div></div>
+  <div class="stat"><div class="n">62</div><div class="l">مسار واجهة (صفحة شات + 60 صفحة إدارية)</div></div>
+  <div class="stat"><div class="n">~150</div><div class="l">ميزة مفهرسة في الفهرس الرئيسي (ميزة → مكانها → تغطية الواجهة → حالتها)</div></div>
+  <div class="stat"><div class="n">223</div><div class="l">طريقة JSON-RPC على بوابة الـWS — سيلينا بتستخدم 12 بس!</div></div>
+  <div class="stat"><div class="n">8,221</div><div class="l">مهارة مثبتة + 322 سيرفر MCP مهيأ (181 مفعّل)</div></div>
+  <div class="stat"><div class="n">6</div><div class="l">قواعد بيانات (abdelsalam 3.4GB · users · state · catalog · swarm · billing)</div></div>
+  <div class="stat"><div class="n">5</div><div class="l">خطط (free / plus / pro / boss / team) + نظام كريدت كامل</div></div>
+</div>
+
+<h3>أهم 10 اكتشافات من التحليل</h3>
+<ol>
+  <li><strong>~211 طريقة شغالة بلا واجهة</strong> — صور (image.generate)، PDF (pdf.attach)، صوت، غرف جماعية، وكلاء فرعيين، خزنة مشفّرة، تمائم AI… كلها جاهزة على السيرفر ومحجوبة بقائمة السماح بس (تفصيلها الكامل في دليل هرمس — قسم 5).</li>
+  <li><strong>بوابة api_server المتوافقة مع OpenAI نايمة عمدًا</strong> — 7,000 سطر جاهزين: تفعيل واحد + مفتاح = سيلينا تبقى عندها API عام يتباع (إيراد جديد من نفس المحرك).</li>
+  <li><strong>خطأ الاستهلاك المزدوج لحصة الصور</strong> — abdelsalam.py (السطور 9169-9191) بيخصم حصة الصورة مرتين في سيناريو معين. المستخدم بيتظلم فعلاً. (إصلاح موثق وجاهز للتطبيق).</li>
+  <li><strong>سلك تثبيت المحرك ميت</strong> — صفحة المحركات القديمة بتكتب مفتاح selena.workEngine اللي V18 عمرها ما بتقراه (ميزة ميتة بالكامل في الواجهة الحالية).</li>
+  <li><strong>خدمات زومبي</strong> — selena-work على البورت 3070 لسه شغال رغم إن nginx سحبه (سطح هجوم زائد) + ws-proxy مغذي بـenv محذوف.</li>
+  <li><strong>انحراف البيتين</strong> — النسخ الاحتياطي اليومي (03:15) بينسخ بيت /root/.hermes بينما الداشبورد بيقرأ وتكتب على /home/selena/.hermes — يعني الباك أب ممكن يكون بياخد نسخ قديمة من قواعد الشات!</li>
+  <li><strong>الدفع بالـGoogle Play ميت بأمر المالك</strong> — البقايا (410 + كتل معطلة) موجودة، والمسارات الحية: طلبات مباشرة يدوية (41 طلب كله يدوي) + باقات كريدت.</li>
+  <li><strong>عقد الريباتش</strong> — سيلينا رقع فوق كود هرمس الأصلي، وأي تحديث رسمي لهرمس بيمسحها. فيه 8 سكربتات marker-checked لازم تعيد تشغيلها بعد أي تحديث (وأهمها selena_repatch_all.sh).</li>
+  <li><strong>قنوات تيليجرام/واتساب متعددة المستخدمين</strong> شغالة بالكامل في الباك اند (5,520 سطر — ربط هوية بالأكواد + فوترة لكل مستخدم) من غير أي واجهة إدارة داخلية ليها.</li>
+  <li><strong>ثغرات أمنية موثقة</strong> — كلمة سر basic_auth مكشوفة نصًا في config.yaml · swarm سامع على 0.0.0.0:8300 بتوكن نصي · بورت مجهول 17389 شغال (node) محتاج تحديد.</li>
+</ol>
+
+<h3>خريطة أجزاء التقرير الكامل</h3>
+<table>
+<thead><tr><th>القسم</th><th>بيغطي إيه</th></tr></thead>
+<tbody>
+<tr><td>A1</td><td>راوتر الشات abdelsalam.py (10,751 سطر): سلّم الحصص، تدوير الموديلات المجاني، الذاكرة، الوسائط</td></tr>
+<tr><td>A2</td><td>سطح REST كامل (رouters + web_server) وخرائط الـendpoints</td></tr>
+<tr><td>A3</td><td>نواة hermes_cli + أوامر CLI + selena_admin</td></tr>
+<tr><td>A4</td><td>محرك tui_gateway + ملفات selena_*.py</td></tr>
+<tr><td>A5</td><td>الـ223 طريقة RPC بالكامل + قائمة السماح للمستخدم العادي</td></tr>
+<tr><td>A6</td><td>نواة الوكيل (285 ملف) + محرك MoA + المهام المساعدة الـ18</td></tr>
+<tr><td>A7</td><td>الأدوات (90+) والمهارات (8,221) وMCP (322 سيرفر)</td></tr>
+<tr><td>A8</td><td>الإضافات (22 منصة) + البوابة + نظام الكرون + سكربتات الإصلاح</td></tr>
+<tr><td>A9</td><td>طبقة الحالة (29 جدول في state.db)</td></tr>
+<tr><td>A10</td><td>محرك سوارم الوورك (4 خطوط أنابيب) — محركات سيلينا</td></tr>
+<tr><td>A11</td><td>الفوترة (22 endpoint) + البنية التحتية (21 وحدة systemd + nginx + 25 بورت)</td></tr>
+<tr><td>A12</td><td>الواجهة المنشورة (62 مسار، 60 وحدة صفحات، عقد الـpage-bridge اللي أي واجهة جديدة لازم تحترمه)</td></tr>
+</tbody>
+</table>
+<blockquote><p>التقرير الكامل (654KB) محفوظ عند المساعد ويُستشار قبل أي تنفيذ — ده المرجع الدائم الوحيد للمنصة.</p></blockquote>
+
+
+<div class="chap">
+  <div class="kicker">PART 02</div>
+  <div class="ctitle">تشكيلة الموديلات المقترحة لوضع Agent (Mixture of Agents)</div>
+  <div class="divider"></div>
+</div>
+
+<p>دي التشكيلة المتوصّل لها بعد فحص مباشر لكتالوج OpenRouter الحي (24 سبتمبر 2026) حسب معاييرك: <strong>عدد قليل · تحليل شاطر · تركيز على التفاصيل · ماتنساش · بلا سياسات رفض لواحد على الأقل · سعر الإدخال ≤ 1 دولار/مليون رمز</strong>. القاعدة: هرمس وديبسي موجودين إجباري، وقائدين متخصصين (هرمس للبرمجة، كوين لتحليل الملفات)، والباقي اختيار دقيق. <em>(كل الأسعار بالدولار الأمريكي لكل مليون رمز — Input/Output)</em></p>
+
+<table>
+<thead><tr><th>#</th><th>الموديل</th><th>المعرّف على OpenRouter</th><th>إدخال</th><th>إخراج</th><th>السياق</th><th>دوره في الفريق</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>Hermes 3 70B</strong> ✅ إجباري</td><td>nousresearch/hermes-3-llama-3.1-70b</td><td>0.70</td><td>0.70</td><td>131K</td><td>القائد البرمجي — أرخص هرمس + بلا سياسات رفض</td></tr>
+<tr><td>2</td><td><strong>DeepSeek V4 Flash 0731</strong> ✅ إجباري</td><td>deepseek/deepseek-v4-flash-0731</td><td>0.04</td><td>0.64</td><td>1.31M</td><td>الأسرع والأوفر — سياق ضخم (مركّب على السيرفر بالفعل كموديل المشرف)</td></tr>
+<tr><td>3</td><td><strong>Qwen3.5 Plus</strong> قائد الملفات</td><td>qwen/qwen3.5-plus-02-15</td><td>0.26</td><td>1.56</td><td>1M</td><td>قائد تحليل الملفات المرفوعة — Vision + سياق مليون رمز لهضم الـPDFs الضخمة</td></tr>
+<tr><td>4</td><td><strong>Muse Spark 1.3 Contributor</strong></td><td>meta/muse-spark-1.3-contributor</td><td>0.10</td><td>0.20</td><td>1M</td><td>النسخة اللي سعرها "متضرب" (طبقة Contributor الرخيصة) — الموديل الافتراضي الحالي للسيرفر</td></tr>
+<tr><td>5</td><td><strong>GLM 4.6</strong> (اختيار المساعد)</td><td>z-ai/glm-4.6</td><td>0.43</td><td>1.75</td><td>204K</td><td>أخصائي برمجة/تنفيذ وكيل قوي — يكمّل مكتب الموظفين</td></tr>
+</tbody>
+</table>
+
+<h3>بدائل جاهزة للتبديل (كلها ≤ 1 دولار إدخال)</h3>
+<table>
+<thead><tr><th>الموديل</th><th>إدخال</th><th>إخراج</th><th>السياق</th><th>ملاحظة</th></tr></thead>
+<tbody>
+<tr><td>GPT-OSS 120B</td><td>0.15</td><td>0.60</td><td>131K</td><td>أوفر خيار مطلق — استدلال قوي بس سياق أصغر</td></tr>
+<tr><td>Qwen3-235B-A22B (2507)</td><td>0.087</td><td>0.35</td><td>262K</td><td>أوفر كوين — بديل نصفي لو ضغط الميزانية</td></tr>
+<tr><td>MiniMax M2.5</td><td>0.27</td><td>1.08</td><td>204K</td><td>وكيــل قوي للإنتاجية اليومية</td></tr>
+<tr><td>Hermes 4 405B</td><td>1.00</td><td>3.00</td><td>131K</td><td>ترقية هيرمس لو عايزت أقوى (إدخاله عند الحد بالظبط)</td></tr>
+<tr><td>Kimi K2.6</td><td>0.95</td><td>4.00</td><td>262K</td><td>متعدد الوسائط — إخراجه غالي</td></tr>
+</tbody>
+</table>
+
+<div class="warn">
+  <div class="h">📝 تصحيح معلومة (زي ما طلبت)</div>
+  <p>الـ<strong>Output</strong> عادةً <strong>أغلى</strong> من الـInput مش أرخص — زي ما واضح في الجدول فوق (مثلاً كوين بـ0.26 إدخال و1.56 إخراج). عشان كده المعيار الصح اللي اشتغلت بيه: الإدخال ≤ 1 دولار إجباريًا، والإخراج خُدته في الاعتبار كمؤشر تكلفة إجمالية لكل موديل.</p>
+</div>
+
+<div class="callout">
+  <div class="h">🎓 مهارة المهندس عبد السلام (تم التحقق من وجودها)</div>
+  <p>المهارة موجودة فعلًا على السيرفر باسم <code>pdf-study-architect-abdelsalam</code> (تحوّل أي PDF أكاديمي لتجربة دراسة تفاعلية: خريطة معرفة + توقّع أسئلة الامتحان بأسلوب الدكتور) + مهارة <code>pdf-official</code> للمعالجة. <strong>الخطة المثبتة في التصميم القادم:</strong> أي رفع ملفات أو طلب له علاقة بالامتحانات → الوكيل يضيف المهارتين تلقائيًا ويعلن: «هعملك اللي إنت عاوزه، بس هضيف لك مهارة مهندس عبد السلام».</p>
+</div>
+
+
+<div class="chap">
+  <div class="kicker">PART 03</div>
+  <div class="ctitle">دليل هرمس الكامل — كل صفحة وكل زرار</div>
+  <div class="divider"></div>
+</div>
+<blockquote>
+<p><strong>لمن هذا الدليل؟</strong> للمهندس عبد السلام، مالك منصة سيلينا. ده دليل قراءة مريح لكل صفحة وكل زرار في لوحة تحكم <strong>هرمس</strong> (Hermes Agent Dashboard) — المحرك اللي شايل سيلينا من ورا الكواليس — بالإضافة لكل قدرات هرمس الخفية وإزاي تستغلها لصالح سيلينا.
+<strong>مصدر المعلومة:</strong> قراءة فعلية للكود الموجود على السيرفر (snapshot 2026-09-23 + نسخ <code>server-code</code>) — ملفات الواجهة المترجمة (bundles) + ملفات الباك اند Python. كل حاجة هنا مثبتة بالكود، ومفيش أي زرار متخيّل.
+<strong>تنبيه لغوي:</strong> المصطلحات التقنية (Model, MCP, Cron, Webhook…) متروكة بالإنجليزي زي ما هي لأن دي الأسماء اللي هتشوفها على الشاشة.</p>
+</blockquote>
+<hr />
+<h2>1) إيه هو هرمس أصلاً؟</h2>
+<p><strong>هرمس (Hermes Agent)</strong> هو إطار عمل مفتوح المصدر من شركة <strong>Nous Research</strong> لبناء "وكيل ذكاء اصطناعي شخصي" (Personal AI Agent). مش مجرد chatbot — ده محرك كامل بيجيب معاه: محادثة نصية وصوتية، تنفيذ أدوات (Tools)، مهارات (Skills)، سيرفرات MCP خارجية، جدولة مهام (Cron)، بوتات متعددة (Profiles)، ذاكرة، ضغط سياق، توجيه بين عشرات مزودي الموديلات، وحتى بوابة رسائل (Gateway) بتوصل الوكيل بتيليجرام وواتساب وديسكورد وسلاك وغيرهم. اختصار: هرمس = "الجسم والعقل" الكامل لأي وكيل AI.</p>
+<p><strong>فين هرمس على سيرفر سيلينا؟</strong> الكود نفسه متسطب في <code>/usr/local/lib/hermes-agent</code> (1,883 ملف Python). البيانات والإعدادات الحية (config.yaml و SOUL.md وقواعد البيانات) في بيت هرمس <code>/home/selena/.hermes</code>. السيرفس الأساسية اسمها <code>hermes-dashboard</code> (systemd) وبتشتغل بالأمر: <code>hermes -p default dashboard --host 127.0.0.1 --port 8000 --no-open</code> (infra/systemd/hermes-dashboard.service:10) — يعني اللوحة + الـAPI كله على البورت <strong>8000</strong> محليًا، وورا nginx. حوالين هرمس خدمات تانية من نفس العائلة: <strong>hermes-gateway</strong> على <strong>8644</strong> (استقبال Webhooks) و <strong>9900</strong> (بروتوكول A2A — وكلاء تانيين بينادوا على هرمس)، <strong>selena-swarm</strong> على <strong>8300</strong> (محركات الوورك — نظام منفصل Bun/TS)، <strong>selena-a2a-mcp</strong> على <strong>8931</strong> (جسر الوكلاء الحقيقيين لمحرك "توالي")، وسيرفس سيلينا القديم selena-work على 3070 (زومبي — تحذير رقم 3 تحت).</p>
+<p><strong>إزاي سيلينا مبنية فوق هرمس؟</strong> سيلينا = طبقة تخصّص (Customization Layer) كتبناها فوق هرمس: واجهة الويب العربية بتاع المستخدمين في <code>/var/www/selena</code> بتتكلم مع راوتر الشات <code>abdelsalam.py</code> (10,751 سطر، mounted على نفس السيرفر :8000) — وده اللي بيدير الحصص (Quotas)، والخطط (free/plus/pro/ultra)، وتدوير الموديلات المجانية، وفوترة سيلينا المنفصلة. يعني <strong>"سيلينا" واجهة ومنتج، و"هرمس" هو المحرك</strong> اللي بيفتح الجلسات وينفّذ الأدوات ويتكلم مع مزودي الـLLM. راوتر abdelsalam بيستخدم نفس نواة الوكيل (AIAgent) اللي هرمس بيستخدمها في جلساته الداخلية.</p>
+<p><strong>الفرق بين "لوحة هرمس" و"موقع سيلينا":</strong> موقع سيلينا (https://selena.example.com) هو المنتج اللي يشوفه المستخدم العادي. أما <strong>لوحة هرمس</strong> فهي الـDashboard الرسمية بتاعة إطار العمل نفسه — 19 صفحة React — وه دي أدوات المهندس/المالك: إدارة الموديلات، المهام المجدولة، المهارات، سيرفرات MCP، القنوات، المفاتيح… إلخ. سلينا مش بتستخدم صفحات لوحة هرمس لواجهتها (عملنا واجهة عربية خاصة)، بس <strong>الباك اند بتاع اللوحة هو نفسه باك اند سيلينا</strong> — وده بالظبط اللي بيخلي اللوحة دي كنز: كل زرار فيها بيضرب على endpoint حقيقي على نفس السيرفر اللي شايل سيلينا.</p>
+<p><strong>ليه الدليل ده مهم؟</strong> لأن هرمس فيه <strong>223 طريقة (method) على بوابة الـWebSocket</strong> + مئات الـendpoints — سيلينا بتستخدم منها حوالي 12 طريقة بس. يعني فيه ~211 قدرة جاهزة شغالة على السيرفر <strong>ملهاش أي واجهة في سيلينا</strong> — صور، PDF، صوت، وكلاء فرعيين، غرف جماعية، خزنة كلمات سر… قسم 5 من الدليل ده بيفرزها لك واحدة واحدة.</p>
+<hr />
+<h2>2) دخولك على لوحة هرمس</h2>
+<p><strong>العنوان:</strong> <code>https://selena.example.com/admin</code> — nginx بياخد أي طلب <code>/admin/*</code>، بيشيل الكلمة دي من المسار، وبيرميه لـ <code>127.0.0.1:8000</code> مع header <code>X-Forwarded-Prefix: /admin</code> (infra/nginx/anov.ddns.net:498-516). عشان كده اللوحة شغالة من جوا الموقع نفسه بدون بورت إضافي.</p>
+<p><strong>بوابتين أمان قبل ما توصل للوحة:</strong>
+1. <strong>بوابة سيلينا للأدمن</strong> (<code>auth_request /_selena_admin_check</code> → سيرفس admin-gate على 8022): لازم تكون مسجّل دخول بحساب <strong>admin أو superadmin</strong> في سيلينا. غير الأدمن بيتحوّل للصفحة الرئيسية تلقائيًا (nginx:562-565).
+2. <strong>بوابة هرمس نفسها (basic_auth):</strong> أول ما تفتح <code>/admin</code> هتلاقي صفحة تسجيل دخول من هرمس. البيانات في <code>/home/selena/.hermes/config.yaml</code> تحت <code>dashboard.basic_auth</code> (runtime/config-selena.yaml:395-404):
+   - <strong>اسم المستخدم:</strong> <code>3bs</code>
+   - <strong>كلمة السر:</strong> <code>01000000000Aa.</code> ⚠️ (مكتوبة نصًا صريحً في الملف — تحذير رقم 4)</p>
+<p><strong>أول حاجة تشوفها بعد الدخول:</strong> صفحة <strong>Chat</strong> (المحادثة) — ودي مش شات سيلينا العادي، دي <strong>تيرمنال كامل</strong> (xterm.js) شغّال على <code>/api/pty</code> اللي بيفتح <code>hermes --tui</code> جوا سيرفر (web_server_chat.py:26-28). يعني انت بتكسب واجهة التيرمنال الرسمية لهرمس من المتصفح — بكل أوامر الـslash (<code>/model</code>, <code>/reasoning</code>, <code>/new</code>…) زي ما لو انت قاعد على السيرفر نفسه.</p>
+<p><strong>الشريط الجانبي (Sidebar) — موجود في كل الصفحات:</strong>
+- فوق: شعار <strong>Hermes Agent ☤</strong> (توقيع Nous Research تحت).
+- بلوك <strong>Status overview</strong> (نظرة عامة على الحالة): <code>الجلسات النشطة: N</code> + <code>حالة البوابة: يعمل/متوقف</code> — بيعمل polling على <code>GET /api/status</code> كل شوية.
+- قائمة التنقل: <strong>Chat · Sessions · Files · Analytics · Models · Logs · Cron · Skills · Plugins · MCP · Channels · Webhooks · Pairing · Profiles · Config · Keys · System · Documentation</strong> (index-YVbgsRuD.js) + قسم إضافي "المكوّنات الإضافية" لو فيه plugins بتضيف تبويبات (زي Kanban).
+- تحت: مبدّل <strong>السمة</strong> (Switch theme — فيه ثيمات زي <code>nous-blue</code>) → <code>PUT /api/dashboard/theme</code>، ومبدّل <strong>الخط</strong> (Sans/Serif/Mono/افتراضي السمة) → <code>PUT /api/dashboard/font</code>، ومبدّل <strong>اللغة</strong> (عربي ⇄ إنجليزي؛ العربي RTL تلقائي — i18n-DhNsp4Ex.js).
+- لو انت داخل على <strong>بروفايل معيّن</strong> (زرار إدارة البروفايل في الهيدر) يظهر بانر: "Managing profile {name} — الإعدادات والمفاتيح والمهارات وMCPs والموديل والشات الجديد كلها بتطبق على البروفايل ده" — البروفايل بيتمرر كـ <code>?profile=</code> في كل طلبات.
+- بانرات تحذير عند الخطر: "ديسك الوكيل بيتعبّى" / "الذاكرة قاربت تخلص" / "الوكيل ات restarted بسبب الذاكرة" (app.diskCriticalBanner… في i18n).
+- ملحوظة أمانة: فيه strings جاهزة لصفحة "إنجازات Hermes" (achievements — شارات بتتفتح من سجل الجلسات) في ملف الترجمة، لكن <strong>مفيش route ليها في البناء الحالي</strong> — مش هتلاقيها في القايمة.</p>
+<hr />
+<h2>3) كل صفحة وكل زرار</h2>
+<blockquote>
+<p><strong>تنسيق الجداول:</strong> العنصر/الزرار → بيعمل إيه بالظبط → إمتى/ليه تستخدمه → الـendpoint/الأمر وراه.
+علامة ⚠️ = زرار خطر (حذف/إعادة تشغيل/كتابة على الإنتاج).</p>
+</blockquote>
+<h3>3.1 صفحة المحادثة — Chat (<code>/chat</code>)</h3>
+<p>دي تيرمنال هرمس الحقيقي جوا المتصفح (xterm.js عبر WebSocket). بتكتب فيه عادي وبيرد عليك الوكيل، وبتنفّذ أدوات (بتشوف تقدمها live)، وبتقبل أوامر slash.</p>
+<table>
+<thead>
+<tr>
+<th>العنصر/الزرار</th>
+<th>بيعمل إيه</th>
+<th>إمتى تستخدمه</th>
+<th>وراه إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>نافذة التيرمنال نفسها</td>
+<td>جلسة <code>hermes --tui</code> كاملة على السيرفر — كتابة، أوامر slash (<code>/model</code>, <code>/tools</code>, <code>/compress</code>…)</td>
+<td>لما تبغى تجرب هرمس الخام أو تعمل حاجة إدارية بسرعة</td>
+<td>WS <code>/api/pty</code> (spawn PTY — web_server_chat.py:26)</td>
+</tr>
+<tr>
+<td>اختيار <strong>Reasoning effort</strong> (Off / Minimal / Medium / High / Extra High / Ultra)</td>
+<td>بيحدّد مستوى "التفكير" اللي الموديل بيدفعه (reasoning effort)</td>
+<td>موديلات الـreasoning — عايز ردود أسرع = Off، عايز تحليل أعمق = High/Ultra</td>
+<td>config <code>agent.reasoning_effort</code> — بيطبق على الجلسات الجديدة (لازم <code>/new</code> أو refresh)</td>
+</tr>
+<tr>
+<td>زرار <strong>switch model</strong> (فوق)</td>
+<td>يفتح منتقي الموديلات</td>
+<td>تغيير موديل الجلسة الحالية</td>
+<td><code>GET /api/model/options</code> ثم تأكيد Switch (ModelReloadConfirm: "Switch model?" → Reload)</td>
+</tr>
+<tr>
+<td><strong>Model &amp; tools</strong> sheet (زرار فوق يمين)</td>
+<td>ملخص الموديل الحالي + الأدوات المفعّلة، واختيار موديل جديد</td>
+<td>مراجعة سريعة قبل ما تبعت برومبت</td>
+<td><code>/api/model/info</code></td>
+</tr>
+<tr>
+<td>لوحة جانبية <strong>Sessions</strong> (Show/Hide side panel)</td>
+<td>آخر 30 جلسة — تقدر تعمل resume لأي واحدة بنقرة</td>
+<td>الرجوع لمحادثة قديمة</td>
+<td><code>GET /api/sessions?limit=30</code> ثم resume</td>
+</tr>
+<tr>
+<td>لوحة <strong>Live tool activity</strong></td>
+<td>feed حي لأحداث تشغيل الأدوات (بحث ويب، قراءة ملف…)</td>
+<td>تراقب الوكيل وهو بيشتغل</td>
+<td>WS <code>/api/events</code> (sidecar)</td>
+</tr>
+<tr>
+<td>لصق/سحب <strong>صورة</strong> في التيرمنال</td>
+<td>بيحوّلها base64 وبرفعها كـattachment للجلسة</td>
+<td>تبعت صورة للموديل (vision)</td>
+<td><code>POST /api/chat/image-upload</code></td>
+</tr>
+<tr>
+<td>زرار <strong>Copy last assistant response</strong> (تحت يمين)</td>
+<td>بينسخ آخر رد كـMarkdown خام</td>
+<td>نقل رد لبرنامج تاني</td>
+<td>client-side clipboard</td>
+</tr>
+<tr>
+<td>أزرار الطوارئ: <strong>Reconnect chat / Reconnect now / Reconnect side panel / Check server status / Open logs / Start new session</strong></td>
+<td>بتظهر عند انقطاع الـWS أو انتهاء الـlogin</td>
+<td>لما الاتصال يقع (بعد restart مثلاً)</td>
+<td>إعادة WS + <code>GET /api/status</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>رسائل الخطأ اللي ممكن تشوفها هنا (أكواد WS):</strong> 4401 = الـlogin انتهى (reload)، 4403 = العنوان مش مطابق للسيرفر، 4404 = السيرفر مقدمش التيرمنال، 1011 = خطأ داخلي، 4410/4409 = انقطاع/توقف. (ChatPage-CG7Q6Qrs.js).</p>
+<p><strong>أهم أوامر الـslash اللي بتكتبها في التيرمنال (مرجع سريع):</strong></p>
+<table>
+<thead>
+<tr>
+<th>الأمر</th>
+<th>بيعمل إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/new</code></td>
+<td>جلسة جديدة</td>
+</tr>
+<tr>
+<td><code>/model &lt;اسم&gt;</code></td>
+<td>تبديل الموديل (مع تأكيد لو غالي)</td>
+</tr>
+<tr>
+<td><code>/reasoning off|minimal|medium|high|ultra</code></td>
+<td>مستوى التفكير</td>
+</tr>
+<tr>
+<td><code>/fast</code></td>
+<td>وضع الأولوية السريعة (service-tier)</td>
+</tr>
+<tr>
+<td><code>/compact</code> أو <code>/compress</code></td>
+<td>ضغط السياق فورًا</td>
+</tr>
+<tr>
+<td><code>/undo</code> / <code>/branch</code></td>
+<td>تراجع عن آخر دور / تفريع الجلسة</td>
+</tr>
+<tr>
+<td><code>/retry</code> / <code>/steer &lt;نص&gt;</code></td>
+<td>إعادة المحاولة / توجيه الأداة الشغالة</td>
+</tr>
+<tr>
+<td><code>/tools</code> / <code>/toolsets</code></td>
+<td>عرض/إدارة الأدوات</td>
+</tr>
+<tr>
+<td><code>/skills</code></td>
+<td>المهارات المحملة</td>
+</tr>
+<tr>
+<td><code>/usage</code> / <code>/context</code></td>
+<td>الاستهلاك / تركيبة السياق</td>
+</tr>
+<tr>
+<td><code>/moa &lt;preset&gt;</code></td>
+<td>تشغيل دور بخلطة الوكلاء (MoA)</td>
+</tr>
+<tr>
+<td><code>/goal</code> / <code>/loop</code></td>
+<td>هدف/حلقة تنفيذ مستمرة للجلسة</td>
+</tr>
+<tr>
+<td><code>/image &lt;وصف&gt;</code></td>
+<td>توليد صورة من جوا المحادثة</td>
+</tr>
+<tr>
+<td><code>/btw &lt;سؤال&gt;</code></td>
+<td>سؤال جانبي بوكيل خلفي بدون قطع السياق</td>
+</tr>
+<tr>
+<td><code>/why</code></td>
+<td>"ليه عملت كده؟" — شرح آخر قرار</td>
+</tr>
+<tr>
+<td><code>/title &lt;نص&gt;</code></td>
+<td>تسمية الجلسة</td>
+</tr>
+<tr>
+<td><code>/queue</code> / <code>/plan</code> / <code>/focus</code> / <code>/snapshot</code> / <code>/learn</code></td>
+<td>طابور الرسائل / تخطيط / تركيز / لقطة حالة / تعليم مهارة</td>
+</tr>
+</tbody>
+</table>
+<p>(الأوامر دي جزء من محرك slash worker بتاع هرمس — methods_tools.py:853؛ ومسموح للمستخدم العادي في سيلينا بجزء منها فقط: reasoning, think, effort, fast, compact, clear, new, help, usage, context, ctx, title, undo, redo, branch, image, btw, why — ANAL20-A5 §C.)</p>
+<hr />
+<h3>3.2 صفحة الجلسات — Sessions (<code>/sessions</code>)</h3>
+<p>أرشيف كل جلسات هرمس (state.db) — بتبتدي بتابين: <strong>Overview</strong> و <strong>List</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>العنصر/الزرار</th>
+<th>بيعمل إيه</th>
+<th>إمتى تستخدمه</th>
+<th>وراه إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>تاب <strong>Overview</strong></td>
+<td>إحصائيات: الإجمالي / نشط في المخزن / مؤرشف / الرسائل / المصادر</td>
+<td>فحص صحة قاعدة الجلسات</td>
+<td><code>GET /api/sessions/stats</code></td>
+</tr>
+<tr>
+<td>زرار <strong>Import sessions</strong></td>
+<td>استيراد جلسات مُصدّرة (JSON/JSONL)</td>
+<td>نقل جلسات من تثبيت هرمس تاني</td>
+<td><code>POST /api/sessions/import</code></td>
+</tr>
+<tr>
+<td>زرار <strong>Prune old sessions</strong> + خانة "أقدم من (أيام)"</td>
+<td>حذف دائم للجلسات المؤرشفة اللي نشاطها أقدم من N يوم (المنشطة محميّة) ⚠️</td>
+<td>تنظيف المساحة</td>
+<td><code>POST /api/sessions/prune</code></td>
+</tr>
+<tr>
+<td>تاب <strong>List</strong> + خانة <strong>بحث في محتوى الرسائل</strong></td>
+<td>بحث نصي كامل (FTS5) في كل الرسائل</td>
+<td>تلاقي محادثة قديمة بالمحتوى</td>
+<td><code>GET /api/sessions/search?q=</code></td>
+</tr>
+<tr>
+<td>فلتر <strong>الكل / الدردشات / الأتمتة</strong> + فلتر مصدر الجلسة</td>
+<td>تصنيف الجلسات حسب المصدر (chat مقابل cron/automation)</td>
+<td>عزل شات المستخدمين عن مهام الأتمتة</td>
+<td><code>GET /api/sessions?source=</code></td>
+</tr>
+<tr>
+<td>صف الجلسة: <strong>Resume in chat</strong></td>
+<td>يفتح الجلسة في صفحة Chat ويكملها</td>
+<td>استكمال محادثة</td>
+<td>انتقال + resume</td>
+</tr>
+<tr>
+<td><strong>Rename session</strong> (أيقونة)</td>
+<td>تغيير عنوان الجلسة</td>
+<td>ترتيب الأرشيف</td>
+<td><code>PATCH /api/sessions/{id}</code></td>
+</tr>
+<tr>
+<td><strong>Export session JSON</strong></td>
+<td>تنزيل الجلسة كملف JSON</td>
+<td>نسخ احتياطي/نقل</td>
+<td><code>GET /api/sessions/{id}/export</code></td>
+</tr>
+<tr>
+<td><strong>حذف الجلسة</strong> (Delete) ⚠️</td>
+<td>"سيزيل ده نهائيًا المحادثة وكل رسائلها. لا يمكن التراجع"</td>
+<td>تنظيف</td>
+<td><code>DELETE /api/sessions/{id}</code></td>
+</tr>
+<tr>
+<td>تحديد جماعي: <strong>Select all on this page → Delete {count}</strong> ⚠️</td>
+<td>حذف جماعي للمحدد</td>
+<td>تنظيف كبير</td>
+<td><code>POST /api/sessions/bulk-delete</code></td>
+</tr>
+<tr>
+<td>زرار <strong>Delete empty</strong> ⚠️</td>
+<td>"حذف {count} جلسة فاضية نهائيًا"</td>
+<td>قواعد بيانات الجلسات بتتضخم من المسودات</td>
+<td><code>GET /api/sessions/empty/count</code> ثم <code>DELETE /api/sessions/empty</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>3.3 صفحة الملفات — Files (<code>/files</code>)</h3>
+<p>متصفح ملفات لبيت هرمس (محمي بسجن مسار — كل المسارات لازم تكون جوه الـhome المسموح).</p>
+<table>
+<thead>
+<tr>
+<th>العنصر/الزرار</th>
+<th>بيعمل إيه</th>
+<th>إمتى تستخدمه</th>
+<th>وراه إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>خانة <strong>Path</strong> + زرار <strong>Go</strong></td>
+<td>يعرض محتويات أي فولدر</td>
+<td>التنقل</td>
+<td><code>GET /api/files?path=</code></td>
+</tr>
+<tr>
+<td>زرار <strong>Upload / Choose files / Drop files here</strong></td>
+<td>رفع ملفات (سحب وإفلات مدعوم، رفع مجزّأ chunked)</td>
+<td>ترفع ملف للوكيل يقرأه</td>
+<td><code>POST /api/files/upload-stream</code></td>
+</tr>
+<tr>
+<td>زرار <strong>Create folder</strong> + اسم الفولدر</td>
+<td>إنشاء فولدر جديد</td>
+<td>تنظيم</td>
+<td><code>POST /api/files/mkdir</code></td>
+</tr>
+<tr>
+<td>زرار <strong>Refresh files</strong></td>
+<td>إعادة قراءة المجلد</td>
+<td>بعد تغيير خارجي</td>
+<td><code>GET /api/files</code></td>
+</tr>
+<tr>
+<td>لكل ملف: أيقونة <strong>تنزيل</strong></td>
+<td>تنزيل الملف لجهازك</td>
+<td>سحب نتائج/تقارير</td>
+<td><code>GET /api/files/download?path=</code></td>
+</tr>
+<tr>
+<td>لكل عنصر: أيقونة <strong>حذف</strong> ⚠️</td>
+<td>"سيحذف الملف" / للمجلد: "سيحذف الفولدر وكل اللي جواه"</td>
+<td>تنظيف</td>
+<td><code>DELETE /api/files</code></td>
+</tr>
+<tr>
+<td>أعمدة الليستة</td>
+<td>Name / Size / Modified / Actions</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>3.4 صفحة التحليلات — Analytics (<code>/analytics</code>)</h3>
+<p>إحصائيات الاستخدام الحقيقية من state.db (الرموز والتكلفة والجلسات).</p>
+<table>
+<thead>
+<tr>
+<th>العنصر/الزرار</th>
+<th>بيعمل إيه</th>
+<th>إمتى تستخدمه</th>
+<th>وراه إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>محدد الفترة <strong>7d / 30d / 90d</strong></td>
+<td>يغيّر نافذة كل الإحصائيات</td>
+<td>قياس شهر/أسبوع</td>
+<td><code>GET /api/analytics/usage?days=</code> و <code>/api/analytics/models?days=</code></td>
+</tr>
+<tr>
+<td>كروت الإجمالي: <strong>إجمالي الجلسات / إجمالي الرموز / استدعاءات API / إدخال/إخراج</strong></td>
+<td>أرقام مجمّعة للفترة</td>
+<td>مراجعة سريعة</td>
+<td>نفس الـendpoints</td>
+</tr>
+<tr>
+<td><strong>التفصيل اليومي</strong> (رسم)</td>
+<td>استخدام الرموز يوم بيوم</td>
+<td>تشوف أيام الذروة</td>
+<td>usage endpoint</td>
+</tr>
+<tr>
+<td><strong>التفصيل حسب النموذج</strong></td>
+<td>لكل موديل: الرموز، جلسات، متوسط/جلسة، استدعاءات أدوات، آخر استخدام، التكلفة التقريبية</td>
+<td>تعرف الموديلات المكلّفة</td>
+<td>models endpoint</td>
+</tr>
+<tr>
+<td><strong>أعلى المهارات استخدامًا</strong></td>
+<td>ترتيب الـskills الأكثر استدعاءً</td>
+<td>تعرف المهارات المفيدة فعلًا</td>
+<td>usage endpoint (skills fold)</td>
+</tr>
+<tr>
+<td>بانر <strong>"Token analytics hidden"</strong></td>
+<td>لو <code>dashboard.show_token_analytics</code> مقفول في Config، الأرقام بتتخفي</td>
+<td>شغّلها من صفحة Config</td>
+<td>config key</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>3.5 صفحة النماذج — Models (<code>/models</code>)</h3>
+<p>أهم صفحة تقنية: تعيين الموديل الرئيسي، موديلات المهام المساعدة، وإعدادات MoA. (في سيلينا فيه كمان "Models Center" منفصلة في واجهة سيلينا نفسها — راجع PLATFORM_ANALYSIS.md §A2/C-3.)</p>
+<table>
+<thead>
+<tr>
+<th>العنصر/الزرار</th>
+<th>بيعمل إيه</th>
+<th>إمتى تستخدمه</th>
+<th>وراه إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>بطاقة <strong>Model Settings — Main model</strong></td>
+<td>يعرض الموديل الحالي + زرار <strong>Change</strong></td>
+<td>تغيير الموديل اللي الجلسات الجديدة بتستخدمه</td>
+<td><code>POST /api/model/set</code> (scope=main) — على سيلينا بيتطلب إعادة مصادقة (428) للأدمن</td>
+</tr>
+<tr>
+<td><strong>Set Main Model</strong> (منتقي)</td>
+<td>فلترة المزودين والموديلات، ولو الموديل غالي بيظهر <strong>Expensive Model Warning</strong> + "Switch anyway"</td>
+<td>حماية من اختيار موديل مكلف بالغلط</td>
+<td><code>GET /api/model/options</code></td>
+</tr>
+<tr>
+<td>بنر "applies to new sessions"</td>
+<td>تنبيه إن التغيير مش بيأثر على الجلسة الشغالة حاليًا</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Auxiliary tasks → Configure</strong></td>
+<td>يفتح حوار فيه 11 خانة (تفصيلها تحت) — لكل واحدة تختار موديل مخصص أو auto</td>
+<td>توفير فلوس: مهام مساعدة رخيصة على موديل رخيص والموديل الرئيسي قوي</td>
+<td><code>GET /api/model/auxiliary</code> + <code>POST /api/model/set</code> (scope=auxiliary)</td>
+</tr>
+<tr>
+<td><strong>Reset all to auto</strong> (جوار Aux) ⚠️</td>
+<td>"إعادة تعيين كل مهام المساعدة لـ auto"</td>
+<td>ترجيع كل التخصيصات</td>
+<td>POST set with reset</td>
+</tr>
+<tr>
+<td><strong>Mixture of Agents → Configure presets</strong></td>
+<td>محرر MoA كامل: اختيار preset، <strong>Set default</strong>، <strong>Add preset</strong>، <strong>Delete</strong> ⚠️، قائمة <strong>Reference models</strong> (فعّل/عطّل + Remove + Add reference model)، خانة <strong>Aggregator</strong>، منتقي <strong>Select MoA Model</strong></td>
+<td>تشغيل "خلطة الوكلاء": عدة موديلات مرجعية بترد ثم موديل مجمّع بيكتب الرد النهائي — دي نفس تقنية محرك "توالي" في سيلينا</td>
+<td><code>GET/PUT /api/model/moa</code> (config.yaml <code>moa.presets</code>)</td>
+</tr>
+<tr>
+<td>قائمة <strong>النماذج المستخدمة</strong> (7d/30d/90d)</td>
+<td>كروت لكل موديل استخدمته: شارات Tools/Vision/Reasoning، نافذة السياق، أقصي رموز الإخراج، رسم رموز مفصّل (Cache Read/Reasoning/Input/Output)، جلسات، تكلفة، آخر استخدام</td>
+<td>مراجعة الأداء والتكلفة الفعلية</td>
+<td><code>GET /api/analytics/models?days=</code></td>
+</tr>
+<tr>
+<td>قائمة <strong>Use as</strong> على كل كارت موديل</td>
+<td>تعيين الموديل ده فورًا كـ Main أو لأي مهمة مساعدة من نفس المكان</td>
+<td>طريق سريع للتخصيص</td>
+<td>نفس set endpoint</td>
+</tr>
+</tbody>
+</table>
+<p><strong>المهام المساعدة الـ11 اللي بتظبطها من "Configure" (وكل واحدة بتعمل إيه):</strong></p>
+<table>
+<thead>
+<tr>
+<th>المهمة</th>
+<th>وظيفتها</th>
+<th>نص المساعدة في الواجهة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Vision</strong></td>
+<td>تحليل الصور المرفقة (بيروح لموديل vision مخصص)</td>
+<td>Image analysis</td>
+</tr>
+<tr>
+<td><strong>Compression</strong></td>
+<td>ضغط السياق لما يتضخم</td>
+<td>Context compaction</td>
+</tr>
+<tr>
+<td><strong>Skills Hub</strong></td>
+<td>البحث/المطابقة داخل فهرس المهارات</td>
+<td>Skill search</td>
+</tr>
+<tr>
+<td><strong>Approval</strong></td>
+<td>الموافقات الذكية على الأدوات الخطرة</td>
+<td>Smart auto-approve</td>
+</tr>
+<tr>
+<td><strong>MCP</strong></td>
+<td>توجيه استدعاءات أدوات MCP لموديل مخصص</td>
+<td>MCP tool routing</td>
+</tr>
+<tr>
+<td><strong>Title Gen</strong></td>
+<td>توليد عناوين الجلسات تلقائيًا</td>
+<td>Session titles</td>
+</tr>
+<tr>
+<td><strong>Review</strong></td>
+<td>الوكيل الفرعي لمراجعة الجودة (<code>/review</code>)</td>
+<td>/review subagent</td>
+</tr>
+<tr>
+<td><strong>Triage Specifier</strong></td>
+<td>صياغة مواصفات مهام الكانبان من فكرة خام</td>
+<td>Kanban spec fleshing</td>
+</tr>
+<tr>
+<td><strong>Kanban Decomposer</strong></td>
+<td>تفكيك المهمة الكبيرة لمهام فرعية</td>
+<td>Task decomposition</td>
+</tr>
+<tr>
+<td><strong>Profile Describer</strong></td>
+<td>توليد أوصاف البروفايلات تلقائيًا</td>
+<td>Auto profile descriptions</td>
+</tr>
+<tr>
+<td><strong>Curator</strong></td>
+<td>مراجعة استخدام المهارات وتنظيفها</td>
+<td>Skill-usage review</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>المحرك نفسه فيه 18 مهمة مساعدة إجمالًا (الباقي بيشتغل auto دايمًا) — الـ11 دي هي اللي ليها خانة تخصيص في الواجهة (ANAL20-A6 §B.2).</p>
+</blockquote>
+<hr />
+<h3>3.6 صفحة السجلات — Logs (<code>/logs</code>)</h3>
+<p>عارض سجلات الخادم الحية.</p>
+<table>
+<thead>
+<tr>
+<th>العنصر/الزرار</th>
+<th>بيعمل إيه</th>
+<th>إمتى تستخدمه</th>
+<th>وراه إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>فلاتر: <strong>المكوّن (Component) / ملف (File) / المستوى (Level) / الأسطر (Lines) / بحث</strong></td>
+<td>تصفية ذيل السجل (مثلاً خطأ فقط، أو cron بس)</td>
+<td>تشخيص مشكلة</td>
+<td><code>GET /api/logs?file=&amp;lines=&amp;level=&amp;component=&amp;search=</code></td>
+</tr>
+<tr>
+<td>مفتاح <strong>تحديث تلقائي (auto-refresh)</strong></td>
+<td>يعيد الجلب كل فترة</td>
+<td>مراقبة live</td>
+<td>نفس الـendpoint</td>
+</tr>
+</tbody>
+</table>
+<p>(ملفات السجلات بتاعة سيلينا نفسها — زي <code>logs/abdelsalam-debug.log</code> — موجودة جوا نفس الجذر فبتظهر هنا كمان.)</p>
+<hr />
+<h3>3.7 صفحة المهام المجدولة — Cron (<code>/cron</code>)</h3>
+<p>محرك جدولة هرمس الكامل (بيشتغل من جوا الـgateway كل 60 ثانية). تابين: <strong>Jobs</strong> و <strong>Blueprints</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>العنصر/الزرار</th>
+<th>بيعمل إيه</th>
+<th>إمتى تستخدمه</th>
+<th>وراه إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>مهمة cron جديدة (New cron job)</strong></td>
+<td>نموذج: <strong>الاسم</strong> (اختياري — "مثال: ملخص يومي")، <strong>المطالبة (Prompt)</strong> — "إيه اللي الوكيل يعمله كل تشغيل؟" أو <strong>Script</strong> لمهام كود فقط، <strong>الجدولة</strong></td>
+<td>تشغيل أي مهمة دورية: تقرير يومي، مراجعة أسعار، فحص صحة…</td>
+<td><code>POST /api/cron/jobs</code></td>
+</tr>
+<tr>
+<td>أنماط الجدولة: <strong>Every interval / Daily / Weekly / Monthly / Once / Custom (تعبير cron)</strong></td>
+<td>تبني الوقت بصريًا (أيام الأسبوع، وقت اليوم، وحدة الدقائق/الساعات/الأيام) أو تكتب <code>0 9 * * *</code> بنفسك</td>
+<td>أبسط من حفظ صياغة cron</td>
+<td>نفس الـendpoint</td>
+</tr>
+<tr>
+<td><strong>التسليم إلى (Deliver to)</strong></td>
+<td>فين توصّل نتيجة المهمة: <strong>محلي / البريد الإلكتروني / Telegram / Discord / Slack</strong> (22 منصة مدعومة في المحرك — scheduler_delivery.py:30)</td>
+<td>"ابعتلي ملخص الأخبار على تيليجرام كل صباح"</td>
+<td><code>GET /api/cron/delivery-targets</code> + حقل deliver</td>
+</tr>
+<tr>
+<td><strong>Advanced fields</strong></td>
+<td>مزوّد/موديل مخصص للمهمة (Provider/Model/Base URL override)، <strong>Workdir</strong>، <strong>context_from</strong> (تغذية مخرجات مهمة سابقة)، <strong>enabled_toolsets</strong>، <strong>Skills</strong> ("المهارة بتحدد إزاي، والـcron بيحدد إمتى")، <strong>Profile</strong></td>
+<td>ربط مهمة بمهارة ومجلد عمل معيّن</td>
+<td>نفس الـendpoint</td>
+</tr>
+<tr>
+<td>زرار <strong>Edit job</strong> + <strong>Pause / Resume</strong></td>
+<td>تعديل/إيقاف مؤقت/استئناف</td>
+<td>صيانة المهام</td>
+<td><code>PUT /api/cron/jobs/{id}</code> + <code>/pause</code> + <code>/resume</code></td>
+</tr>
+<tr>
+<td>زرار <strong>تشغيل الآن (Trigger now)</strong></td>
+<td>بينفّذ المهمة فورًا بدون انتظار موعدها</td>
+<td>اختبار مهمة جديدة</td>
+<td><code>POST /api/cron/jobs/{id}/trigger</code></td>
+</tr>
+<tr>
+<td>زرار <strong>حذف</strong> ⚠️</td>
+<td>"يزيل هذا المهمة من الجدولة. لا يمكن التراجع"</td>
+<td>تنظيف</td>
+<td><code>DELETE /api/cron/jobs/{id}</code></td>
+</tr>
+<tr>
+<td>تاب <strong>Blueprints</strong> + زرار <strong>Schedule it</strong></td>
+<td>قوالب أتمتة جاهزة تملاها وتتحول لمهمة cron</td>
+<td>بداية سريعة</td>
+<td><code>GET /api/cron/blueprints</code> + <code>POST /api/cron/blueprints/instantiate</code></td>
+</tr>
+<tr>
+<td>اختيار <strong>All profiles</strong></td>
+<td>عرض/إدارة مهام كل البروفايلات مش الحالي بس</td>
+<td>إدارة مركزية</td>
+<td><code>?profile=all</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>3.8 صفحة المهارات — Skills (<code>/skills</code>)</h3>
+<p>كل الهرمس بيعرف يعمله كـ"مهارات" (مجلدات SKILL.md) + مجموعات الأدوات (Toolsets) + متجر المهارات.</p>
+<table>
+<thead>
+<tr>
+<th>العنصر/الزرار</th>
+<th>بيعمل إيه</th>
+<th>إمتى تستخدمه</th>
+<th>وراه إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>خانة <strong>بحث في المهارات ومجموعات الأدوات</strong> + فلاتر الفئات</td>
+<td>فلترة القايمة</td>
+<td>لما يكون فيه عشرات المهارات</td>
+<td><code>GET /api/skills?q=</code></td>
+</tr>
+<tr>
+<td>مفتاح تفعيل كل مهارة (Toggle)</td>
+<td>يفعّل/يعطّل المهارة — <strong>على البروفايل المحدد</strong> (فيه selector فوق)</td>
+<td>تقنية الـskills دي هي أساس "قدرات سيلينا" اللي بتظهر في <code>/القدرات</code></td>
+<td><code>PUT /api/skills/toggle</code></td>
+</tr>
+<tr>
+<td>زرار <strong>Create skill (New skill)</strong></td>
+<td>اسم + فئة (اختياري) + محرر <strong>SKILL.md</strong> كامل</td>
+<td>اكتب مهارة جديدة بإيدك</td>
+<td><code>POST /api/skills</code> ثم <code>PUT /api/skills/content</code></td>
+</tr>
+<tr>
+<td>زرار <strong>Learn a skill</strong> 🌟</td>
+<td>"ملف أو مجلد محلي" / "URL" / "وصف حرة" — الـAI نفسه بيتعلم المهارة من المصدر ويكتب SKILL.md</td>
+<td>أقوى طريق: علّم هرمس مهارة من دكيومنتيشن أو من "اللي احنا عملناه دلوقتي"</td>
+<td><code>POST /api/skills</code> (وضع التعلم) + أدوات fetch/read</td>
+</tr>
+<tr>
+<td><strong>Edit SKILL.md</strong></td>
+<td>تعديل نص المهارة</td>
+<td>صقل سلوك مهارة</td>
+<td><code>PUT /api/skills/content</code></td>
+</tr>
+<tr>
+<td>حذف مهارة ⚠️</td>
+<td>إزالة من القرص</td>
+<td>تنظيف</td>
+<td><code>DELETE /api/skills</code></td>
+</tr>
+<tr>
+<td>قسم <strong>مجموعات الأدوات (Toolsets)</strong> + <strong>Configure</strong></td>
+<td>لكل toolset (زي web, browser, terminal, image_gen, video_gen, computer_use…): تفعيل/تعطيل + اختيار الـprovider المزوّد ليه + كتابة مفاتيحه + <strong>post-setup</strong></td>
+<td>تشغيل مجموعة أدوات جديدة أو تبديل مزوّدها</td>
+<td><code>GET/PUT /api/tools/toolsets*</code> (config/env/provider/post-setup)</td>
+</tr>
+<tr>
+<td>زرار <strong>Browse skills hub (تصفح مركز المهارات)</strong></td>
+<td>متجر: <strong>Featured skills</strong> + بحث في (GitHub/official/community)</td>
+<td>تنصيب مهارات جاهزة بمصدر موثوق</td>
+<td><code>GET /api/skills/hub/search?q=</code></td>
+</tr>
+<tr>
+<td><strong>Install / Installed ✓ / Update all</strong></td>
+<td>تنصيب/تحديث مهارة من الـhub</td>
+<td>توسيع قدرات الوكيل</td>
+<td><code>POST /api/skills/hub/install|update</code></td>
+</tr>
+<tr>
+<td><strong>Security scan (Safe/Caution/Dangerous)</strong></td>
+<td>"شغّل فحص أمان لفحص المهارة دي لأنماط خطرة قبل التنصيب"</td>
+<td>فحص مهارات مجتمعية قبل تفعيلها</td>
+<td><code>GET /api/skills/hub/scan?identifier=</code></td>
+</tr>
+<tr>
+<td><strong>Read SKILL.md / Details</strong></td>
+<td>معاينة محتوى المهارة قبل التنصيب</td>
+<td>تفتيش قبل التثبيت</td>
+<td><code>GET /api/skills/hub/preview?identifier=</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>3.9 صفحة المكوّنات الإضافية — Plugins (<code>/plugins</code>)</h3>
+<p>نظام الإضافات الكامل: تنصيب، تفعيل، تحديث، ومزوّدات الذاكرة/محرك السياق.</p>
+<table>
+<thead>
+<tr>
+<th>العنصر/الزرار</th>
+<th>بيعمل إيه</th>
+<th>إمتى تستخدمه</th>
+<th>وراه إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>قائمة <strong>المكوّنات الإضافية المثبتة</strong></td>
+<td>كل plugin مثبت تحت <code>~/.hermes/plugins/</code> مع إصداره ومصدره</td>
+<td>مراجعة</td>
+<td><code>GET /api/dashboard/plugins</code></td>
+</tr>
+<tr>
+<td><strong>تفعيل / تعطيل (Enable/Disable runtime)</strong></td>
+<td>يشغّل/يوقف الـplugin (runtime الـgateway)</td>
+<td>تجربة/عزل مشكلة</td>
+<td><code>POST /api/dashboard/agent-plugins/{name}/enable|disable</code></td>
+</tr>
+<tr>
+<td><strong>سحب من Git (Update)</strong></td>
+<td>تحديث الـplugin من مستوده</td>
+<td>ترقية</td>
+<td><code>POST /api/dashboard/agent-plugins/{name}/update</code></td>
+</tr>
+<tr>
+<td><strong>إزالة (Remove)</strong> ⚠️</td>
+<td>"إزالة هذا المكوّن الإضافي من ~/.hermes/plugins/؟"</td>
+<td>تنظيف</td>
+<td><code>DELETE /api/dashboard/agent-plugins/{name}</code></td>
+</tr>
+<tr>
+<td><strong>إظهار/إخفاء في الشريط الجانبي</strong></td>
+<td>تحكم في ظهور تبويب الـplugin في اللوحة</td>
+<td>ترتيب الواجهة</td>
+<td><code>PUT /api/dashboard/plugins/{name}/visibility</code></td>
+</tr>
+<tr>
+<td><strong>فتحات لوحة التحكم (Dashboard slots) → فتح (Open tab)</strong></td>
+<td>plugins الواجهة (زي Kanban) بتضيف صفحات كاملة جوا اللوحة</td>
+<td>الوصول لصفحة كانبان</td>
+<td><code>/dashboard-plugins/{name}/…</code></td>
+</tr>
+<tr>
+<td><strong>إعادة فحص امتدادات لوحة التحكم (Rescan)</strong></td>
+<td>يمسح القرص تاني للـplugins الجديدة</td>
+<td>بعد إضافة ملفات بإيدك</td>
+<td><code>POST /api/dashboard/plugins/rescan</code></td>
+</tr>
+<tr>
+<td><strong>تثبيت من GitHub / رابط Git</strong> + خيار <strong>إعادة تثبيت إجباري</strong></td>
+<td>تنصيب من <code>owner/repo</code> أو رابط https/git@ كامل (مع خيار حذف الموجود أولاً)</td>
+<td>تنصيب إضافة خارج الكتالوج</td>
+<td><code>POST /api/dashboard/agent-plugins/install</code></td>
+</tr>
+<tr>
+<td><strong>Plugin catalog (كتالوج المكوّنات)</strong></td>
+<td>"مكوّنات مراجَعة من Nous مثبّتة على commits محددة — إصدارات آمنة سلسلة التوريد" + زرار Install / Update available / Installed ✓ / Requires env</td>
+<td>الطريق الآمن للتنصيب</td>
+<td><code>GET /api/dashboard/plugins/catalog</code></td>
+</tr>
+<tr>
+<td>قسم <strong>مكوّنات مزوّدات وقت التشغيل</strong>: <strong>مزوِّد الذاكرة (Memory provider)</strong> + <strong>محرك السياق (Context engine / compressor)</strong> + <strong>حفظ</strong></td>
+<td>"بيكتب memory.provider و context.engine في config.yaml — بيسري في الجلسة التالية"</td>
+<td>تحويل الذاكرة من ملفات MEMORY.md المدمجة لمزوّد خارجي (زي holographic)</td>
+<td><code>PUT /api/dashboard/plugin-providers</code></td>
+</tr>
+<tr>
+<td>تنبيهات <strong>authRequired / عيّن المتغيرات دي في المفاتيح</strong></td>
+<td>يوجهك تكمّل مفاتيح الـplugin من صفحة Keys</td>
+<td>إكمال تنصيب</td>
+<td>صفحة Env</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>3.10 صفحة سيرفرات MCP (<code>/mcp</code>)</h3>
+<p>إدارة بروتوكول MCP — الوصلات لأدوات وبيانات خارجية. (سيلينا عندها 322/181 سيرفر مهيّئ في الـconfig — أغلبهم URL HTTP.)</p>
+<table>
+<thead>
+<tr>
+<th>العنصر/الزرار</th>
+<th>بيعمل إيه</th>
+<th>إمتى تستخدمه</th>
+<th>وراه إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Your MCP servers (N)</strong></td>
+<td>قائمة السيرفرات مع شارة النقل (stdio/HTTP)، عدد متغيرات البيئة، وحالة آخر فحص</td>
+<td>مراجعة الأسطول</td>
+<td><code>GET /api/mcp/servers</code></td>
+</tr>
+<tr>
+<td>زرار <strong>Add Server → Add MCP server</strong></td>
+<td>نموذج: <strong>Name</strong>، <strong>Transport</strong> (stdio أو HTTP/SSE)، للـHTTP: <strong>URL</strong> + <strong>Authentication</strong> (None / Bearer token / OAuth — "البيانات بتتخزن في .env بتاع البروفايل والـconfig بيفضل reference بس")، للـstdio: <strong>Command + Args + Environment (KEY=VALUE)</strong></td>
+<td>إضافة أدوات خارجية جديدة (بحث، ملفات، APIs…)</td>
+<td><code>POST /api/mcp/servers</code></td>
+</tr>
+<tr>
+<td>زرار <strong>Authenticate</strong> (لسيرفرات OAuth)</td>
+<td>يفتح تدفق OAuth في متصفح السيرفر — "أضف السيرفر ثم Authenticate؛ هرمس بيفتح متصفح OAuth على جهاز الـDashboard backend"</td>
+<td>ربط سيرفر محتاج تسجيل دخول</td>
+<td><code>POST /api/mcp/servers/{name}/auth</code> + <code>GET /api/mcp/oauth/flows/{id}</code></td>
+</tr>
+<tr>
+<td>زرار <strong>Test connection</strong></td>
+<td>يجرب يتصل ويعرض قائمة الأدوات: "{name}: N tool(s)"</td>
+<td>التأكد إن السيرفر حي</td>
+<td><code>POST /api/mcp/servers/{name}/test</code></td>
+</tr>
+<tr>
+<td>مفتاح <strong>Enable/Disable</strong></td>
+<td>"التفعيل/التعطيل يسري بعد إعادة تشغيل الـgateway القادمة"</td>
+<td>عزل سيرفر مش شغال</td>
+<td><code>PUT /api/mcp/servers/{name}/enabled</code></td>
+</tr>
+<tr>
+<td>زرار <strong>Delete</strong> ⚠️</td>
+<td>'حذف: "{name}" — ده هيشيل السيرفر'</td>
+<td>تنظيف</td>
+<td><code>DELETE /api/mcp/servers/{name}</code></td>
+</tr>
+<tr>
+<td><strong>Catalog (mcp-catalog) → Browse catalog</strong></td>
+<td>"تصفّح سيرفرات MCP معتمدة من Nous وثبّتها بنقرة واحدة" + حقول <strong>required_env</strong> + زرار Install</td>
+<td>تنصيب موثوق بدون تكوين يدوي</td>
+<td><code>GET /api/mcp/catalog</code> + <code>POST /api/mcp/catalog/install</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>3.11 صفحة القنوات — Channels (<code>/channels</code>)</h3>
+<p>كل منصات المراسلة اللي ممكن تشغّل الوكيل منها. على سيرفر سيلينا: Telegram/WhatsApp بيديروا من جسور سيلينا المنفصلة، فالصفحة دي لما تبغى تشغّل قنوات <strong>لهرمس نفسه</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>العنصر/الزرار</th>
+<th>بيعمل إيه</th>
+<th>إمتى تستخدمه</th>
+<th>وراه إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>كروت المنصات (بالترتيب: <strong>Telegram, WhatsApp, Discord, Slack, Mattermost, Matrix, Signal, BlueBubbles, HomeAssistant, Email, SMS, DingTalk, Feishu, Google Chat, WeCom, Weixin, QQBot, Yuanbao, api_server, webhook</strong> + منصات plugins) — web_server_messaging.py:223-227</td>
+<td>حالة كل منصة: متصل / غير متصل / معطّل / غير مكوَّن / خطأ + وصف + دليل التنصيب (docs_url)</td>
+<td>اختيار قناة جديدة</td>
+<td><code>GET /api/messaging/platforms</code></td>
+</tr>
+<tr>
+<td>مفتاح التفعيل على كل كارت</td>
+<td>تشغيل/إيقاف المنصة</td>
+<td>تفعيل قناة</td>
+<td><code>POST /api/messaging/platforms/{id}</code></td>
+</tr>
+<tr>
+<td>زرار <strong>Configure (تهيئة)</strong></td>
+<td>نموذج متغيرات البيئة المطلوبة (مثلاً <code>TELEGRAM_BOT_TOKEN</code> — "الصق التوكن الكامل من @BotFather"، <code>TELEGRAM_ALLOWED_USERS</code>…) بحقول كلمات سر مقنّعة + <strong>حفظ وتمكين (Save &amp; enable)</strong></td>
+<td>إدخال بيانات الربط</td>
+<td><code>PUT</code> عبر <code>POST /api/messaging/platforms/{id}</code></td>
+</tr>
+<tr>
+<td>زرار <strong>Test</strong></td>
+<td>اختبار اتصال المنصة</td>
+<td>بعد التهيئة</td>
+<td><code>POST /api/messaging/platforms/{id}/test</code></td>
+</tr>
+<tr>
+<td>بانر <strong>"التغييرات محفوظة. أعد تشغيل الـgateway" + Restart now</strong></td>
+<td>بعد أي حفظ — لازم restart</td>
+<td>إتمام التفعيل</td>
+<td><code>POST /api/gateway/restart</code></td>
+</tr>
+<tr>
+<td><strong>Callback URL (shared listener)</strong></td>
+<td>يعرض عنوان الـwebhook المشترك للمنصة</td>
+<td>للربط مع مزودي OAuth</td>
+<td>من الـstatus</td>
+</tr>
+<tr>
+<td>كارت <strong>Telegram: Quick setup (إنشاء بـQR — موصى به)</strong></td>
+<td>"امسح كود QR وأكّد في تيليجرام؛ هرمس بيعمل البوت ويكشف معرّفك تلقائيًا" + إضافة Allowed users + Save and restart</td>
+<td>أسرع طريق لبوت تيليجرام لهرمس</td>
+<td><code>POST /api/messaging/telegram/onboarding/start</code> ثم <code>/apply</code></td>
+</tr>
+<tr>
+<td>كارت <strong>Telegram: Use your own bot (إعداد يدوي)</strong></td>
+<td>تدخل توكن BotFather + IDs المسموحين</td>
+<td>عندك بوت جاهز</td>
+<td>نفس الـendpoints بوضع manual</td>
+</tr>
+<tr>
+<td>كارت <strong>WhatsApp: Pair with QR</strong></td>
+<td>وضع <strong>Self-chat</strong> أو <strong>Bot</strong> + "أرقام واتساب مسموحة" — "افتح واتساب على موبايلك واذهب إلى الأجهزة المرتبطة وامسح من هناك" + <strong>Save and restart</strong></td>
+<td>ربط واتساب عبر جسر whatsmeow المدمج</td>
+<td><code>POST /api/messaging/whatsapp/onboarding/start</code> ثم <code>/apply</code></td>
+</tr>
+<tr>
+<td>تنبيهات الإقران</td>
+<td>"لو مفيش أرقام مسموحة، هرمس هيرد بكود إقران — وافق عليه من صفحة Pairing"</td>
+<td>فهم تدفق الأمان</td>
+<td>صفحة Pairing</td>
+</tr>
+</tbody>
+</table>
+<p>⚠️ <strong>ملاحظة مهمة لسيلينا:</strong> سيلينا ليها نظام قنوات تيليجرام/واتساب متعدد المستخدمين خاص بيها (selena_channels.py — مونتاج منفصل). القنوات اللي هتفعّلها من صفحة هرمس دي بتخدم <strong>هرمس نفسه</strong> (وكيلك الشخصي) — مش مستخدمي سيلينا.</p>
+<hr />
+<h3>3.12 صفحة الـWebhooks (<code>/webhooks</code>)</h3>
+<p>استقبال أحداث HTTP خارجية وتحويلها لمهام للوكيل.</p>
+<table>
+<thead>
+<tr>
+<th>العنصر/الزرار</th>
+<th>بيعمل إيه</th>
+<th>إمتى تستخدمه</th>
+<th>وراه إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>بانر <strong>Webhook receiver disabled + زرار Enable webhooks</strong></td>
+<td>"الـwebhooks منصة gateway مستقلة. فعّلها هنا لقبول أحداث HTTP واردة" — بيرجّع الـgateway بعدها</td>
+<td>أول تفعيل</td>
+<td><code>POST /api/webhooks/enable</code></td>
+</tr>
+<tr>
+<td>بانر + زرار <strong>Restart gateway</strong></td>
+<td>لو مفعّلة بس الـgateway لسه محتاج restart</td>
+<td>إتمام التفعيل</td>
+<td><code>POST /api/gateway/restart</code></td>
+</tr>
+<tr>
+<td><strong>New subscription (اشتراك جديد)</strong></td>
+<td>نموذج: <strong>Name</strong> (مثال: github-push)، <strong>Description</strong>، <strong>Events</strong> (مفصولة بفواصل — فاضي = الكل)، <strong>Deliver to</strong> (log / Telegram / Discord / Slack / Email / GitHub comment)، <strong>Deliver only</strong> (مفتاح — تسليم بدون تشغيل الوكيل)، <strong>Prompt</strong> ("تعليمات للوكيل عند إطلاق هذا الـwebhook")</td>
+<td>ربط GitHub/أنظمة خارجية بوكيلك</td>
+<td><code>POST /api/webhooks</code></td>
+</tr>
+<tr>
+<td>كارت الاشتراك بعد الإنشاء: <strong>Webhook URL + Secret (يظهر مرة واحدة!)</strong> + زرار <strong>Copy</strong></td>
+<td>"الاشتراك اتعمل. انسخ السر دلوقتي — مش هيتعرض تاني"</td>
+<td>ضعه في النظام المرسل</td>
+<td>الرد من POST</td>
+</tr>
+<tr>
+<td>لكل اشتراك: <strong>Enable/Disable</strong> + <strong>Delete</strong> ⚠️</td>
+<td>"ده هيشيل الاشتراك نهائيًا"</td>
+<td>إدارة</td>
+<td><code>PUT /api/webhooks/{id}/enabled</code> + <code>DELETE</code></td>
+</tr>
+<tr>
+<td>ملحوظة السلوك الحي</td>
+<td>"تغييرات الاشتراك بتعمل hot-reload أول ما الـreceiver يشتغل. الاشتراكات المعطلة بترفض الأحداث"</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>(الاستقبال الفعلي بيتم على منفذ الـgateway 8644 عبر <code>https://selena.example.com/webhooks/&lt;route&gt;</code> بمصادقة HMAC لكل route.)</p>
+<hr />
+<h3>3.13 صفحة الإقران — Pairing (<code>/pairing</code>)</h3>
+<p>بوابة موافقات المستخدمين الجدد للقنوات (كود من 8 حروف بيتبعت للمستخدم المجهول في DM).</p>
+<table>
+<thead>
+<tr>
+<th>العنصر/الزرار</th>
+<th>بيعمل إيه</th>
+<th>إمتى تستخدمه</th>
+<th>وراه إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>قسم <strong>Pending requests (طلبات معلّقة)</strong></td>
+<td>لكل طلب: شارة المنصة + المستخدم + عمر الطلب (دقايق) + زرار <strong>Approve (موافقة)</strong></td>
+<td>لما تيليجرام/واتساب حد جديد يبعت كود</td>
+<td><code>POST /api/pairing/approve</code></td>
+</tr>
+<tr>
+<td>زرار <strong>Clear pending</strong> ⚠️</td>
+<td>"مسح كل الطلبات المعلّقة؟"</td>
+<td>تنظيف</td>
+<td><code>POST /api/pairing/clear-pending</code></td>
+</tr>
+<tr>
+<td>قسم <strong>Approved users (المستخدمون المعتمدون)</strong></td>
+<td>قائمة من وافق عليهم + زرار <strong>Revoke access (إبطال الوصول)</strong> ⚠️ — '"{user}" هيفقد الوصول. لا يمكن التراجع'</td>
+<td>فصل مستخدم</td>
+<td><code>POST /api/pairing/revoke</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>3.14 صفحة الملفات الشخصية — Profiles (<code>/profiles</code>)</h3>
+<p>نظام "بوتات متعددة": كل بروفايل = وكيل مستقل بروحه (SOUL.md، موديل، مهارات، جلسات، مهام cron خاصة).</p>
+<table>
+<thead>
+<tr>
+<th>العنصر/الزرار</th>
+<th>بيعمل إيه</th>
+<th>إمتى تستخدمه</th>
+<th>وراه إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>قائمة <strong>الملفات الشخصية</strong></td>
+<td>لكل بروفايل: شارة (نشط/افتراضي/alias)، الموديل، <strong>المهارات</strong>، تاريخ الإنشاء، شارات env</td>
+<td>مراجعة</td>
+<td><code>GET /api/profiles</code></td>
+</tr>
+<tr>
+<td>زرار <strong>New profile</strong></td>
+<td>يفتح <strong>Profile Builder</strong> (3.15)</td>
+<td>إنشاء بروفايل جديد</td>
+<td><code>/profiles/new</code></td>
+</tr>
+<tr>
+<td>زرار <strong>Set as active (تعيين كنشط)</strong></td>
+<td>يخلي البروفايل هو اللي اللوحة بتديره (بانر Managing profile)</td>
+<td>التبديل بين الوكلاء</td>
+<td><code>POST /api/profiles/active</code></td>
+</tr>
+<tr>
+<td><strong>تعديل SOUL.md</strong> + <strong>حفظ SOUL</strong></td>
+<td>محرر نصي لملف شخصية البروفايل — "شخصية / موجه النظام"</td>
+<td>برمجة سلوك البوت بكلماتك</td>
+<td><code>GET/PUT /api/profiles/{name}/soul</code></td>
+</tr>
+<tr>
+<td><strong>Change model (تغيير الموديل)</strong></td>
+<td>منتقي موديل للبروفايل</td>
+<td>لكل بوت موديله</td>
+<td><code>PUT /api/profiles/{name}/model</code></td>
+</tr>
+<tr>
+<td><strong>Edit description / Auto-generate</strong></td>
+<td>وصف البروفايل بالإيد أو "الـAI يولّده" — "بيتستخدم لتوجيه مهام كانبان حسب الدور"</td>
+<td>وصف دقيق = توجيه مهام أفضل</td>
+<td><code>PUT /api/profiles/{name}/description</code> + <code>POST …/describe-auto</code></td>
+</tr>
+<tr>
+<td><strong>إعادة تسمية (Rename)</strong></td>
+<td>تغيير الاسم</td>
+<td>تنظيم</td>
+<td><code>PATCH /api/profiles/{name}</code></td>
+</tr>
+<tr>
+<td><strong>نسخ أمر CLI (Copy CLI command)</strong></td>
+<td>ينسخ أمر التيرمنال اللي يشغّل البروفايل</td>
+<td>تشغيله من SSH</td>
+<td><code>GET /api/profiles/{name}/setup-command</code></td>
+</tr>
+<tr>
+<td><strong>حذف البروفايل</strong> ⚠️</td>
+<td>"ده يحذف نهائيًا الملف الشخصي — الإعدادات، المفاتيح، الذكريات، الجلسات، المهارات، مهام cron. لا يمكن التراجع"</td>
+<td>تنظيف نهائي</td>
+<td><code>DELETE /api/profiles/{name}</code></td>
+</tr>
+<tr>
+<td>(في نموذج الإنشاء: <strong>Clone config from</strong> / <strong>Clone everything (memories, sessions, skills, state)</strong> / <strong>Don't seed bundled skills</strong>)</td>
+<td>استنساخ بروفايل كامل</td>
+<td>تفرعة بوت ناجح</td>
+<td>POST /api/profiles</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>3.15 بانِي البروفايل — Profile Builder (<code>/profiles/new</code>)</h3>
+<p>ويزارد 5 خطوات لإنشاء بروفايل جديد (ProfileBuilderPage-BPUS4Amr.js).</p>
+<table>
+<thead>
+<tr>
+<th>الخطوة</th>
+<th>العناصر</th>
+<th>بيعمل إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Identity</strong></td>
+<td><strong>Profile name</strong> ("أحرف صغيرة وأرقام و- و_؛ يبدأ بحرف أو رقم") + <strong>Description (optional)</strong> ("بماذا يتفوق هذا الوكيل؟")</td>
+<td>هوية البوت</td>
+</tr>
+<tr>
+<td><strong>2. Model</strong></td>
+<td>منتقي "اختر الموديل+المزوّد لهذا البروفايل" أو <strong>Use default (set later)</strong> + فلتر</td>
+<td>موديل البوت</td>
+</tr>
+<tr>
+<td><strong>3. Skills</strong></td>
+<td>"ابدأ من حزمة المهارات الافتراضية الكاملة (موصى به)" + checkboxes + <strong>Add from the skills hub</strong> + فلتر</td>
+<td>مهارات البوت</td>
+</tr>
+<tr>
+<td><strong>4. MCPs</strong></td>
+<td><strong>Add server</strong>: اسم، نقل (HTTP/stdio)، URL + <strong>HTTP authentication (Bearer token)</strong> أو "بعد الإنشاء افتح صفحة MCP واستخدم Authenticate لإكمال OAuth"، أو Command/Args/Environment</td>
+<td>أدوات البوت الخارجية</td>
+</tr>
+<tr>
+<td><strong>5. Review</strong></td>
+<td>ملخص + أزرار <strong>Back / Next / Create profile</strong></td>
+<td>إنشاء نهائي → <code>POST /api/profiles</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>3.16 صفحة الإعدادات — Config (<code>/config</code>)</h3>
+<p>محرر config.yaml الكامل بواجهة مصنّفة (أمان أكبر من تعديل YAML بإيدك).</p>
+<table>
+<thead>
+<tr>
+<th>العنصر/الزرار</th>
+<th>بيعمل إيه</th>
+<th>إمتى تستخدمه</th>
+<th>وراه إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>الأقسام (Sections)</strong></td>
+<td>تصنيفات: عام / العامل / المتصفح / الضغط / التفويض / العرض / التسجيل / الذاكرة / الأمان / STT / الطرفية / TTS / الصوت / Discord / إضافي</td>
+<td>التنقل</td>
+<td><code>GET /api/config/schema</code></td>
+</tr>
+<tr>
+<td>خانة <strong>بحث</strong> + فلاتر</td>
+<td>"لا توجد حقول تطابق {query}"</td>
+<td>قفل سريع على مفتاح</td>
+<td>client-side</td>
+</tr>
+<tr>
+<td><strong>إعادة التعيين للافتراضيات</strong> (لكل قسم)</td>
+<td>"ده بيحدّث النموذج فقط — التغييرات مش بتتكتب في config.yaml لحد ما تدوس حفظ"</td>
+<td>تراجع تجريبي</td>
+<td><code>GET /api/config/defaults</code></td>
+</tr>
+<tr>
+<td>زرار <strong>حفظ (Save)</strong></td>
+<td>كتابة عميقة merge للإعدادات</td>
+<td>تثبيت التغييرات</td>
+<td><code>PUT /api/config</code></td>
+</tr>
+<tr>
+<td><strong>تصدير الإعدادات كـ JSON / استيراد من JSON</strong></td>
+<td>نسخة احتياطية/نقل</td>
+<td>قبل تجارب كبيرة</td>
+<td>client-side + PUT</td>
+</tr>
+<tr>
+<td><strong>إعدادات YAML الأولية (Raw YAML)</strong> + حفظ</td>
+<td>محرر نصي مباشر لكل الملف + "فشل حفظ YAML" لو البنية غلط ⚠️</td>
+<td>تحرير متقدم</td>
+<td><code>GET/PUT /api/config/raw</code></td>
+</tr>
+<tr>
+<td>بنر "المسار: ~/.hermes/config.yaml"</td>
+<td>بيان شفافية للمكان المكتوب</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>3.17 صفحة المفاتيح — Keys / Env (<code>/env</code>)</h3>
+<p>إدارة كل مفاتيح API والأسرار في <code>~/.hermes/.env</code>.</p>
+<table>
+<thead>
+<tr>
+<th>العنصر/الزرار</th>
+<th>بيعمل إيه</th>
+<th>إمتى تستخدمه</th>
+<th>وراه إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>أقسام <strong>مزوِّدو LLM</strong></td>
+<td>كروت لكل مزوّد: <strong>Nous Portal, Anthropic, DashScope (Qwen), DeepSeek, Gemini, GLM / Z.AI, Hugging Face, Kimi / Moonshot, MiniMax, OpenCode Go, OpenCode Zen, OpenRouter, Xiaomi MiMo, Upstage Solar</strong> + شارة "N من M مزوّدين مكوَّنين"</td>
+<td>إدارة المفاتيح</td>
+<td><code>GET /api/env</code></td>
+</tr>
+<tr>
+<td>زرار <strong>الحصول على المفتاح / Set</strong> + <strong>إدخال القيمة</strong></td>
+<td>يضيف/يستبدل قيمة مفتاح (مع معاينة "استبدال القيمة الحالية (…)")</td>
+<td>إدخال مفتاح جديد</td>
+<td><code>PUT /api/env</code></td>
+</tr>
+<tr>
+<td><strong>إظهار القيمة الحقيقية / إخفاء القيمة</strong></td>
+<td>كشف مؤقت للقيمة (محدود: 5 كشفات كل 30 ثانية للجلسة)</td>
+<td>تدقيق</td>
+<td><code>POST /api/env/reveal</code></td>
+</tr>
+<tr>
+<td>مسح مفتاح ⚠️</td>
+<td>"سيتم إزالة القيمة المخزنة لهذا المتغير من ملف .env"</td>
+<td>تنظيف</td>
+<td><code>DELETE /api/env</code></td>
+</tr>
+<tr>
+<td><strong>إظهار/إخفاء المتقدمة</strong></td>
+<td>مفاتيح متقدمة إضافية</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>قسم <strong>Custom Keys (مفاتيح مخصصة)</strong></td>
+<td>"متغيرات بيئة عشوائية بتتخزن في .env اللي هرمس مش بيتعرف عليها — استخدمها لحقن متغيرات لمهارات أو سيرفرات MCP أو أدواتك" + <strong>Add a custom key</strong> (اسم متغير بأحرف/أرقام/underscore)</td>
+<td>أدوات مخصصة</td>
+<td>نفس الـendpoints</td>
+</tr>
+<tr>
+<td>ملاحظة السلوك الحي</td>
+<td>"التغييرات بتتحفظ على القرص فورًا. الجلسات النشطة بتلتقط المفاتيح الجديدة تلقائيًا"</td>
+<td>مفيش restart مطلوب</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>3.18 صفحة النظام — System (<code>/system</code>)</h3>
+<p>غرفة محركات السيرفر: معلومات الجهاز، تحديث هرمس، البوابة، الكيراتور، خزنة المفاتيح، الذاكرة، النسخ الاحتياطي، والتشخيصات. (أكبر صفحة — 92 عنصر UI).</p>
+<table>
+<thead>
+<tr>
+<th>العنصر/الزرار</th>
+<th>بيعمل إيه</th>
+<th>إمتى تستخدمه</th>
+<th>وراه إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>كارت معلومات الجهاز</td>
+<td><strong>OS / Arch / Host / Python / Hermes (الإصدار) / latest / Memory / Uptime / Load avg</strong></td>
+<td>فحص سريع</td>
+<td><code>GET /api/system/stats</code> + <code>/api/status</code></td>
+</tr>
+<tr>
+<td>زرار <strong>Check for updates</strong> + <strong>Update now (تحديث Hermes)</strong> ⚠️</td>
+<td>"ده بيشغّل hermes update وبيعيد تشغيل الـgateway بعده" — <strong>على سيرفر سيلينا بيظهر: "تحديثات Hermes تُدار خارج هذه اللوحة"</strong> (سلينا بتمنعه عمدًا بسبب عقد الريباتش — تحذير رقم 1!)</td>
+<td>ممنوع فعليًا هنا</td>
+<td><code>POST /api/hermes/update</code> (+<code>/check</code>)</td>
+</tr>
+<tr>
+<td><strong>Manage subscription / hermes portal</strong></td>
+<td>رابط إدارة اشتراك Nous Portal</td>
+<td>لو بتستخدم بوابة Nous</td>
+<td><code>/api/portal</code></td>
+</tr>
+<tr>
+<td>كارت <strong>البوابة (Gateway)</strong>: أزرار <strong>Start / Restart / Stop</strong></td>
+<td>تشغيل/إعادة/إيقاف عملية الـgateway بتاعة هرمس (كل منصات المراسلة بتقع وتقوم معاها)</td>
+<td>عند تعليق قناة</td>
+<td><code>POST /api/gateway/start|restart|stop</code></td>
+</tr>
+<tr>
+<td><strong>Restart the shared gateway? → Restart all</strong> ⚠️</td>
+<td>تأكيد إعادة تشغيل بوابة مشتركة بين البروفايلات</td>
+<td>صيانة شاملة</td>
+<td>نفس الـendpoint</td>
+</tr>
+<tr>
+<td><strong>Migrate to a single multiplexed gateway</strong></td>
+<td>"ملفاتك الشخصية كل واحد بيدير بوابة خاصة. بوابة واحدة متعددة الإرسال بتخدم كل البروفايل من عملية واحدة" — دمج بوابات البروفايلات في عملية واحدة</td>
+<td>تقليل استهلاك RAM لو عندك بروفايلات كتير</td>
+<td><code>GET /api/gateway/migrate/plan</code> ثم <code>POST /api/gateway/migrate</code></td>
+</tr>
+<tr>
+<td><strong>Open console (افتح الكونسول) / Reconnect console / Close</strong></td>
+<td>تيرمنال إداري مباشر في المتصفح (مش شات)</td>
+<td>تشخيص سريع بدون SSH</td>
+<td>WS <code>/api/console</code></td>
+</tr>
+<tr>
+<td>كارت <strong>Curator review</strong>: <strong>Run now / Pause / Resume / Open logs</strong></td>
+<td>الكيراتور = مهمة مراجعة استخدام المهارات الخلفية؛ تشغّله فورًا أو توقفه</td>
+<td>ضبط جودة المهارات</td>
+<td><code>POST /api/curator/run</code> + <code>PUT /api/curator/paused</code></td>
+</tr>
+<tr>
+<td><strong>Credentials pool (تجمع بيانات الاعتماد) → Add key</strong></td>
+<td>"المزوّد الخارجي" (مثال: openrouter) + "API key" (مثال: sk-…) + "Label" — بيتخزن في <code>/root/.hermes/credentials/pool.json</code> والوكيل بيدور على المفاتيح</td>
+<td><strong>توزيع حمل مفاتيح متعددة لنفس المزوّد (rotation)</strong> — أداة توفير حقيقية</td>
+<td><code>GET/POST /api/credentials/pool</code> + <code>DELETE /api/credentials/pool/{provider}/{label}</code> ⚠️ "هل تريد إزالة مفتاح API المجمع؟"</td>
+</tr>
+<tr>
+<td>كارت <strong>Memory</strong>: <strong>Reset MEMORY.md / Reset USER.md / Reset all</strong> ⚠️</td>
+<td>"ده يمحو نهائيًا ملفات الذاكرة المدمجة المحددة"</td>
+<td>تصفير ذاكرة الوكيل</td>
+<td><code>POST /api/memory/reset</code></td>
+</tr>
+<tr>
+<td>مزوّد الذاكرة الحالي + "غيّره من Plugins → configure"</td>
+<td>يعرض memory.provider الحالي (لو مزوّد خارجي)</td>
+<td>—</td>
+<td><code>GET /api/memory</code></td>
+</tr>
+<tr>
+<td>كارت <strong>Shell hooks → New shell hook</strong></td>
+<td>حقول: <strong>Event / Command (absolute path) / Matcher (optional) / Timeout (s)</strong> + خيار "Approve now (منح الموافقة ليعمل؛ وإلا يبقى مهيأً لكن غير نشط)" — "خطافات الشل تشغّل أوامر عشوائية على هذا الجهاز. أضف فقط سكربتات تثق فيها. يسري عند إعادة تشغيل gateway/جلسة القادمة" ⚠️</td>
+<td>تشغيل سكربت عند أحداث محددة (automation على مستوى الجهاز)</td>
+<td><code>GET/POST/DELETE /api/ops/hooks</code></td>
+</tr>
+<tr>
+<td><strong>Remove hook</strong> ⚠️</td>
+<td>"إزالة هذا الخطاف من الإعدادات وإبطال موافقته؟"</td>
+<td>تنظيف</td>
+<td>DELETE نفسه</td>
+</tr>
+<tr>
+<td>أزرار <strong>التشخيصات (Ops)</strong>: <strong>Run doctor / Security audit / Update skills / Prompt size / Support dump / Migrate config</strong></td>
+<td>فحص شامل / تدقيق أمني / تحديث فهرس المهارات / قياس حجم البرومبت / حزمة دعم / ترحيل إعدادات</td>
+<td>الصيانة الدورية</td>
+<td><code>POST /api/ops/doctor|security-audit|prompt-size|dump|config-migrate</code></td>
+</tr>
+<tr>
+<td><strong>Checkpoints → Prune</strong> ⚠️</td>
+<td>"حذف مخزن نقاط الرجوع؟ نقاط /rollback الحالية ستُفقد"</td>
+<td>تنظيف</td>
+<td><code>POST /api/ops/checkpoints/prune</code></td>
+</tr>
+<tr>
+<td><strong>Full backup → Create backup / Download backup</strong></td>
+<td>نسخة احتياطية كاملة لهيرمس home ثم تنزيلها</td>
+<td><strong>قبل أي تحديث أو تجربة</strong></td>
+<td><code>POST /api/ops/backup</code> ثم <code>GET /api/ops/backup/download</code></td>
+</tr>
+<tr>
+<td><strong>Restore from backup upload / Restore from backups path</strong> ⚠️</td>
+<td>"سيستبدل هذا إعدادات Hermes الحالية ومهاراته وجلساته وبياناته بمحتويات {الأرشيف}. لا يمكن التراجع"</td>
+<td>استرجاع كارثي</td>
+<td><code>POST /api/ops/import-upload</code> / <code>POST /api/ops/import</code></td>
+</tr>
+<tr>
+<td><strong>Share debug report</strong></td>
+<td>"يرفع معلومات النظام + السجلات لخدمة paste عامة ويرجّع روابط لفريق Hermes — تحذف تلقائيًا بعد 6 ساعات" + خيار "إخفاء الرموز على شكل بيانات اعتماد قبل الرفع (موصى به)"</td>
+<td>طلب دعم من Nous</td>
+<td><code>POST /api/ops/debug-share</code></td>
+</tr>
+<tr>
+<td><strong>Tool Gateway routing</strong></td>
+<td>عرض حالة توجيه أدوات البوابة (proxy/relay)</td>
+<td>تدقيق</td>
+<td><code>/api/status</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>3.19 صفحة التوثيق — Docs (<code>/docs</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>العنصر</th>
+<th>بيعمل إيه</th>
+<th>وراه إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>إطار مدمج</td>
+<td>بيعرض توثيق هرمس الرسمي</td>
+<td>iframe إلى <code>https://hermes-agent.nousresearch.com/docs/</code></td>
+</tr>
+<tr>
+<td>زرار <strong>فتح التوثيق في تبويب جديد</strong></td>
+<td>نفس التوثيق خارج اللوحة</td>
+<td>رابط مباشر</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4) قدرات هرمس ورا الكواليس (كل اللي ملكوش صفحة)</h2>
+<h3>4.1 عيلة أوامر CLI (<code>hermes …</code>)</h3>
+<p>أنت واقف على <code>hermes</code> binary (<code>/usr/local/bin/hermes</code>). أهم الأوامر (ANAL20-A3): <code>hermes chat</code> (TUI)، <code>hermes dashboard</code> (اللوحة)، <code>hermes gateway start|stop</code> (بوابة الرسائل)، <code>hermes models</code> (إدارة الموديلات)، <code>hermes auth &lt;provider&gt;</code> (تسجيلات OAuth)، <code>hermes skills search|install</code>، <code>hermes mcp</code>، <code>hermes cron add|tick|status</code>، <code>hermes plugins</code>، <code>hermes profiles</code>، <code>hermes doctor</code> (فحص شامل)، <code>hermes update</code> ⚠️ (ممنوع على سيلينا بدون الريباتش — قسم 6)، <code>hermes moa</code>، <code>hermes vault</code>، <code>hermes pets</code>، <code>hermes backup</code>، <code>hermes security audit</code>، <code>hermes logs</code>، <code>hermes pairing</code>، <code>hermes peer|claw</code> (بوابة A2A)…</p>
+<h3>4.2 مصفوفة منصات الـgateway (24 منصة — وحالتها على سيرفر سيلينا)</h3>
+<p>بوابة هرمس المستقلة (hermes-gateway) بتتكلم مع كل المنصات دي. الحالة على سيرفرك <strong>اليوم</strong> (ANAL20-A8 §B.3):</p>
+<table>
+<thead>
+<tr>
+<th>المنصة</th>
+<th>الحالة على السيرفر</th>
+<th>ملاحظة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>webhook</strong></td>
+<td>✅ شغالة (:8644)</td>
+<td>عبر nginx <code>/webhooks/</code></td>
+</tr>
+<tr>
+<td><strong>a2a</strong></td>
+<td>✅ شغالة (:9900، localhost-only)</td>
+<td>بن توكن ⇒ bind محلي — مستخدمة من محرك توالي</td>
+</tr>
+<tr>
+<td><strong>api_server</strong></td>
+<td>❌ معطّلة (نايمة عمدًا)</td>
+<td>أضخم قدرة نايمة — قسم 5</td>
+</tr>
+<tr>
+<td><strong>telegram</strong></td>
+<td>❌ الـadapter معطّل</td>
+<td>سيلينا ليها جسر تيليجرام خاص بيها (selena_channels)</td>
+</tr>
+<tr>
+<td><strong>whatsapp</strong></td>
+<td>❌ الـbridge معطّل</td>
+<td>سيلينا ليها جسر Meta Cloud خاص بيها</td>
+</tr>
+<tr>
+<td>discord / slack / matrix / mattermost / feishu / signal / bluebubbles / homeassistant / email / sms / dingtalk / wecom / weixin / qqbot / yuanbao / google_chat</td>
+<td>❌ غير مهيأة</td>
+<td>كروت جاهزة في صفحة Channels — كلها بمتغيرات env واضحة</td>
+</tr>
+</tbody>
+</table>
+<h3>4.3 محرك MoA (Mixture of Agents)</h3>
+<p>زي ما شفت في صفحة Models: presets فيها <code>reference_models[]</code> (حتى 8 مستشارين متوازيين بحدود سياق محسوبة لكل واحد) + <code>aggregator</code> بيقرأ كل الآراء ويكتب الرد النهائي كـ"الموديل الفاعل". فيه: إيقاف أثناء التشغيل، فاتورة تكلفة لكل مستشار، فلاتر خصوصية (<code>moa.privacy_filter</code>)، تتبعات (<code>moa.save_traces</code>)، و3 إيقاعات fan-out (<code>user_turn / per_iteration / every_n</code>) — (ANAL20-A6 §B.4، agent/moa_loop.py). <strong>محرك "توالي" في سيلينا مبني على نفس التقنية.</strong></p>
+<h3>4.4 الوكلاء الفرعيون و شجرة التفويض (Subagents &amp; Spawn Trees)</h3>
+<p>أي جلسة ممكن تولّد وكلاء فرعيين (delegate tool) بعمق وأهداف — مع <code>subagent.list/interrupt/tail/steer</code> وsnapshot لشجرة التفويض كاملة (<code>spawn_tree.save/list/load</code>).</p>
+<h3>4.5 نظام الكرون الكامل</h3>
+<p>مش مجرد جدول: تنفيذ بجلسة معزولة لكل مهمة، مهام script بدون وكيل، <code>monitor_script/monitor_url</code> لكتم التكرار، <code>context_from</code> لتسلسل المخرجات، <code>failure_deliver</code>، حوادث (incidents) مع تتبع سلاسل الفشل، وقوالب blueprints (cron/<em>.py — ANAL20-A8 §B.5). التسليم لـ</em><em>22 منصة</em>* (scheduler_delivery.py:30): telegram, discord, slack, whatsapp, signal, matrix, mattermost, homeassistant, dingtalk, feishu, wecom, wecom_callback, weixin, sms, email, webhook, bluebubbles, qqbot, yuanbao (+plugins).</p>
+<h3>4.6 بروتوكول A2A (المنفذ 9900) — شغال حاليًا</h3>
+<p>هرمس معروض كـ"وكيل A2A" للمسار <code>/.well-known/agent-card.json</code> — وكلاء تانيين (من أي نظام) يقدروا يبعتوا مهام JSON-RPC وتتحول لجلسة هرمس حية، مع فلاتر prompt-injection وتنقية بيانات الاعتماد (a2a/adapter.py — ANAL20-A8 §B.3). في الاتجاه المعاكس فيه أدوات <code>a2a_discover/call/list/history/orchestrate</code> لما هرمس نفسه يستدعي وكلاء خارجيين. <strong>سيلينا بتستخدم A2A جوا محرك "توالي" (selena-a2a-mcp :8931).</strong></p>
+<h3>4.7 ACP — هرمس داخل محررات الأكواد</h3>
+<p>adapter بروتوكول ACP (acp_adapter/ — 4,140 سطر) يخلي هرمس وكيل جوا محررات زي Zed: جلسات streaming، أوامر <code>/model /tools /context /reset</code>، موافقات التعديل (edit approvals)… (ANAL20-A8 §A.6).</p>
+<h3>4.8 الـapi_server — واجهة OpenAI-compatible (نايمة عمدًا)</h3>
+<p>منصة <code>api_server</code> (4,026+3,000 سطر) تحوّل هرمس لخدمة API كاملة بمعيار OpenAI: <code>/v1/chat/completions</code>، <code>/v1/responses</code>، <code>/v1/runs</code> (مهام async مع steer/approve/stop + أحداث SSE)، إدارة جلسات كاملة، <code>/v1/skills</code>, <code>/v1/toolsets</code>, <code>/v1/capabilities</code>، رفع/تنزيل artifacts، ومرايا لكل بروفايل <code>/p/{profile}</code>. الحماية بمفتاح <code>API_SERVER_KEY</code> (fail-closed). <strong>الحالة: معطّلة في config — دي أضخم قدرة نايمة (انظر قسم 5).</strong></p>
+<h3>4.9 الذاكرة ومزوّداتها</h3>
+<ul>
+<li>الذاكرة المدمجة: MEMORY.md / USER.md (+ إعادة تعيين من صفحة System).</li>
+<li>مزوّدات خارجية via Plugins (منها holographic memory) — إعدادها من صفحة Plugins.</li>
+<li>ذاكرة سيلينا الخاصة (account/fastchat memories + learning graph) ليها مسارها في abdelsalam.py (PLATFORM_ANALYSIS §A1 B5).</li>
+</ul>
+<h3>4.10 محطات العمل والقدرات التقنية</h3>
+<ul>
+<li><strong>Computer-use</strong>: تحكم كامل في سطح المكتب (screenshots/ماوس/كيبورد) — cua-driver شغال على السيرفر (tools/computer_use/).</li>
+<li><strong>Terminal بـ8 بيئات تنفيذ</strong>: local / docker / ssh / modal / managed_modal / daytona / vercel_sandbox / singularity (tools/environments/).</li>
+<li><strong>المتصفح</strong>: 10 أدوات + بيئات متعددة (Chromium محلي، Camofox، Browserbase، Firecrawl، CDP).</li>
+<li><strong>الويب</strong>: بحث واستخراج على 10+ محركات (tavily, perplexity, exa, firecrawl, brave, searxng, ddgs…).</li>
+<li><strong>Webagent</strong>: وكيل تصفح مؤتمت (hermes_cli/web_agent.py).</li>
+<li><strong>تعلم الجلسة (learning graph)</strong>: خط زمني <code>/journey</code> + عُقد قابلة للتعديل (methods_tools.py learning.frames).</li>
+<li><strong>الحزم والأرشيف</strong>: تصدير/استيراد جلسات كاملة (JSON/HTML/Markdown).</li>
+<li><strong>Checkpoints/Rollback</strong>: نقاط رجوع git لكل تعديل ملف — <code>rollback.list/restore/diff</code>.</li>
+<li><strong>الحساب والفواتير</strong>: محاسبة تكلفة لكل موديل وكل مهمة مساعدة + شريط BillingBlock مع 18 رابط مزوّد.</li>
+<li><strong>Pets</strong>: تميمة سطح مكتب متحركة + <strong>توليد تميمات AI</strong> (pet.generate/hatch).</li>
+<li><strong>Vault</strong>: خزنة بيانات اعتماد مشفّرة (logins/payments/addresses) + ربط مديري كلمات سر خارجيين.</li>
+<li><strong>كرون Chronos</strong>: جدولة خارجية عبر HTTP+JWT لو حبيت تفصل الجدولة عن الـgateway.</li>
+<li><strong>Kanban plugin</strong>: نظام كانبان هرمس الأصلي (47 مسار API، dispatcher كامل، تفكيك مهام تلقائي بـLLM، مراجعة PR…) — <strong>منفصل عن محركات وورك سيلينا</strong> ومتاح كتبويب plugin في اللوحة.</li>
+</ul>
+<hr />
+<h2>5) دليل استغلال هرمس لسيلينا (الأهم!)</h2>
+<blockquote>
+<p><strong>القاعدة الذهبية:</strong> قبل ما نبني أي ميزة جديدة في سيلينا من الصفر — نتأكد الأول: هل هرمس عندها جاهزة؟ في أغلب الحالات الإجابة: <strong>آه، بس مفيش واجهة</strong>. الجدول التالي = خريطة الكنز.</p>
+</blockquote>
+<h3>5.1 جدول "قدرة نايمة → إزاي توقظها → ميزة لسيلينا"</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>القدرة النايمة</th>
+<th>فين موجودة</th>
+<th>إزاي توقظها</th>
+<th>الميزة الجاهزة لسيلينا</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>image.generate (RPC)</strong></td>
+<td>methods_images.py:43 (WS /api/ws)</td>
+<td>زرار "توليد صورة" في واجهة سيلينا يبعت <code>image.generate {prompt, aspect_ratio}</code> (موجود كمان REST: <code>POST /api/tools/image-gen</code>)</td>
+<td>توليد صور للمستخدمين بدون أي باك اند جديد — نفس dispatcher الفلاتر fallback</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>api_server (OpenAI-compatible)</strong></td>
+<td>platforms/api_server.py (معطّل)</td>
+<td>شغّل <code>api_server.enabled: true</code> + <code>API_SERVER_KEY</code> من صفحة Channels</td>
+<td>سيلينا تبقى عندها <strong>API عام بمعيار OpenAI</strong> تبيعه للمطورين — إيراد جديد من نفس المحرك</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Cron → Telegram/WhatsApp</strong></td>
+<td>cron/scheduler_delivery.py (22 منصة)</td>
+<td>مهمة cron من صفحة Cron بتاع هرمس بـdeliver=telegram</td>
+<td>اشتراكات مدفوعة: "سيلينا الصباحية" — ملخص يومي على تيليجرام/واتساب لأي مستخدم Pro</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>A2A inbound :9900</strong></td>
+<td>a2a/adapter.py (شغال)</td>
+<td>تعريفي لعملاء A2A خارجيين (مع A2A_BEARER_TOKEN)</td>
+<td>وكلاء ومواقع تانية تنادي سيلينا كخدمة — سيلينا كـ"Agent as a Service"</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>pdf.attach</strong></td>
+<td>methods_prompt.py:905</td>
+<td>زرار مرفق PDF في الشات يبعت <code>pdf.attach</code> (يحتاج poppler-utils — متأكد إنه موجود؟ اختبر)</td>
+<td>المستخدم يبعت PDF وPDF يتحول صفحات صور والموديل يقرأه — بدون RAG معقد</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>pets (pet.generate/hatch)</strong></td>
+<td>methods_session.py:1480-1601</td>
+<td>تبويب "حيوانك الأليف" — RPC جاهز بالتقدم الستريمي</td>
+<td>ميزة Gamification فريدة: كل مستخدم يولّد تميمة AI خاصة بيه</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Vault المشفّر</strong></td>
+<td>methods_vault.py</td>
+<td>تبويب خزنة في واجهة سيلينا (admin-only للبداية)</td>
+<td>مستخدم Pro يخزن بياناته الحساسة والوكيل يستخدمها بأمان</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Groups / Hosted rooms</strong></td>
+<td>methods_groups.py (18 طريقة)</td>
+<td>إتاحة "غرف جماعية" — عدة وكلاء + مستخدمين في غرفة واحدة</td>
+<td>غرف نقاش متعددة الوكلاء (panel discussion) — ميزة تسويقية قوية</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Subagents + spawn trees</strong></td>
+<td>methods_subagents.py + delegate registry</td>
+<td>عرض شجرة الوكلاء الفرعيين في UI الوورك</td>
+<td>شفافية حقيقية في محركات الوورك — المستخدم يشوف "مين بيعمل إيه"</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>MoA presets</strong></td>
+<td>config.yaml moa + صفحة Models</td>
+<td>بالفعل ورا محرك "توالي" — أضف منتقي presets في UI المحركات</td>
+<td>"وضع الخبراء": رد مبني على 3-4 موديلات — يتباع كخطة أعلى</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>model catalog free-pool</strong></td>
+<td>hermes_cli/free_pool.py + free-pool-health timer</td>
+<td>التوسع في فهرس الموديلات المجانية (موجود جزئيًا في تدوير سيلينا)</td>
+<td>مرونة أكبر في التدوير المجاني + مراقبة صحة المجموع</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Credentials pool (rotation)</strong></td>
+<td>صفحة System → Add key</td>
+<td>ضيف مفاتيح openrouter متعددة</td>
+<td>توافر أعلى وأقسام حصة أكبر للمجاني بدون 429</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Computer-use</strong></td>
+<td>tools/computer_use/ (شغال)</td>
+<td>تفعيله كمهارة for-Work-tasks</td>
+<td>مهام "شغّل الموقع دا واعمل كذا" — تفوق على منافسين</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Terminal 8 بيئات</strong></td>
+<td>tools/environments/</td>
+<td>اختيار بيئة تنفيذ لمهام الوورك (docker/modal/daytona…)</td>
+<td>عزل أمان حقيقي لأكواد المستخدمين + توسع سحابي عند الضغط</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Connectors (OAuth services)</strong></td>
+<td>methods_connectors.py</td>
+<td>بطاقات ربط خدمات (Spotify/GitHub…) في حساب المستخدم</td>
+<td>"سيلينا تتصل بخدماتك" — premium feature</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Webhooks الواردة</strong></td>
+<td>صفحة Webhooks + :8644 (شغالة)</td>
+<td>اشتراك webhook لكل مستخدم Pro</td>
+<td>أتمتة: GitHub push → سيلينا تراجع الكود وتبعت تقرير</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>Session branch/undo/compress</strong></td>
+<td>methods_session.py</td>
+<td>أزرار في UI شات سيلينا (متاحة أصلاً للمستخدم العادي في الـallowlist!)</td>
+<td>"تراجع عن الرد" + "فرّع المحادثة" — أدوات قوة حقيقية</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>Learning graph (/journey)</strong></td>
+<td>methods_tools.py:1101</td>
+<td>تبويب "رحلة تعلمي مع سيلينا"</td>
+<td>Retention: المستخدم يشوف تقدمه — ميزة إدمانية</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>llm.oneshot</strong></td>
+<td>methods_session.py:1145</td>
+<td>استدعاءات عناوين/تصنيف رخيصة من واجهة سيلينا</td>
+<td>عناوين جلسات وتصنيف أسرع بدون بناء agent</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>Foreign sessions import</strong></td>
+<td>methods_session_foreign.py</td>
+<td>زرار "ارفع محادثاتك من ChatGPT" (تحويل صيغة)</td>
+<td>ميزة هجرة المستخدمين من المنافسين</td>
+</tr>
+</tbody>
+</table>
+<h3>5.2 أوامر جاهزة مالهاش واجهة — أعلى 20 من الـ211 طريقة (مرتبة بالقيمة لسيلينا)</h3>
+<p>كل واحدة دي طريقة JSON-RPC على <code>wss://…/api/ws</code> (تذاكر من <code>/api/auth/ws-ticket</code>) — جاهزة على السيرفر اليوم، ومحجوبة عن المستخدمين العاديين بقائمة السماح <code>guard_rpc</code> (تفتحها بإضافتها لـ<code>_NORMAL_USER_METHODS</code>):</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>الأمر</th>
+<th>بيعمل إيه في سطر واحد</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>image.generate</code></td>
+<td>توليد صورة كاملة (dispatcher + fallback) وترجع data URL</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>pdf.attach</code></td>
+<td>تحويل PDF لصور صفحات وضفّها للجلسة</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>file.attach</code></td>
+<td>ترفع أي ملف للجلسة وترجع مرجع <code>@file:</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>session.branch</code></td>
+<td>تفريع المحادثة الحالية لنسخة جديدة</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>session.undo</code></td>
+<td>تراجع N من أدوار المستخدم</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>session.compress</code></td>
+<td>ضغط يدوي للسياق (توفير رموز فوري)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>session.usage</code></td>
+<td>لقطة الرموز والتكلفة للجلسة</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>session.context_breakdown</code></td>
+<td>تفصيل السياق بفئاته (كم ذاكرة/أدوات/نظام)</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>voice.record</code> + <code>voice.tts</code></td>
+<td>تسجيل push-to-talk + نطق نص بالبارج-إن</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>wake.start/feed</code></td>
+<td>كلمة تنبيه "Hey Hermes" — بالـPCM من المتصفح</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>subagent.list/interrupt/tail</code></td>
+<td>مراقبة الوكلاء الفرعيين live</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>groups.create/send/…</code> (18 طريقة)</td>
+<td>غرف جماعية متعددة الوكلاء مع نسخ سجل ومرجعية</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>bot_relay.deliver</code></td>
+<td>توصيل DM بين بروفايلات/اتصالات مختلفة (A2A داخلي)</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>vault.add/list/remove</code></td>
+<td>خزنة بيانات اعتماد مشفّرة</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>handoff.request</code></td>
+<td>تسليم الجلسة لقناة (تيليجرام…) — "كمّل على الموبايل"</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>pet.generate/hatch</code></td>
+<td>توليد واختبار تميمة AI</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>rollback.list/restore/diff</code></td>
+<td>نقاط رجوع الملفات — "رجّع الكود زي ما كان"</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>command.dispatch</code> (بما فيها <code>/moa</code>)</td>
+<td>تشغيل أوامر slash بأي معامل — بوابتك لأوامر القوة</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>session.control</code> (goals/loops/heartbeats)</td>
+<td>أهداف وحلقات ونبضات للجلسة — أتمتة وكيل حقيقية</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>insights.get</code> / <code>project.facts</code></td>
+<td>إحصاءات الاستخدام وحقائق المشروع للمهارات</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>ملاحظة تنفيذية: أي واحدة من دول محتاجة (1) إضافتها لقائمة السماح، (2) زرار/تبويب في واجهة سيلينا، (3) اختبار ملكية الجلسة لو كانت session-scoped. <strong>مفيش باك اند جديد مطلوب.</strong></p>
+</blockquote>
+<h3>5.3 إزاي تفتح أي طريقة منهم لمستخدمي سيلينا (خطوات تقنية دقيقة)</h3>
+<p>كل طريقة WS بتعدي من بواب الحرس <code>guard_rpc</code> قبل أي handler (tui_gateway/server.py:852):</p>
+<ol>
+<li>افتح <code>tui_gateway/selena_isolation.py</code> وابحث عن <code>_NORMAL_USER_METHODS</code> (القايمة الحالية فيها 35 مدخل بس).</li>
+<li>ضيف اسم الطريقة (مثلاً <code>image.generate</code>) للقايمة.</li>
+<li>لو الطريقة session-scoped، تأكد إن فيها فحص ملكية (نمط <code>session_owners</code> — شوف <code>prompt.submit</code> كمثال).</li>
+<li>من واجهة سيلينا: افتح تذكرة من <code>POST /api/auth/ws-ticket</code> ثم <code>wss://…/api/ws?ticket=…</code> وابعت <code>{"method": "image.generate", "params": {…}}</code>.</li>
+<li>بعد أي تحديث لهرمس: راجع القايمة (التحديثات مش بتحفظها — نفس منطق الريباتش، تحذير رقم 1).</li>
+</ol>
+<p>الأخطاء اللي هتلاقيها لو الحرس رفض: <strong>4031</strong> (طريقة مرفوضة للمستخدم العادي)، <strong>4030</strong> (جلسة مش ملكك)، <strong>4090</strong> (حد جلسات)، <strong>4390</strong> (بوابة live)، <strong>4402</strong> (خلصت الكريدتس).</p>
+<h3>5.4 بدائل REST جاهزة فورًا (بدون WS خالص)</h3>
+<p>لو عايز ميزة النهارده بدون أي تعديل في الحرس — دي endpoints REST موجودة وشغالة على نفس السيرفر (من ANAL20-A2 §C):</p>
+<table>
+<thead>
+<tr>
+<th>الendpoint</th>
+<th>بيعمل إيه</th>
+<th>الصلاحية</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /api/tools/image-gen</code></td>
+<td>توليد صور حقيقي → media URL</td>
+<td>user</td>
+</tr>
+<tr>
+<td><code>POST /api/tools/web-search</code></td>
+<td>بحث ويب حقيقي (ddgs cascade)</td>
+<td>user</td>
+</tr>
+<tr>
+<td><code>POST /api/audio/transcribe</code></td>
+<td>صوت → نص (whisper)</td>
+<td>user</td>
+</tr>
+<tr>
+<td><code>POST /api/audio/speak</code></td>
+<td>نص → صوت (TTS)</td>
+<td>user</td>
+</tr>
+<tr>
+<td><code>POST /api/studio/image</code></td>
+<td>صور pollinations/flux (20/يوم)</td>
+<td>user</td>
+</tr>
+<tr>
+<td><code>POST /api/studio/video</code></td>
+<td>فيديو zhipu cogvideox (10/يوم)</td>
+<td>user</td>
+</tr>
+<tr>
+<td><code>POST /api/files/upload</code></td>
+<td>رفع ملفات (سجن الملفات)</td>
+<td>user</td>
+</tr>
+<tr>
+<td><code>GET /api/sessions/{id}/export</code></td>
+<td>تصدير جلسة</td>
+<td>own</td>
+</tr>
+<tr>
+<td><code>POST /api/skills</code></td>
+<td>إنشاء/تعلم مهارة</td>
+<td>user</td>
+</tr>
+<tr>
+<td><code>POST /api/cron/jobs</code></td>
+<td>مهمة مجدولة</td>
+<td>admin</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6) تحذيرات لازم تعرفها</h2>
+<h3>⚠️ 1. عقد الريباتش (The Repatch Contract)</h3>
+<p>سيلينا مش نسخة نظيفة من هرمس — هي <strong>رقع (patches)</strong> فوق الكود الأصلي، والتحديثات الرسمية لهرمس بتمسحها. فيه 8 مُصلِحات marker-checked لازم تعيد تشغيلهم بعد <strong>أي</strong> <code>hermes update</code> (ANAL20-A8 §B.7):
+<code>tools/selena_repatch.sh</code> (هوية سيلينا F2) · <code>selena_repatch_all.sh</code> (المايسترو — شغّل ده) · <code>selena_routers_repatch.sh</code> (تسجيل 7 راوترات سيلينا — بدونها ~90+ endpoint بترجع 404!) · <code>selena_patch_isolation.py</code> (بوابة الأمان P0) · <code>selena_patch_owner.py</code> · <code>selena_patch_ownerfb.py</code> · <code>selena_patch_routers.py</code> · <code>selena_patch_stash.py</code>.
+<strong>الخطر:</strong> لو حدثت هرمس ونفذتش السكربتات: هوية سيلينا بتضيع (الردود ترجع بلسان هرمس الخام)، عزل المستخدمين بيتفك (خطر أمني P0)، وendpoints كاملة بترجع 404 (الشات نفسه ممكن يقع). <strong>عشان كده زرار "Update now" في صفحة System معطّل فعليًا على سيرفرك.</strong></p>
+<h3>⚠️ 2. انحراف البيتين (Dual-home drift)</h3>
+<p>فيه بيتين لهرمس: <code>/home/selena/.hermes</code> (بيت الـdashboard — بيانات سيلينا الحية) و <code>/root/.hermes</code> (بيت الـgateway بتاع root). بعض timers بتشتغل ضد <strong>بيت root</strong> بينما الـdashboard بيقرأ <strong>بيت selena</strong>: <code>selena-db-backup</code> (03:15 — "قواعد البيانات في /root/.hermes")، <code>selena-files-cleanup</code>، و<code>free-pool-health</code>. <strong>الخطر:</strong> النسخ الاحتياطي بياخد نسخة من قواعد بيانات مش اللي بتتحدث من الشات، والتنظيف بيمسح uploads من مكان مختلف عن اللي بيتم الرفع فيه — يعني "نسخة احتياطية" ممكن تكون قديمة و"ملفات مستخدم" عمرها ما بتتنضف (أو العكس). لازم توحّد الـHOME في الـtimers أو تعتمد مسار واحد.</p>
+<h3>⚠️ 3. الزومبي selena-work على 3070</h3>
+<p>سيرفس <code>selena-work</code> (محرك الوورك القديم Next.js) — nginx سحبه من الـroutes، بس العملية لسه <strong>سمعة على البورت 3070</strong>. <strong>الخطر:</strong> بورت مفتوح بيشغّل كود قديم بدون حماية nginx (rate limits/headers) — سطح هجوم زائد وموارد ضايعة. أوقف السيرفس وعطّل الـunit.</p>
+<h3>⚠️ 4. كلمة سر الـbasic_auth مكشوفة نصًا</h3>
+<p><code>dashboard.basic_auth.password: 01000000000Aa.</code> موجودة <strong>نص صريح</strong> في config.yaml (رغم وجود scrypt hash لنفس القيمة جنبها) — وسر الـadmin-key بتاع nginx وأسرار swarm كلها نصية برضه (PLATFORM_ANALYSIS §2.7). <strong>الخطر:</strong> أي قراءة لملف config.yaml (عبر backup مسروق أو أداة قراءة) = تسليم لوحة هرمس كاملة. شيل سطر الـpassword النصي وخلي الـhash هو المرجع، ودوّر على الحاجة لـsecret manager.</p>
+<h3>⚠️ 5. بوابة الـWS بـ223 طريقة شغالة بلا استخدام</h3>
+<p>سيلينا بتستخدم 12 طريقة بس من الـWS gateway — الباقي (~211) شغالة ومحجوبة بالسياسة بس (<code>guard_rpc</code> allowlist). <strong>الخطر:</strong> كل تحديث لهرمس بيغيّر شكل الطرق دي أو بيضيف جديدة — وقائمة السماح مش بتحدّث نفسها. اعمل مراجعة دورية للقائمة (selena_isolation.py) بعد كل تحديث.</p>
+<h3>⚖️ 6. مفتاح تثبيت المحرك الميت (engine-pinning dead key)</h3>
+<p>فيه wiring لإعادة تفعيل "تثبيت المحرك" موجود في الواجهة/الإعدادات لكن <strong>ميت</strong> (dead) في البناء الحالي (PLATFORM_ANALYSIS §2.7: "engine-pinning wiring dead"). <strong>الخطر:</strong> لو زرار/مفتاح اتفعّل من UI هيعمل لا شيء أو سلوك غامض — إما تكمّل الربط أو تشيل المفتاح من الواجهة.</p>
+<h3>⚠️ 7. تباعد ملفات APK (manifest divergence)</h3>
+<p>محدّث أندرويد سيلينا بيقرأ <code>update.json</code> بيوصف إصدار (v2.3.2) بينما الـmanifest بتاع الـAPK نفسه بيقول إصدار تاني (v2.3.1). <strong>الخطر:</strong> التطبيق ممكن يفضل يطلب تحديث في حلقة، أو يرفض تحديث حقيقي. وحّد الإصدارات في الـCI.</p>
+<h3>⚠️ 8. سيلينا-swarm على 0.0.0.0:8300</h3>
+<p>محرك الوورك سامع على <strong>كل الواجهات</strong> (wildcard) مش 127.0.0.1 زي بقية الخدمات — مع tokens داخلية نصية في الكود/الإعدادات (PLATFORM_ANALYSIS §2.7). <strong>الخطر:</strong> البورت ده بيتقفل دلوقتي بـtoken داخلي بس لو اتسرب (SWARM_INTERNAL_TOKEN نصي!) يبقى عندهم محرك مهام كامل ببلاش على سيرفرك. حوّله لـ127.0.0.1 (nginx هو الوحيد اللي محتاجه).</p>
+<h3>🐞 9. خطأ الاستهلاك المزدوج لحصة الصور</h3>
+<p>في مسار توليد الصور بتاع abdelsalam.py (السطور ~9169-9191) الحصة اليومية بتتحسب <strong>مرتين</strong> لنفس الطلب في سيناريو معين. <strong>الخطر:</strong> مستخدم بيقول "النظام ظلمني" وهو فعلاً اتخصم مرتين — إصلاح معروف وموثق في PLATFORM_ANALYSIS §2.7 (fix جاهز يتطبق).</p>
+<hr />
+<h2>7) خلاصة عملية — 10 أوامر/أزرار تبدأ بيهم فورًا</h2>
+<ol>
+<li><strong>افتح اللوحة:</strong> <code>https://selena.example.com/admin</code> → سجّل بحساب الأدمن بتاع سيلينا → ثم <code>3bs / 01000000000Aa.</code> — قلّب على صفحة Chat وشوف التيرمنال الحقيقي.</li>
+<li><strong>اعمل نسخة احتياطية قبل أي حاجة:</strong> صفحة <strong>System → Full backup → Create backup → Download backup</strong>. دي أرخص تأمين لكل حاجة تحتها.</li>
+<li><strong>شغّل تقرير تيليجرام يومي لنفسك:</strong> صفحة <strong>Cron → New cron job</strong> → مطالبة: "لخصلي أخبار التقنية المهمة بالعربي في 10 نقاط" → Daily at 09:00 → <strong>Deliver to: Telegram</strong> → اعمل trigger now للتجربة.</li>
+<li><strong>أضف مفتاح openrouter احتياطي:</strong> صفحة <strong>System → Credentials pool → Add key</strong> (provider=openrouter) — rotation مجاني ضد 429.</li>
+<li><strong>جرّب مهارات الـhub:</strong> صفحة <strong>Skills → Browse hub</strong> → ابحث "web-research" → Install → شغّل الـsecurity scan الأول.</li>
+<li><strong>علم هرمس مهارة من URL:</strong> صفحة <strong>Skills → Learn a skill → URL</strong> → حط دكيومنتيشن API بتاع عميل جديد — وراقب SKILL.md بيتولد.</li>
+<li><strong>اضبط مزيج MoA:</strong> صفحة <strong>Models → Mixture of Agents → Configure</strong> — خلي references: deepseek-v4-pro + glm-5.3:free، وaggregator: الموديل المدفوع الافتراضي — دي نفس تقنية "توالي" وممكن ترفع جودة الردود المميزة.</li>
+<li><strong>ركّب سيرفر MCP من الكتالوج:</strong> صفحة <strong>MCP → Browse catalog</strong> → ثبّت أي سيرفر معتمد (زي context7 للدوكيومنتيشن) — كل سيرفر جديد = قدرة جديدة في <code>/القدرات</code> بتاعة سيلينا.</li>
+<li><strong>راقب تكاليفك الحقيقية:</strong> صفحة <strong>Analytics → 30d</strong> → رتب عمود التكلفة التقريبية → روح لصفحة <strong>Models → Auxiliary tasks → Configure</strong> وحط المهام الرخيصة (Title Gen, Compression, Approval) على موديل مجاني.</li>
+<li><strong>افتح قناة API للعالم:</strong> صفحة <strong>Channels → api_server → Configure</strong> → حط <code>API_SERVER_KEY</code> قوي (16+ حرف) → Save &amp; restart — ومن هنا سيلينا عندها endpoint متوافق مع OpenAI تقدر تسعّره للمحترفين.</li>
+</ol>
+<hr />
+<h2>8) سيناريوهات تشخيص سريعة (لو حصل كذا → روح فين)</h2>
+<table>
+<thead>
+<tr>
+<th>الواقعة</th>
+<th>أول حاجة تعملها</th>
+<th>فين</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"الشات في سيلينا واقف"</td>
+<td>شوف حالة الـgateway وأي أخطاء حديثة — ثم سجل الـdashboard نفسه</td>
+<td>صفحة System (كارت البوابة) ثم صفحة Logs (level=error)</td>
+</tr>
+<tr>
+<td>"ردود سيلينا بقت بإنجليزي/شخصية غريبة"</td>
+<td>علامة إن رقعة الهوية ات مسحت — شغّل <code>tools/selena_repatch_all.sh</code> فورًا</td>
+<td>SSH (مش من اللوحة) — تحذير رقم 1</td>
+</tr>
+<tr>
+<td>"موديل معيّن بيفشل"</td>
+<td>شوف آخر استدعاءاته وتكلفته، وبطّل توجيه المهام المساعدة عليه</td>
+<td>صفحة Models → قائمة النماذج → Use as</td>
+</tr>
+<tr>
+<td>"التكلفة طارت فوق المعتاد"</td>
+<td>رتب بالتكلفة في Analytics، وبعدين حط المهام المساعدة الرخيصة على موديل مجاني</td>
+<td>Analytics ثم Models → Auxiliary</td>
+</tr>
+<tr>
+<td>"مهمة cron مش بتنفّذ"</td>
+<td>زرار Trigger now + شوف سجل تنفيذها وحالتها (آخر/التالي)</td>
+<td>صفحة Cron → الزرارين جنب المهمة</td>
+</tr>
+<tr>
+<td>"سيرفر MCP بيرجع أدوات غريطة"</td>
+<td>Test connection وشوف قائمة الأدوات الحية</td>
+<td>صفحة MCP → Test connection</td>
+</tr>
+<tr>
+<td>"البلكن ستورجي مخنوق"</td>
+<td>Prune old sessions + Delete empty + حذف ملفات قديمة</td>
+<td>Sessions → Overview، ثم Files</td>
+</tr>
+<tr>
+<td>"عايز أجرب موديل جديد قبل تعيينه للمنصة"</td>
+<td>Models Center (في واجهة سيلينا) فيه اختبار حقيقي بلاتنسي/تكلفة — أو من تيرمنال Chat بـ<code>/model</code> مؤقتًا</td>
+<td>صفحة Chat (تجربة) أو واجهة سيلينا</td>
+</tr>
+<tr>
+<td>"قناة تيليجرام بتاعة هرمس مش بترّد"</td>
+<td>كارت المنصة → Test، وبعدها Restart gateway لو عدلت حاجة</td>
+<td>صفحة Channels</td>
+</tr>
+<tr>
+<td>"مستخدم مجهول بيبعت على بوت القناة"</td>
+<td>وافق أو ارفض من طلبات الإقران (عمر الطلب ساعة)</td>
+<td>صفحة Pairing</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>ملحق أ: خريطة الـendpoints السريعة لكل صفحة</h2>
+<p>(كل د Paths بتتحقق موجودة في عميل الواجهة api-Da5EV8dv.js وتتعامل مع باك اند web_routers/* — التفاصيل الكاملة في ANAL20-A2.)</p>
+<table>
+<thead>
+<tr>
+<th>الصفحة</th>
+<th>أهم الـendpoints اللي بتضرب عليها</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chat</td>
+<td>WS <code>/api/ws</code> · WS <code>/api/pty</code> · WS <code>/api/events</code> · <code>/api/model/info</code> · <code>/api/model/options</code> · <code>/api/model/set</code> · <code>/api/chat/image-upload</code> · <code>/api/sessions?limit=30</code></td>
+</tr>
+<tr>
+<td>Sessions</td>
+<td><code>/api/sessions</code> (+<code>/search</code>،<code>/stats</code>،<code>/empty</code>،<code>/bulk-delete</code>،<code>/import</code>،<code>/prune</code>،<code>/{id}</code>،<code>/{id}/messages</code>،<code>/{id}/export</code>)</td>
+</tr>
+<tr>
+<td>Files</td>
+<td><code>/api/files</code> (+<code>/read</code>،<code>/upload-stream</code>،<code>/mkdir</code>، DELETE)</td>
+</tr>
+<tr>
+<td>Analytics</td>
+<td><code>/api/analytics/usage?days=</code> · <code>/api/analytics/models?days=</code></td>
+</tr>
+<tr>
+<td>Models</td>
+<td><code>/api/model/{info,options,auxiliary,moa,set}</code> · <code>/api/analytics/models</code></td>
+</tr>
+<tr>
+<td>Logs</td>
+<td><code>/api/logs?file=&amp;lines=&amp;level=&amp;component=&amp;search=</code></td>
+</tr>
+<tr>
+<td>Cron</td>
+<td><code>/api/cron/jobs</code> CRUD (+<code>/pause</code>،<code>/resume</code>،<code>/trigger</code>) · <code>/api/cron/blueprints</code> · <code>/api/cron/delivery-targets</code></td>
+</tr>
+<tr>
+<td>Skills</td>
+<td><code>/api/skills</code> (+<code>/toggle</code>،<code>/content</code>) · <code>/api/tools/toolsets*</code> · <code>/api/skills/hub/{search,install,uninstall,update,preview,scan,sources}</code></td>
+</tr>
+<tr>
+<td>Plugins</td>
+<td><code>/api/dashboard/plugins</code> (+<code>/rescan</code>،<code>/hub</code>،<code>/catalog</code>) · <code>/api/dashboard/agent-plugins/*</code> · <code>/api/dashboard/plugin-providers</code></td>
+</tr>
+<tr>
+<td>MCP</td>
+<td><code>/api/mcp/servers</code> CRUD (+<code>/test</code>،<code>/auth</code>،<code>/enabled</code>) · <code>/api/mcp/catalog</code> (+<code>/install</code>) · <code>/api/mcp/oauth/flows/*</code></td>
+</tr>
+<tr>
+<td>Channels</td>
+<td><code>/api/messaging/platforms</code> (+<code>/{id}</code>،<code>/test</code>) · onboarding telegram/whatsapp (<code>/start</code>،<code>/{id}</code>،<code>/apply</code>) · <code>/api/gateway/restart</code></td>
+</tr>
+<tr>
+<td>Webhooks</td>
+<td><code>/api/webhooks</code> (+<code>/enable</code>،<code>/{id}</code>،<code>/{id}/enabled</code>)</td>
+</tr>
+<tr>
+<td>Pairing</td>
+<td><code>/api/pairing</code> (+<code>/approve</code>،<code>/revoke</code>،<code>/clear-pending</code>)</td>
+</tr>
+<tr>
+<td>Profiles</td>
+<td><code>/api/profiles</code> CRUD (+<code>/active</code>،<code>/{name}/soul|description|model|describe-auto|setup-command</code>)</td>
+</tr>
+<tr>
+<td>Config</td>
+<td><code>/api/config</code> (+<code>/schema</code>،<code>/defaults</code>،<code>/raw</code>)</td>
+</tr>
+<tr>
+<td>Env/Keys</td>
+<td><code>/api/env</code> (GET/PUT/DELETE) · <code>/api/env/reveal</code></td>
+</tr>
+<tr>
+<td>System</td>
+<td><code>/api/system/stats</code> · <code>/api/hermes/update*</code> · <code>/api/gateway/{start,stop,restart,migrate}</code> · <code>/api/curator*</code> · <code>/api/credentials/pool</code> · <code>/api/memory*</code> · <code>/api/ops/*</code> · WS <code>/api/console</code></td>
+</tr>
+<tr>
+<td>Docs</td>
+<td>(بدون API — iframe توثيق خارجي)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>ملحق ب: مناطق الأدوار (مين مسموح له بإيه على اللوحة)</h2>
+<p>الباك اند بيفصل 3 مستويات (ANAL20-A2 §C-1 legend):</p>
+<ul>
+<li><strong>user (أي مستخدم مسجّل):</strong> قراءة الجلسات الخاصة بيه + الشات + الصور/الصوت/الملفات في سجنه + إنشاء مهارة.</li>
+<li><strong>admin:</strong> كل صفحات اللوحة فعليًا (prefixes زي <code>/api/config*</code>، <code>/api/env</code>، <code>/api/cron</code>، <code>/api/mcp</code>، <code>/api/messaging</code>، <code>/api/profiles</code>… كلها admin-gated) — ده انت.</li>
+<li><strong>superadmin:</strong> إضافيًا: Models Center، إعادة تشغيل الخدمات (restart)، غرفة المحركات.</li>
+</ul>
+<h2>ملحق: بطاقة مرجع سريعة</h2>
+<table class="keep">
+<thead>
+<tr>
+<th>بيان</th>
+<th>قيمة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>عنوان اللوحة</td>
+<td>https://selena.example.com/admin (prefix ورا nginx)</td>
+</tr>
+<tr>
+<td>السيرفس</td>
+<td><code>hermes-dashboard</code> على 127.0.0.1:8000 (systemd)</td>
+</tr>
+<tr>
+<td>دخول هرمس</td>
+<td>basic_auth: <code>3bs</code> (config.yaml <code>dashboard.basic_auth</code>)</td>
+</tr>
+<tr>
+<td>بيت هرمس</td>
+<td><code>/home/selena/.hermes</code> (config.yaml, SOUL.md, state.db)</td>
+</tr>
+<tr>
+<td>الكود</td>
+<td><code>/usr/local/lib/hermes-agent</code></td>
+</tr>
+<tr>
+<td>منافذ العائلة</td>
+<td>8000 (اللوحة+API) · 8644 (webhooks) · 9900 (A2A) · 8931 (a2a-mcp) · 8300 (swarm — wildcard!)</td>
+</tr>
+<tr>
+<td>عدد صفحات اللوحة</td>
+<td>19 صفحة + تبويبات plugins</td>
+</tr>
+<tr>
+<td>مساحة الـAPI الأمامية</td>
+<td>169 endpoint في عميل الواجهة (api-Da5EV8dv.js)</td>
+</tr>
+<tr>
+<td>بوابة WS</td>
+<td>223 طريقة JSON-RPC — سيلينا بتستخدم 12</td>
+</tr>
+<tr>
+<td>أوامر الريباتش</td>
+<td><code>selena_repatch_all.sh</code> بعد أي تحديث لهرمس (إجباري)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<div class="chap">
+  <div class="kicker">PART 03 — CLOSING</div>
+  <div class="ctitle">إزاي تستخدم الدليل ده عمليًا</div>
+  <div class="divider"></div>
+</div>
+
+<p><strong>١ — قبل أي ميزة جديدة:</strong> افتح قسم ٥ (دليل الاستغلال) وقسم ٥.٢ (أعلى ٢٠ أمر جاهز). لو القدرة موجودة هناك، فالشغل كله بيبقى فرونت إند بس: زرار في واجهة سيلينا يفتح تذكرة WS ويبعت الأمر — من غير أي باك اند جديد. لو مش موجودة، ساعتها بس نبنيها من الصفر.</p>
+<p><strong>٢ — كل يوم أو اتنين:</strong> افتح صفحة Analytics من اللوحة (٧ أو ٣٠ يوم) ورتب عمود التكلفة — واظبط المهام المساعدة الرخيصة (Titles، Compression، Approval) على موديل مجاني من صفحة Models. دي أرخص طريق لتقليل فاتورة OpenRouter من غير ما تضحّي بجودة الردود الرئيسية.</p>
+<p><strong>٣ — قبل أي تجربة كبيرة:</strong> اعمل Full backup من صفحة System ونزّله عندك. ولو حصل أي سلوك غريب بعد تحديث — افتح SSH وشغّل selena_repatch_all.sh فورًا (دي أول حاجة تجري في سيناريو «الردود رجعت بلسان هرمس الخام»).</p>
+<p><strong>٤ — للقراءة المريحة:</strong> الدليل ده متقسم عمدًا: الأقسام ١-٢ للسياق، قسم ٣ (كل صفحة وكل زرار) مرجع ترجع له بالحاجة، وقسم ٥ هو خريطة الكنز اللي بتتوسع كل ما تقراها. خليها قريبة وأي فكرة جديدة تربطها فورًا بقدرة من القدرات النائمة العشرين.</p>
+
+</div>
+
+
+<div class="ending">
+  <div class="glyph">☤</div>
+  <div class="big">كل حاجة في الدليل ده مثبتة بالكود — مفيش زرار متخيّل.</div>
+  <div class="sub">اقرأه على راحتك، وارجع لقسم 5 (دليل الاستغلال) كل مرة تيجي في بالك فكرة ميزة جديدة — الغالب إن هرمس عندها جاهزة وماشية على السيرفر من غير واجهة.</div>
+  <div class="files">
+    <div class="k">— الملفات المرجعية الدائمة —</div>
+    <div class="row"><span class="fn">PLATFORM_ANALYSIS.md</span><span class="d">التقرير الكامل (654KB / 5,129 سطر)</span></div>
+    <div class="row"><span class="fn">analysis-sections/ANAL21-HERMES-GUIDE.md</span><span class="d">دليل هرمس الكامل (مصدر هذا الـPDF)</span></div>
+    <div class="row"><span class="fn">analysis-sections/ANAL20-A*.md</span><span class="d">12 قسم التحليل العميق</span></div>
+  </div>
+  <div class="edition">SELENA · HERMES AGENT — INTERNAL OWNER EDITION — 2026-09-24</div>
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Selena">
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F4DE8A"/>
+    <stop offset=".5" stop-color="#DDB33F"/>
+    <stop offset="1" stop-color="#A97820"/>
+  </linearGradient></defs>
+<rect width="64" height="64" fill="#10100F"/>
+<path d="M8 20h48v18h-48Z" fill="url(#gold)"/>
+<path d="M16 25h12v8h-12ZM36 25h12v8h-12Z" fill="#10100F"/>
+<path d="M20 4h8v12h-8ZM36 4h8v12h-8Z" fill="url(#gold)"/>
+<path d="M26 42h12v18h-12ZM8 42h6v12h-6ZM50 42h6v12h-6Z" fill="url(#gold)"/>
+</svg>

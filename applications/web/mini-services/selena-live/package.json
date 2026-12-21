@@ -1,0 +1,13 @@
+{
+  "name": "selena-live-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "PORT=3103 NEXT_BASE=http://localhost:3000 bun --hot index.ts"
+  },
+  "dependencies": {
+    "socket.io": "^4.8.3",
+    "z-ai-web-dev-sdk": "^0.0.18"
+  }
+}

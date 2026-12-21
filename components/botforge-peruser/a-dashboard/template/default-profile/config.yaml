@@ -1,0 +1,8 @@
+# Golden default template (candidate only, synthetic, NO credentials).
+# Copied -- never symlinked -- into each per-user root at provisioning.
+# No model, provider, or key is set here: a candidate user root must get
+# its model credentials only via that user's own sign-in flow, never by
+# copying the global root's .env.
+agents:
+  defaults:
+    model: ""

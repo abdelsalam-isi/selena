@@ -1,0 +1,232 @@
+/* ============================================================
+   Selena theme layer — additive visual skin for the Hermes Webapp.
+   Owner order: "ديزاين سيلينا يتركب فوق كطبقه فوق ويب اب هرمس".
+
+   HOW IT WORKS (read before editing):
+   - This file is UNLAYERED on purpose. The app's own tokens live in
+     `@layer base` (src/styles.css) and `@layer theme` (Tailwind v4 @theme
+     inline). Unlayered author rules beat layered rules at any order, so
+     these redefinitions win over the app's stylesheet-level tokens.
+   - They do NOT beat INLINE styles. themes/context.tsx applyTheme()
+     paints a subset of tokens inline on <html> (all --theme-* seeds and
+     --theme-mix-*, plus --dt-border/--dt-input/--dt-ring/--dt-muted,
+     --dt-*-foreground, --dt-composer-ring, --dt-destructive*,
+     --dt-sidebar-border, --dt-user-bubble-border, --ui-success,
+     --dt-font-sans, --dt-font-mono, typography knobs). Those are
+     deliberately NOT redefined here — a rule for them would be dead code.
+     Their inline values for the Selena preset are already brand-correct
+     (gold ring, gold composer ring, Obsidian primary ink).
+   - Everything redefined here is a token the app does NOT paint inline:
+     the --dt-* / --ui-* tokens that styles.css component rules AND
+     Tailwind utilities read directly (verified in the built CSS:
+     .bg-background { background-color: var(--dt-background) }).
+     NOTE on Tailwind v4 `@theme inline`: utilities bypass the --color-*
+     names entirely (there is no --color-background in the built CSS),
+     so this file defines NO --color-* mirrors — they would be dead code.
+     Same for --font-sans: .font-sans reads var(--dt-font-sans) directly;
+     the body face is set by one rule in selena-overrides.css instead.
+   - Scoped to [data-hermes-theme='selena'] (set by applyTheme; 'selena'
+     is the default skin). Other skins are untouched. Dark mode is the
+     same selector + .dark (also set by applyTheme).
+   - NO component/JSX/state/hook/animation change. NO position change.
+     NO display / overflow / animation / transition / height / width /
+     margin / padding / position rules. NO !important. The composer keeps
+     its 22px radius (rounded-[22px] in composer/index.tsx, T9 decision).
+   - Fonts are self-hosted woff2 in ./fonts/ (Fontsource builds of Inter
+     400/600/800 and IBM Plex Sans Arabic 400/600/700, unicode-range
+     subsets from Google Fonts). No external request at runtime.
+   - The two things tokens cannot express (body face, wordmark face)
+     live in selena-overrides.css, one reviewed rule each.
+   ============================================================ */
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/ibm-plex-sans-arabic-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/ibm-plex-sans-arabic-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/ibm-plex-sans-arabic-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/inter-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/inter-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/inter-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/inter-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('./fonts/inter-latin-ext-800-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('./fonts/inter-latin-800-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* ── Shared (both modes) ────────────────────────────────────────────────
+   Scoped to the Selena skin ONLY (data-hermes-theme="selena", painted by
+   themes/context.tsx applyTheme()). Any other skin (nous, catppuccin, …)
+   is untouched by this file. The .dark class (also painted by applyTheme)
+   selects the dark block below. */
+:root[data-hermes-theme='selena'] {
+  /* Selena shape (v2, owner-approved): Primer rounded — 6px buttons/inputs,
+     8px cards. Pinned, not changed. The composer keeps its own 22px
+     (rounded-[22px] in composer/index.tsx, T9 mobile-track decision). */
+  --radius: 0.5rem;
+  --radius-scalar: 0.5;
+
+  /* Gold primary fill + Obsidian ink — same in both modes (already the
+     styles.css value; pinned here so the brand role survives preset drift). */
+  --dt-primary: #ddb33f;
+}
+
+/* ── Light: Warm Ivory #F7F5EF base, Obsidian #10100F ink ───────────────
+   Only tokens applyTheme() does NOT paint inline are redefined here.
+   Inline-painted (and therefore deliberately NOT listed — a stylesheet
+   rule for them would be dead code): all --theme-* seeds and --theme-mix-*,
+   --dt-primary-foreground, --dt-secondary-foreground, --dt-accent-foreground,
+   --dt-border, --dt-input, --dt-ring, --dt-muted, --dt-midground-foreground,
+   --dt-primary-solid(-foreground), --dt-composer-ring, --dt-destructive(-foreground),
+   --dt-sidebar-border, --dt-user-bubble-border, --ui-success, --dt-font-sans,
+   --dt-font-mono, --dt-base-size/line-height/letter-spacing, --noise-opacity-mul.
+   Those keep their inline values, which for the Selena preset are already
+   brand-correct (gold ring, gold composer ring, Obsidian primary ink).
+   (Tailwind v4 @theme inline bypasses --color-* entirely — see the file
+   header — so no --color-* mirrors are defined.) */
+:root[data-hermes-theme='selena'] {
+  /* Master knobs. Every derived text/stroke/row/control token in styles.css
+     is a color-mix of these two, so re-basing them re-bases the whole UI. */
+  --ui-base: #10100f;
+  --ui-accent: #a97820;
+  --ui-accent-secondary: #a97820;
+  --ui-warm: #a97820;
+
+  /* Surfaces. --ui-bg-* are the sources the *-surface-background tokens
+     derive from; the surface tokens themselves are NOT overridden, so the
+     glass/clear modes ([data-hermes-glass] etc.) keep transparentizing them. */
+  --ui-bg-chrome: #f7f5ef;
+  --ui-bg-sidebar: color-mix(in srgb, #10100f 5%, #f7f5ef);
+  --ui-bg-editor: #fdfbf4;
+  --ui-bg-elevated: #fdfbf4;
+  --ui-bg-input: #f7f5ef;
+  --ui-chat-bubble-background: color-mix(in srgb, #ddb33f 8%, #f7f5ef);
+  --ui-widget-surface-background: #fdfbf4;
+  --ui-selection-background: color-mix(in srgb, #f4de8a 55%, transparent);
+
+  /* shadcn / Tailwind tokens (stylesheet level only). */
+  --dt-background: #f7f5ef;
+  --dt-foreground: #10100f;
+  --dt-card: #fdfbf4;
+  --dt-card-foreground: #10100f;
+  --dt-muted-foreground: color-mix(in srgb, #10100f 54%, transparent);
+  --dt-popover: #fdfbf4;
+  --dt-popover-foreground: #10100f;
+  --dt-secondary: color-mix(in srgb, #a97820 7%, #f7f5ef);
+  --dt-accent: color-mix(in srgb, #a97820 10%, #f7f5ef);
+  --dt-midground: #a97820;
+  --dt-user-bubble: color-mix(in srgb, #ddb33f 8%, #f7f5ef);
+
+  /* Tailwind @theme mirrors (what bg-background / text-foreground / … read). */
+}
+
+/* ── Dark: Obsidian #10100F base, Warm Ivory #F7F5EF ink, Gold #DDB33F ─── */
+:root[data-hermes-theme='selena'].dark {
+  --ui-base: #f7f5ef;
+  --ui-accent: #ddb33f;
+  --ui-accent-secondary: #ddb33f;
+  --ui-warm: #ddb33f;
+
+  --ui-bg-chrome: #10100f;
+  --ui-bg-sidebar: #10100f;
+  --ui-bg-editor: #1a1917;
+  --ui-bg-elevated: #1a1917;
+  --ui-bg-input: #1a1917;
+  --ui-chat-bubble-background: color-mix(in srgb, #ddb33f 8%, #10100f);
+  --ui-widget-surface-background: color-mix(in srgb, #1a1917 88%, #000);
+  --ui-selection-background: color-mix(in srgb, #f4de8a 38%, transparent);
+
+  --dt-background: #10100f;
+  --dt-foreground: #f7f5ef;
+  --dt-card: #1a1917;
+  --dt-card-foreground: #f7f5ef;
+  --dt-muted-foreground: color-mix(in srgb, #f7f5ef 54%, transparent);
+  --dt-popover: #1a1917;
+  --dt-popover-foreground: #f7f5ef;
+  --dt-secondary: color-mix(in srgb, #ddb33f 14%, #10100f);
+  --dt-accent: color-mix(in srgb, #ddb33f 10%, #10100f);
+  --dt-midground: #ddb33f;
+  --dt-user-bubble: color-mix(in srgb, #ddb33f 8%, #10100f);
+
+}

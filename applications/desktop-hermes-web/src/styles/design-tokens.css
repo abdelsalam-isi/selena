@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+/*
+ * design-tokens.css — THE single source of design for the whole UI.
+ * PLAN.md §8: every colour / font / spacing / radius / shadow / motion
+ * token lives here. No component may hard-code a colour — components use
+ * only the Tailwind utilities generated from @theme below.
+ *
+ * Skin: Selena identity (gold on dark).
+ * Layout: Hermes Desktop (literal placement — see shell components).
+ *
+ * Brand source: ~/workspace/selena-brand-identity.md
+ *   Obsidian #10100F · Warm Ivory #F7F5EF · Gold Light #F4DE8A
+ *   Gold #DDB33F · Gold Deep #A97820
+ * Fonts: Inter (Latin) + IBM Plex Sans Arabic (Arabic), system fallbacks.
+ *   Font files are NOT downloaded yet — stacks fall back to system fonts.
+ */
+
+@theme {
+  /* ---- Selena brand colours (exact) ---- */
+  --color-obsidian: #10100f;
+  --color-ivory: #f7f5ef;
+  --color-gold-light: #f4de8a;
+  --color-gold: #ddb33f;
+  --color-gold-deep: #a97820;
+
+  /* ---- Surfaces: tints of Obsidian, never a foreign hue ---- */
+  --color-surface: #10100f;
+  --color-surface-raised: #1a1917;
+  --color-surface-sunken: #0a0a09;
+  --color-surface-overlay: #211f1c;
+  --color-surface-hover: #262320;
+
+  /* ---- Text on dark ---- */
+  --color-text: #f7f5ef;
+  --color-text-muted: #b8b2a4;
+  --color-text-faint: #7d776b;
+  --color-text-on-gold: #10100f;
+
+  /* ---- Borders & dividers ---- */
+  --color-border: #2e2a24;
+  --color-border-strong: #4a4234;
+  --color-border-gold: #a97820;
+  --color-border-gold-bright: #ddb33f;
+
+  /* ---- Accent = Gold (single accent family) ---- */
+  --color-accent: #ddb33f;
+  --color-accent-soft: #f4de8a;
+  --color-accent-deep: #a97820;
+  --color-accent-hover: #e8c65a;
+  --color-accent-active: #c9a02f;
+
+  /* ---- Semantic states, tinted from the brand palette only ---- */
+  --color-success: #8fae6b;
+  --color-success-bg: #1d2417;
+  --color-warning: #ddb33f;
+  --color-warning-bg: #241d0e;
+  --color-danger: #d96a4f;
+  --color-danger-bg: #2a1712;
+  --color-info: #f4de8a;
+  --color-info-bg: #211f14;
+
+  /* ---- Fonts ---- */
+  --font-sans:
+    "Inter", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-arabic:
+    "IBM Plex Sans Arabic", "Inter", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --font-mono:
+    ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-display: "IBM Plex Sans", "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  /* ---- Type scale ---- */
+  --text-display: 2.5rem;
+  --text-title: 1.5rem;
+  --text-heading: 1.125rem;
+  --text-body: 0.875rem;
+  --text-small: 0.75rem;
+  --text-caption: 0.6875rem;
+
+  /* ---- Spacing (shell rhythm) ---- */
+  --spacing-shell: 0.5rem;
+  --spacing-rail: 15rem;
+  --spacing-rail-narrow: 12.5rem;
+  --spacing-titlebar: 2.5rem;
+  --spacing-statusbar: 1.75rem;
+
+  /* ---- Radii ---- */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* ---- Shadows (warm, gold-tinged, never cold blue) ---- */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.45);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.6);
+  --shadow-gold: 0 0 0 1px rgb(221 179 63 / 0.35), 0 8px 24px rgb(221 179 63 / 0.12);
+
+  /* ---- Motion ---- */
+  --transition-fast: 120ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 320ms ease;
+  --animate-fade-in: fade-in 200ms ease both;
+  --animate-slide-up: slide-up 200ms ease both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ---- Base: the app is dark Obsidian with Ivory text, always ---- */
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  [dir="rtl"] body {
+    font-family: var(--font-arabic);
+  }
+
+  ::selection {
+    background-color: var(--color-gold-deep);
+    color: var(--color-ivory);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+
+  /* Scrollbars stay inside the palette */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--color-border-strong);
+    border-radius: var(--radius-full);
+  }
+  *::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+}
+
+/* ---- Shared shell primitives (layout only; colours from tokens) ---- */
+@layer components {
+  .shell-panel {
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+  }
+
+  .shell-panel-raised {
+    background-color: var(--color-surface-raised);
+    border-color: var(--color-border);
+  }
+
+  .shell-divider {
+    border-color: var(--color-border);
+  }
+
+  .nav-row {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: var(--spacing-shell);
+    border-radius: var(--radius-md);
+    padding: 0.5rem 0.75rem;
+    text-align: start;
+    color: var(--color-text-muted);
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+  .nav-row:hover {
+    background-color: var(--color-surface-hover);
+    color: var(--color-text);
+  }
+  .nav-row[aria-current="page"] {
+    background-color: var(--color-surface-hover);
+    color: var(--color-gold-light);
+    box-shadow: inset 2px 0 0 var(--color-gold);
+  }
+  [dir="rtl"] .nav-row[aria-current="page"] {
+    box-shadow: inset -2px 0 0 var(--color-gold);
+  }
+
+  .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+  .icon-button:hover {
+    background-color: var(--color-surface-hover);
+    color: var(--color-text);
+  }
+  .icon-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .gold-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-md);
+    background-color: var(--color-gold);
+    color: var(--color-text-on-gold);
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    transition: background-color var(--transition-fast);
+  }
+  .gold-button:hover {
+    background-color: var(--color-accent-hover);
+  }
+
+  .ghost-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-text);
+    padding: 0.5rem 1rem;
+    transition: background-color var(--transition-fast);
+  }
+  .ghost-button:hover {
+    background-color: var(--color-surface-hover);
+  }
+}

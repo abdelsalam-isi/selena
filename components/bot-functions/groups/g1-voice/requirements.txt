@@ -1,0 +1,11 @@
+# Runtime dependency of the Hermes STT candidate (local engine only).
+# The engine module itself imports nothing here at import time;
+# faster-whisper is imported lazily, only when the local backend runs.
+# The Gemini backend needs no dependency (stdlib urllib).
+# Tested with faster-whisper 1.2.1 + av 12.3.0 on Python 3.12 (see
+# REPORT.md §4). DO NOT let pip float `av` to 13+: faster-whisper
+# 1.2.1 calls av.open(metadata_errors=...) which PyAV 13+ removed —
+# transcription then fails with "unexpected keyword argument
+# 'metadata_errors'". That failure was hit and fixed during the build.
+faster-whisper==1.2.1
+av==12.3.0

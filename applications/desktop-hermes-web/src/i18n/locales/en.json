@@ -1,0 +1,250 @@
+{
+  "app": {
+    "name": "Hermes Desktop Web",
+    "tagline": "Layout from Desktop, skin from Selena."
+  },
+  "common": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "close": "Close",
+    "loading": "Loading…",
+    "notConnected": "Not connected yet",
+    "retry": "Retry",
+    "save": "Save",
+    "search": "Search",
+    "send": "Send",
+    "create": "Create",
+    "refresh": "Refresh",
+    "delete": "Delete",
+    "rename": "Rename",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "archive": "Archive",
+    "hide": "Hide",
+    "show": "Show",
+    "stop": "Stop",
+    "errorTitle": "Something went wrong",
+    "newSession": "New session",
+    "none": "None yet"
+  },
+  "layout": {
+    "advanced": "Advanced",
+    "simple": "Simple"
+  },
+  "nav": {
+    "artifacts": "Artifacts",
+    "bots": "Bots",
+    "capabilities": "Capabilities",
+    "messaging": "Messaging",
+    "projects": "Projects",
+    "scheduledJobs": "Scheduled jobs",
+    "sessions": "Sessions"
+  },
+  "page": {
+    "agents": {
+      "description": "Coordination surface (name only in the Desktop reference). No documented detail — built only from what is documented.",
+      "title": "Agents"
+    },
+    "artifacts": {
+      "description": "Gallery of images, files and links produced by sessions. Nothing produced yet — generated outputs will appear here as sessions produce them.",
+      "title": "Artifacts"
+    },
+    "bots": {
+      "description": "Bot roster and permanent bot conversations. No bots are connected yet.",
+      "title": "Bots"
+    },
+    "callLedger": {
+      "description": "Plugin page. Seven tabs: Live, Trend, Log, Quota, Wallet, Keys, Models, plus CSV export. Shown only when the plugin is installed.",
+      "title": "Call Ledger"
+    },
+    "capabilities": {
+      "description": "Skills, tools, MCP servers, plugins and connectors for this profile.",
+      "title": "Capabilities"
+    },
+    "commandCenter": {
+      "description": "Command Center is a shortcut and a status-bar item in Desktop — not a full page. No documented detail beyond that.",
+      "title": "Command Center"
+    },
+    "cron": {
+      "description": "Scheduled jobs: create, pause, resume, delete, test, and run history. No jobs exist yet.",
+      "title": "Scheduled Jobs"
+    },
+    "files": {
+      "description": "File browser for the session working directory. Follows agent edits as they happen.",
+      "title": "Files"
+    },
+    "gitReview": {
+      "description": "Git review: uncommitted, branch and last-turn diffs, stage, commit and pull requests. No diffs in the current working directory.",
+      "title": "Git Review"
+    },
+    "kanban": {
+      "description": "Plugin page. Board and ticket dialog. Shown only when the plugin is installed.",
+      "title": "Kanban"
+    },
+    "memoryGraph": {
+      "description": "Memory star map. Nothing learned yet — as Hermes builds skills and memories for your work, they appear here.",
+      "title": "Memory Graph"
+    },
+    "memoryWiki": {
+      "description": "Plugin page. A wiki assembled from sessions. Shown only when the plugin is installed.",
+      "title": "Memory Wiki"
+    },
+    "messaging": {
+      "description": "One card per platform — Telegram, WhatsApp, Discord, Slack and more. No channel is set up yet.",
+      "title": "Messaging"
+    },
+    "modelLeaderboard": {
+      "description": "Plugin page. Model leaderboard. Shown only when the plugin is installed.",
+      "title": "Model Leaderboard"
+    },
+    "notConnectedNote": "This page is not connected to the backend yet. Nothing here is live data.",
+    "onboarding": {
+      "description": "First run: pick a provider, or choose later. Guest setup and Basic / Elite layout choice.",
+      "title": "Welcome to Hermes"
+    },
+    "preview": {
+      "description": "In-app browser preview with annotation pins. Needs a live session page to preview.",
+      "title": "Preview"
+    },
+    "projects": {
+      "description": "Projects map to repositories and paths, with worktrees and a Git cockpit. No projects yet.",
+      "title": "Projects"
+    },
+    "rooms": {
+      "description": "Group rooms: stacked avatars, member counts, collapsible threads. No rooms exist yet.",
+      "title": "Group Rooms"
+    },
+    "sessions": {
+      "description": "Sessions and chat. Start a new session to talk to Hermes.",
+      "title": "Sessions"
+    },
+    "settings": {
+      "description": "Model, providers, appearance, safety, memory, workspace, voice, chat, advanced, gateways, web access, shortcuts, plugins and profiles. Provider keys are hidden by design and never shown in this UI.",
+      "title": "Settings"
+    },
+    "subagents": {
+      "description": "Live delegation frame: count, names, elapsed time and last activity, with Steer and Stop. Appears above the composer only during live delegation.",
+      "title": "Subagents"
+    },
+    "terminal": {
+      "description": "Terminal is AI-only in this web UI.",
+      "title": "Terminal"
+    }
+  },
+  "palette": {
+    "empty": "No matching sessions, views or actions.",
+    "goTo": "Go to",
+    "hint": "Search sessions, views, and actions",
+    "placeholder": "Search sessions, views, and actions",
+    "spawnTree": "Spawn tree — name only, content undocumented"
+  },
+  "rightRail": {
+    "files": "Files",
+    "gitReview": "Git review",
+    "terminal": "Terminal"
+  },
+  "shell": {
+    "hudDesktopOnly": "Desktop-only",
+    "hudTitle": "HUD (desktop-only)",
+    "layoutEditorTitle": "Layout editor",
+    "profileRail": "Profile rail",
+    "settingsTitle": "Settings"
+  },
+  "status": {
+    "context": "Context",
+    "gateway": "Gateway",
+    "model": "No model",
+    "profile": "No profile",
+    "yolo": "YOLO"
+  },
+  "terminal": {
+    "aiOnly": "AI-only. The terminal is used by the agent only — there is no interactive shell for users in this web UI.",
+    "aiOnlyTitle": "Terminal is AI-only"
+  },
+  "sessions": {
+    "empty": "No sessions yet",
+    "emptyHint": "Start a new session to talk to Hermes.",
+    "searchPlaceholder": "Search sessions…",
+    "pinned": "Pinned",
+    "all": "Sessions",
+    "renameTitle": "Rename session",
+    "deleteConfirm": "Delete this session?",
+    "importTitle": "Import sessions",
+    "importHint": "Snapshot only — no live link. Pick a Claude Code or Codex session export to preview it here.",
+    "importPick": "Choose a snapshot file",
+    "importEmpty": "No file picked yet.",
+    "importSessions": "sessions in snapshot",
+    "importNotAvailable": "Import into the gateway is not available yet — this is a preview only.",
+    "timeline": "Timeline",
+    "timelineEmpty": "No turns yet.",
+    "loadError": "Could not load sessions. Check the connection and try again.",
+    "notLive": "Live check not done yet — the gateway is down, so this page is built but not verified live.",
+    "sending": "Sending…",
+    "thinking": "Thinking…",
+    "attach": "Attach a file",
+    "modelPlaceholder": "Choose a model",
+    "modelsLoadError": "Could not load models.",
+    "approvalTitle": "Approval needed",
+    "approve": "Approve",
+    "deny": "Deny",
+    "errorCard": "The last turn failed.",
+    "errorRetry": "Retry",
+    "errorSwitchProvider": "Switch provider",
+    "you": "You",
+    "assistant": "Hermes",
+    "toolSummary": "Tools used",
+    "chatEmpty": "Type a task, question, or snippet.",
+    "newChatHint": "Start a new session or pick one from the list.",
+    "historyEmpty": "No messages yet.",
+    "streamFallback": "Live streaming failed — sent through the gateway instead.",
+    "voiceUnavailable": "Voice input is not available through the gateway."
+  },
+  "bots": {
+    "empty": "No bots yet",
+    "emptyHint": "Create a bot to give it a permanent conversation.",
+    "needsYou": "Needs you",
+    "rosterTitle": "Bots",
+    "refresh": "Refresh roster",
+    "rosterPartial": "Bot list loads through bot_relay.roster.sync (partially verified) — not yet proven live.",
+    "createTitle": "New bot",
+    "createName": "Name",
+    "createBotTitle": "Title",
+    "createDescription": "Description",
+    "advanced": "Advanced",
+    "model": "Model",
+    "soul": "SOUL",
+    "skills": "Skills",
+    "mcp": "MCP servers",
+    "create": "Create bot",
+    "creating": "Creating…",
+    "createUnverified": "Bot creation goes through roster sync — its exact shape is not verified live yet.",
+    "chatEmpty": "Say something to get started.",
+    "chatPlaceholder": "Refine the request",
+    "routines": "Routines",
+    "routinesEmpty": "No scheduled jobs yet for this bot.",
+    "routinesNote": "Routines share the scheduled-jobs store.",
+    "loadError": "Could not load bots. Check the connection and try again.",
+    "chatLoadError": "Could not open the bot chat.",
+    "nameRequired": "A name is required.",
+    "createdNote": "Creation request sent through roster sync (unverified shape)."
+  },
+  "rooms": {
+    "empty": "No rooms yet",
+    "emptyHint": "Create a group chat from the Bots page, or invite members below.",
+    "members": "members",
+    "lastMessage": "Last message",
+    "threads": "Threads",
+    "threadsEmpty": "No threads yet.",
+    "inviteTitle": "Invite members",
+    "invitePlaceholder": "Member name or address",
+    "invite": "Invite",
+    "inviteSent": "Invite sent.",
+    "grantsTitle": "Member grants",
+    "refreshGrants": "Refresh grants",
+    "revokeGrants": "Revoke grants",
+    "liveNote": "Live room discussion runs over the gateway socket — not verified live yet.",
+    "loadError": "Could not load rooms. Check the connection and try again.",
+    "createRoom": "New room",
+    "roomName": "Group name"
+  }
+}

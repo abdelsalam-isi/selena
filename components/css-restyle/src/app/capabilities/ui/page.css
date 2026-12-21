@@ -1,0 +1,76 @@
+/* The one content column every Capabilities tab sits in: search, filters,
+   sections and directory rows all share these edges. */
+:root {
+  /* Shared vertical rhythm, the same on every tab. */
+  --capabilities-gap-controls: 16px; /* search → its filter / segment row */
+  --capabilities-gap-lead: 20px; /* last control row → first section heading */
+  --capabilities-gap-section: 48px; /* one section → the next section's heading */
+  --capabilities-gap-heading: 20px; /* section heading → its cards or rows */
+  --capabilities-gap-sticky: 12px; /* sticky filter row → the bar's bottom edge */
+  --capabilities-inset: 20px; /* headings and copy inset from the card edge */
+}
+
+.capabilities-page,
+.catalog-search-header,
+.catalog-filter-bar,
+.catalog-filtered-results,
+.catalog-discovery {
+  width: 100%;
+  max-width: 1228px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* Scrollers reserve the gutter on both sides so the column stays centred on
+   the same axis as the chrome above it. */
+.capabilities-scroll {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable both-edges;
+}
+
+@container (max-width: 440px) {
+  .capabilities-page,
+  .catalog-search-header,
+  .catalog-filter-bar,
+  .catalog-filtered-results,
+  .catalog-discovery {
+    padding-inline: 12px;
+  }
+}
+
+/* ---- Selena brand: gold-on-dark / gold-on-ivory (CSS-only restyle) ---- */
+/* Light mode (:root): Warm Ivory page, Obsidian text, gold accents. */
+:root .capabilities-page {
+  --capabilities-surface: #F7F5EF;
+  --capabilities-text: #10100F;
+  --capabilities-gold: #DDB33F;
+  --capabilities-gold-deep: #A97820;
+  background-color: #F7F5EF;
+  color: #10100F;
+}
+
+/* Dark mode (:root.dark): Obsidian page, Warm Ivory text, gold accents. */
+:root.dark .capabilities-page {
+  --capabilities-surface: #10100F;
+  --capabilities-text: #F7F5EF;
+  --capabilities-gold: #DDB33F;
+  --capabilities-gold-deep: #A97820;
+  background-color: #10100F;
+  color: #F7F5EF;
+}
+
+/* Warm gold scrollbar thumb on the capabilities scroller (look only). */
+.capabilities-scroll::-webkit-scrollbar-thumb {
+  background: #A97820;
+}
+
+.capabilities-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:root.dark .capabilities-scroll::-webkit-scrollbar-thumb {
+  background: #DDB33F;
+}

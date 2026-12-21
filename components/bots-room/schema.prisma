@@ -1,0 +1,521 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============ SELENA — the REAL app (merged, no isolated version) ============
+// Conversations + messages persist SERVER-SIDE so AI replies survive
+// closing the browser (background continuation) — owner directive.
+// Schema is additive over the previously deployed DB (data preserved).
+
+model ChatSession {
+  id        String    @id @default(uuid())
+  title     String    @default("محادثة جديدة")
+  userId    String? // platform user id (null = legacy/dev rows)
+  mode      String    @default("chat") // chat | work | live
+  pinned    Boolean   @default(false)
+  archived  Boolean   @default(false)
+  // PARITY-RESET — خريطة الجلسة على وكيل هيرمس الحقيقي (stored session
+  // id من session.create/resume) — الدور بيتنفذ على الوكيل نفسه.
+  hermesSid String?
+  // V26: السياق الضخم (شات الشغل ٣M / العادي ١M) — ملخص دوّار
+  // للرسايل القديمة لما السياق يكبر (الضغط التدريجي)
+  summary   String? // rolling summary of messages older than summaryUpTo
+  summaryUpTo DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  messages  Message[]
+  tasks     Task[]
+}
+
+model Message {
+  id        String      @id @default(uuid())
+  sessionId String
+  session   ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  role      String // "user" | "assistant"
+  content   String
+  // Internal bookkeeping — NEVER surfaced to the end user
+  engine    String?
+  mode      String?
+  model     String? // which model produced it (roster id or null=gemini default)
+  status    String? // null/"done" = complete · "streaming" · "waiting" · "failed" · "cancelled"
+  error     String?
+  thinking  String? // reasoning trace (collapsible in UI)
+  isTask    Boolean     @default(false)
+  attachments Attachment[]
+  // V29 — آلة حالات الدور (أمر المالك: «هستنى» = WAITING مش COMPLETED):
+  // هوية الدور الكاملة (idempotency + تتبع observability) + دورات
+  // الانتظار (الوكيل بيكمل لوحده من غير follow-up من المستخدم).
+  runId          String?   // هوية الدور — مشتركة بين كل دورات الانتظار
+  parentMessageId String?  // رسالة المستخدم اللي بدأت الدور
+  userId         String?   // مالك الدور (عزل + تتبع)
+  waitCount      Int       @default(0) // دورات الانتظار المستهلكة (حد أقصى ٣)
+  waitReason     String?   // اقتباس من كلام الوكيل وقت ما قرر يستنى
+  cancelledAt    DateTime?
+  // V35 (§22) — دليل جلسة MoA التعاونية على الرسالة: JSON كامل
+  // (taskId · plan · contributions[] · toolSummaries · calls · models)
+  moaMeta        String?
+  // Live emotion protocol (written by live-commit)
+  emotion   String?
+  gesture   String?
+  gaze      String?
+  intensity Float?
+  createdAt DateTime    @default(now())
+
+  @@index([sessionId, createdAt])
+  @@index([status]) // V29 — استرجاع الدورات المنتظرة بعد restart
+}
+
+// V27 إصلاح جذري: كان messageId @unique (رسالة = مرفق واحد بس!) — رفع
+// ملفين في رسالة واحدة كان بيكسر الدور كله بـP2002. دلوقتي رسالة
+// واحدة بتشيل كل مرفقاتها (لحد ٤ زي الكومبوزر).
+model Attachment {
+  id        String   @id @default(uuid())
+  messageId String?
+  message   Message? @relation(fields: [messageId], references: [id], onDelete: SetNull)
+  sessionId String
+  name      String
+  mime      String
+  size      Int
+  dataBase64 String @default("")
+  // V28 — المرفق بيتخزن كمان في user-scoped persistent filesystem
+  // والـAI بيوصله بأدوات الملفات (file_read بالاسم أو الـID).
+  fileId    String? // ← FileAsset.id
+  createdAt DateTime @default(now())
+
+  @@index([sessionId])
+  @@index([messageId])
+}
+
+// V27 — مكتبة المستخدم (أمر المالك): كل asset بيتولد أو بيترفع لازم
+// يدخل مكتبة المستخدم ويتقرن بحسابه — مع عزل كامل بين المستخدمين
+// (User A عمره ما يشوف/يوصل لحاجات User B). origin = مصدر الأصل.
+model LibraryItem {
+  id        String   @id @default(uuid())
+  userId    String? // مالك الأصل (null = صفوف قديمة قبل العزل)
+  origin    String   @default("upload") // upload | generated | chat | live
+  type      String // image | audio | video | file | note
+  name      String
+  url       String?
+  content   String?
+  mime      String?
+  size      Int?
+  dataBase64 String?
+  meta      String? // JSON string
+  // V28 — الأصل الدايم على الـfilesystem الخاص بالمستخدم (نقطة ٥/٧):
+  // كل عنصر مكتبة بيتخزن فعليًا في user-scoped persistent storage
+  // والتنزيل بيعدي من مسار المصادقة والملكية.
+  fileId    String? // ← FileAsset.id (ownership-checked download)
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+// V28 — FileAsset: نظام الملفات الجذري (أمر المالك نقطة ٥): لكل مستخدم
+// مساحة ملفات دايمة مستقلة uploads/generated/library/downloads على
+// القرص + record في الداتابيز بالملكية. المسار الفعلي محفوظ في path
+// ومفيش أي API بيكشفه للمستخدم — التنزيل كله عبر /api/files/:id/download
+// بتحقق الملكية.
+model FileAsset {
+  id        String   @id @default(uuid())
+  userId    String // المالك — العزل الكامل
+  category  String   @default("uploads") // uploads | generated | library | downloads
+  origin    String   @default("upload") // upload | generated | agent | task | live | chat
+  name      String // الاسم النظيف المعروض
+  mime      String
+  size      Int
+  path      String // المسار المطلق على السيرفر (داخلي — لا يُكشف)
+  meta      String? // JSON string
+  createdAt DateTime @default(now())
+
+  @@index([userId, category, createdAt])
+  @@index([userId, name])
+}
+
+// V28 — المهام المجدولة (أمر المالك نقطة ٤): صفحة ظاهرة لكل
+// المستخدمين، والتنفيذ معزول بالمستخدم (User A ميريش/مشغل مهام User B).
+// الجدولة: كل X دقائق/ساعات/أيام أو أوقات محددة — والمحرك بيشغلها
+// فعليًا ويحفظ النتيجة.
+model ScheduledTask {
+  id          String    @id @default(uuid())
+  userId      String // المالك — العزل الكامل
+  name        String
+  prompt      String // الأمر اللي بيتنفذ (وكيل حقيقي)
+  mode        String    @default("chat") // chat | work
+  scheduleKind String   @default("interval") // interval | daily | weekly | monthly
+  intervalMinutes Int   @default(60)
+  atTime      String? // "09:30" للأوقات المحددة
+  atDays      String? // "1,8,15,22" (monthly) أو "0-6" (weekly) — JSON string
+  enabled     Boolean   @default(true)
+  lastRunAt   DateTime?
+  lastStatus  String? // ok | failed | running
+  lastResult  String? // آخر ناتج (ملخص)
+  runCount    Int       @default(0)
+  failCount   Int       @default(0)
+  nextRunAt   DateTime? // محسوبة ومحدثة
+  createdAt   DateTime  @default(now())
+
+  @@index([userId, createdAt])
+  @@index([enabled, nextRunAt])
+}
+
+// V28 — وصلات الحسابات (أمر المالك نقطة ٢/٣): WhatsApp/Telegram —
+// الاتصال بيتخزن بملكية المستخدم، والـentitlement بيتحقق في الباك-إند
+// (WhatsApp = PRO/ULTRA بس — حتى لو الطلب اتبعت يدويًا).
+// V32 — AI Capability Parity (أمر المالك): ذاكرة دايمة معزولة للمستخدم.
+// الوكيلة نفسها بتكتب بتقرا: memory_save/memory_search — بنفس ملكية
+// وبنفس السياق اللي بيتحقن لكل دور (زي ملفات المستخدم بالظبط).
+model MemoryNote {
+  id        String   @id @default(uuid())
+  userId    String // المالك — العزل الكامل
+  topic     String? // تصنيف حر (short label)
+  content   String // الملاحظة نفسها
+  origin    String   @default("ai") // ai (كتبها الوكيل) | user (طلب صريح)
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([userId, topic])
+}
+
+model IntegrationConnection {
+  id          String   @id @default(uuid())
+  userId      String // المالك
+  provider    String // whatsapp | telegram
+  status      String   @default("pending") // pending | connected | disconnected | failed
+  phone       String?
+  handle      String? // telegram handle/username
+  meta        String? // JSON — تفاصيل الجلسة (بدون أسرار)
+  connectedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId, provider])
+}
+
+// V28 — جلسات الـDocker sandbox (أمر المالك: Full Capability User Docker):
+// لكل مستخدم container مؤقت بكل قدرات المنصة — TTL أقصاه ٢٤ ساعة ثم
+// تنظيف تلقائي. كل الـoutputs بتتجمع وتتخزن دايم قبل الدمار.
+model SandboxSession {
+  id            String    @id @default(uuid())
+  userId        String // المالك
+  containerId   String?
+  status        String    @default("creating") // creating | ready | running | exited | expired | failed
+  image         String?
+  capabilityManifest String? // JSON — الـmanifest الديناميكي وقت الإنشاء
+  taskId        String? // مهمة مرتبطة (اختياري)
+  outputsCount  Int       @default(0)
+  lastError     String?
+  ttlExpiresAt  DateTime? // أقصى عمر ٢٤ ساعة
+  createdAt     DateTime  @default(now())
+  destroyedAt   DateTime?
+
+  @@index([userId, createdAt])
+  @@index([status, ttlExpiresAt])
+}
+
+// V29 — بانى الجدول الرياضي (أمر المالك نقاط 58-64): خطة تمارين
+// حقيقية محفوظة في الداتابيز لكل مستخدم (حتى ٥ أيام تدريب)، مع بنك
+// تمارين مزروع seed (٤٨ تمرين عربي/إنجليزي). العزل الكامل بالملكية —
+// User A عمره ما يشوف/يعدّل خطة User B.
+// seqId = رقم تسلسلي داخل خطة المستخدم بيكمل بعد أعلى seqId موجود
+// (ممنوع يبدأ من الصفر لو فيه بيانات — نقطة ٦٣).
+model WorkoutPlan {
+  id        String           @id @default(uuid())
+  userId    String // المالك — العزل الكامل
+  title     String           @default("خطة التمارين")
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  exercises WorkoutExercise[]
+
+  @@index([userId, updatedAt])
+}
+
+model WorkoutExercise {
+  id         String       @id @default(uuid())
+  planId     String
+  plan       WorkoutPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  dayIndex   Int // 1..5 (اليوم في الأسبوع التدريبي)
+  orderInDay Int // ترتيب التمرين جوه اليوم
+  seqId      Int // الرقم التسلسلي المعروض للمستخدم (#) — بيكمل من أعلى رقم
+  name       String
+  muscle     String // مجموعة عضلية (عربي)
+  equipment  String // المعدات (عربي)
+  level      String // مبتدئ | متوسط | متقدم
+  sets       Int          @default(3)
+  reps       Int          @default(10)
+  restSec    Int          @default(60)
+  createdAt  DateTime     @default(now())
+
+  @@unique([planId, dayIndex, orderInDay])
+  @@index([planId, dayIndex])
+  @@index([planId, seqId])
+}
+
+// V29 — بنك التمارين (seed حقيقي): ٤٨ تمرين بالاسم العربي/الإنجليزي +
+// مجموعة عضلية + معدات + مستوى صعوبة + وصف قصير. بيتزرع مرة واحدة
+// (idempotent) أول ما الصفحة/API تفتح.
+model WorkoutBankExercise {
+  id           String  @id @default(uuid())
+  name         String // الاسم العربي
+  nameEn       String // الاسم الإنجليزي (للبحث)
+  muscle       String // مجموعة عضلية (عربي)
+  muscleEn     String // مجموعة عضلية (إنجليزي — للبحث)
+  equipment    String // المعدات (عربي)
+  equipmentEn  String // المعدات (إنجليزي — للبحث)
+  level        String // مبتدئ | متوسط | متقدم
+  description  String // وصف قصير بالعربي
+  ord          Int     @default(0)
+
+  @@index([muscle])
+  @@index([ord])
+}
+
+model UserSettings {
+  id        String   @id @default("local")
+  engine    String   @default("auto")
+  mode      String   @default("auto")
+  thinking  Boolean  @default(false)
+  // V26: مستوى التفكير جوه صندوق الكتابة — off | light | medium | deep
+  thinkingLevel String @default("off")
+  workMode  Boolean  @default(false)
+  // PARITY-B4 (§1 — فصل Chat/Fast/Work): نوع الشات المستخدم داخل تجربة
+  // الشات العادية — "chat" (المساعد الكامل) أو "fast" (الردود السريعة
+  // الخفيفة). الـworkMode لسه بيمثل شات الشغل (تجربة مستقلة).
+  chatKind  String   @default("chat")
+  chatModel String? // selected roster model (superadmin only — hidden from users)
+  workModel String? // work-chat model (superadmin picks separately — owner order V25)
+  // T5 — مزوّد هيرمس للموديل المختار من كتالوج هيرمس الحقيقي (slug):
+  // chatModelProvider لشات الوضع السريع · workModelProvider لشات الشغل
+  chatModelProvider String?
+  workModelProvider String?
+  lang      String   @default("ar")
+  voice     String   @default("tongtong")
+  // FIX-B2 — ثيم الواجهة per-user (صفحة الثيمات): id من كتالوج الثيمات
+  // المسموح فقط (aurora/violet/cyan/emerald/rose) · null = الافتراضي
+  theme     String?
+  updatedAt DateTime @updatedAt
+}
+
+model Setting {
+  key   String @id
+  value String
+}
+
+// V29-PET (أمر المالك نقاط ٤٠-٤٤) — بروفايل البتكس per-user للشات:
+// كل مستخدم منصة له صف واحد (مفيش global singleton خالص — pets-demo
+// للصفحة القديمة بس). البتكس لما يتشغّل في الشات بياخد حالته من
+// الرسائل الحية، وصوته من صوت المستخدم نفسه (voice-settings)،
+// وأحداثه بتتمشي على نفس خط SSE بتاع الرسالة الشغالة.
+model PetProfile {
+  id           String   @id @default(uuid())
+  userId       String   @unique // مالك البتكس (عزل كامل userA ≠ userB)
+  petId        String   @default("neko-sleepy") // slug من معرض البتكس
+  petType      String   @default("cat") // النوع (قطة/كلب/روبوت…)
+  name         String   @default("") // الاسم اللي المستخدم سمّاه بيه
+  personality  String   @default("ودودة") // شخصية البتكس في الشات
+  voice        String   @default("") // "" = صوت المستخدم نفسه (voice-settings)
+  mood         String   @default("idle") // آخر مزاج (PET_MOOD_CHANGED)
+  state        String   @default("idle") // آخر حالة runtime (PET_STATE_CHANGED)
+  enabled      Boolean  @default(false) // «شغّل البتكس في الشات»
+  soundEnabled Boolean  @default(false) // «صوت البتكس» (أصوات قصيرة TTS)
+  settings     Json? // إعدادات إضافية (مستقبل) — null = {}
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// BILLMAN-1 (owner order 2026-09-25 #5) — manual subscription payments:
+// user picks a plan → submits رقم الفون + اسم المحوّل + المبلغ + وصل الدفع →
+// admin reviews (accept/reject + ملاحظة توصل لحساب المستخدم).
+// On PRODUCTION the truth lives in selena-billing (direct orders); this table
+// powers the FULL same flow inside the sandbox preview so it can be tested
+// end-to-end exactly like production.
+model PaymentOrder {
+  id           String    @id @default(uuid())
+  userId       String // platform user id (dev in sandbox)
+  userName     String    @default("") // display snapshot
+  planId       String // plus | pro | ultra | boss | team
+  planNameAr   String    @default("")
+  cycle        String    @default("monthly") // monthly | yearly
+  phone        String // رقم الفون اللي حوّل منه
+  senderName   String // اسم المحوّل
+  amountEgp    Float // المبلغ المحوّل
+  receiptData  String    @default("") // data URL of the receipt image
+  status       String    @default("pending") // pending | approved | rejected
+  adminNote    String? // ملاحظة الإدارة — توصل المستخدم على حسابه
+  reviewedAt   DateTime?
+  reviewedBy   String?
+  createdAt    DateTime  @default(now())
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+
+// App-side task records — the REAL execution lives in the swarm engine
+// (swarmTaskId); this row tracks ownership + display metadata.
+model Task {
+  id          String       @id @default(uuid())
+  sessionId   String?
+  session     ChatSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  userId      String?
+  prompt      String
+  engine      String? // swarm | sequential | legacy | file
+  models      String? // JSON array of selected roster model ids
+  swarmTaskId String?
+  status      String       @default("running") // running | done | failed | cancelled
+  result      String?
+  plan        String?
+  createdAt   DateTime     @default(now())
+  doneAt      DateTime?
+  steps       TaskStep[]
+}
+
+model TaskStep {
+  id         String @id @default(uuid())
+  taskId     String
+  task       Task   @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  label      String
+  ord        Int
+  offsetMs   Int    @default(0)
+  durationMs Int    @default(0)
+  tool       String?
+  status     String?
+  result     String?
+  startedAt  DateTime?
+  finishedAt DateTime?
+}
+
+// ═══════════════════════════════════════════════════════════════
+// FIX-C (أمر المالك نقاط ١٧-١٨ + ٣٤): سجل الاستخدام/الفوترة لكل فعل
+// خاضع للفوترة — صف لكل محاولة (allowed أو denied) مع التسوية بعدين.
+// الفصل: quota يومي/أسبوعي (منصة أو محلي) ≠ credits (رصيد مالي) ≠
+// entitlement (باقة). ممنوع تسجيل أي أسرار هنا — IDs وحالات بس.
+model CreditUsage {
+  id              String    @id @default(uuid())
+  userId          String
+  action          String // chat | chat_paid_model | work | image | doc | vision | tts | asr | search | web_read | sandbox | live_voice
+  quotaKind       String? // chat_paid | chat_free | work | image | doc | null (محلي)
+  quotaCharged    Int       @default(0) // وحدات اتخصمت فعلًا (atomic consume)
+  quotaUsed       Int? // عند الرفض: المستخدم قبل الرفض
+  quotaLimit      Int?
+  creditsBalance  Float? // لقطة الرصيد وقت الفحص (null = غير معروف)
+  status          String    @default("executed") // executed | succeeded | failed | denied_quota | denied_credits | denied_entitlement
+  messageId       String? // مرجع التسوية: رسالة/مهمة/جلسة
+  detail          String? // سياق قصير بدون أسرار
+  errorClass      String?
+  latencyMs       Int?
+  createdAt       DateTime  @default(now())
+  settledAt       DateTime?
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+  @@index([action, createdAt])
+}
+
+// ═══════════════════════════════════════════════════════════════
+// API-SERVER (2026-10-17) — مفاتيح الـAPI الرسمية للمنصة: منتجات
+// خارجية تستخدم قدرات سيلينا عبر /api/v1 حسب صلاحيات المفتاح
+// (scopes) وصلاحيات المستخدم المالك (الباقة/العزل) — المفتاح نفسه
+// لا يرفع أي صلاحية فوق صلاحيات صاحبه أبدًا.
+// التخزين: hash SHA-256 فقط (المفتاح الكامل يظهر مرة واحدة عند
+// الإنشاء) + prefix للتعريف في القوائم. الجلسة تُسكّ على مستوى
+// هيرمس (plugin selena-apikeys) بنفس هوية المستخدم — فالعزل
+// والفوترة والاشتراك كلها مسارات الإنتاج نفسها.
+model ApiKey {
+  id          String    @id @default(uuid())
+  userId      String // مالك المفتاح (user_id من selena_users)
+  name        String // اسم تعريفي من المستخدم
+  prefix      String    @unique // أول 12 حرف من المفتاح (للتعريف)
+  keyHash     String    @unique // SHA-256 hex للمفتاح الكامل
+  scopes      String    @default("chat,models,usage") // CSV من SCOPES المعروفة
+  appName     String? // اسم المنتج الخارجي المستخدم للمفتاح
+  status      String    @default("active") // active | revoked
+  createdAt   DateTime  @default(now())
+  lastUsedAt  DateTime?
+  revokedAt   DateTime?
+  expiresAt   DateTime? // انتهاء صلاحية اختياري (null = دائم) — التحقق فوري في الويب والبلاجن
+  requestCount Int      @default(0)
+  // تنبيه إنشائي: ممنوع تخزين المفتاح الصريح هنا — keyHash فقط.
+
+  @@index([userId, status])
+  @@index([keyHash])
+}
+
+// سجل تدقيق مفاتيح الـAPI: إنشاء/إلغاء/استخدام مرفوض — بدون أسرار.
+model ApiKeyEvent {
+  id        String   @id @default(uuid())
+  apiKeyId  String
+  event     String // created | revoked | verified | denied_scope | denied_rate | denied_auth | used
+  ip        String?
+  endpoint  String?
+  detail    String?
+  createdAt DateTime @default(now())
+
+  @@index([apiKeyId, createdAt])
+  @@index([event, createdAt])
+}
+
+// BOTS-ROOM MVP (candidate only) — custom bots + multi-agent rooms.
+// Ownership is a plain userId string, exactly like FileAsset/ScheduledTask:
+// every route filters by the requesting user's id, so a bot/room of user A
+// is invisible to user B (404, never an existence leak). No bot is ever
+// shared: publishing/sharing is NOT BUILT (needs an approval queue).
+model Bot {
+  id            String   @id @default(uuid())
+  userId        String // owner — full isolation
+  name          String
+  persona       String // user-written instructions, sent via session_context
+  avatar        String   @default("🤖")
+  chatSessionId String? // owner's ongoing 1:1 ChatSession with this bot
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  participants  RoomParticipant[]
+  roomMessages  RoomMessage[]
+
+  @@index([userId, createdAt])
+}
+
+model Room {
+  id           String   @id @default(uuid())
+  userId       String // owner — only the owner + owned bots participate
+  title        String
+  status       String   @default("active") // active | paused | stopped
+  maxRounds    Int      @default(10)
+  currentRound Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  participants RoomParticipant[]
+  messages     RoomMessage[]
+
+  @@index([userId, createdAt])
+}
+
+model RoomParticipant {
+  id            String @id @default(uuid())
+  roomId        String
+  room          Room   @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  botId         String
+  bot           Bot    @relation(fields: [botId], references: [id], onDelete: Cascade)
+  order         Int    @default(0)
+  chatSessionId String? // this bot's ChatSession inside this room (keeps context)
+
+  @@unique([roomId, botId])
+  @@index([roomId, order])
+}
+
+model RoomMessage {
+  id        String   @id @default(uuid())
+  roomId    String
+  room      Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  botId     String?
+  bot       Bot?     @relation(fields: [botId], references: [id], onDelete: SetNull)
+  role      String // user | bot | system (system = honest failure notes only)
+  content   String
+  round     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([roomId, createdAt])
+}

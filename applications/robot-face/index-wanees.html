@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020"><title>ونيس</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:#fff;background:#0b1020}
+body{background:radial-gradient(110% 90% at 50% 0%,#1c2a4a 0%,#0e1628 55%,#070b16 100%)}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s}
+#app.sleep{opacity:.4}
+#hud{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:22px;right:22px;display:flex;justify-content:space-between;font-size:15px;color:#bcd7ff;direction:ltr;opacity:.85}
+#listenDot{position:absolute;top:calc(env(safe-area-inset-top) + 44px);right:22px;font-size:14px;color:#9fd8ff}
+#listenDot i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#5ec2ff;margin-left:6px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+/* Normal cute robot face: simple round eyes, small smile. Nothing fancy. */
+#face{position:relative;width:min(92vw,760px);height:min(56vh,500px);cursor:pointer;animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-8px)}}
+.eye{position:absolute;top:14%;width:26%;height:52%;border-radius:50%;
+background:radial-gradient(ellipse 72% 48% at 50% 20%,#e6f7ff 0%,#8fd8ff 34%,#35a5f2 68%,#1470cf 100%);
+box-shadow:0 0 55px rgba(90,190,255,.55),inset 0 -18px 30px rgba(6,60,140,.45);
+overflow:hidden;transition:height .14s,top .14s,border-radius .3s,background .3s}
+#eyeL{left:13%}#eyeR{right:13%}
+.pupil{position:absolute;left:50%;top:55%;width:44%;height:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 42% 34%,#2a4f7e,#08172f 65%);border-radius:50%;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.pupil:before{content:"";position:absolute;left:20%;top:12%;width:36%;height:30%;background:#fff;border-radius:50%}
+.pupil:after{content:"";position:absolute;right:16%;bottom:14%;width:17%;height:14%;background:#cdefff;border-radius:50%}
+.blink .eye,.sleeping .eye{height:5%;top:38%}
+.happy .eye{height:30%;top:34%;border-radius:50% 50% 46% 46%/95% 95% 20% 20%}
+.love .eye{background:radial-gradient(ellipse 72% 48% at 50% 20%,#ffe6f0,#ffa8c8 40%,#ff6aa5 75%,#e02a72);box-shadow:0 0 55px rgba(255,106,165,.6)}
+.love .pupil{background:transparent}
+.love .pupil:before{content:"💙";background:none;width:auto;height:auto;left:50%;top:50%;transform:translate(-50%,-50%);font-size:58px}
+.love .pupil:after{display:none}
+.thinking .pupil{transform:translate(-18%,-105%)}
+.cheek{position:absolute;top:66%;width:15%;height:10%;background:radial-gradient(ellipse,rgba(255,150,175,.65),rgba(255,150,175,0) 70%);border-radius:50%;filter:blur(2px)}
+#cheekL{left:8%}#cheekR{right:8%}
+#mouth{position:absolute;left:50%;top:74%;width:12%;height:9%;transform:translateX(-50%);border-bottom:7px solid #d9f2ff;border-radius:50%;transition:all .2s}
+.speaking #mouth{height:12%;width:10%;background:radial-gradient(ellipse at 50% 30%,#7fd0ff,#14508f 75%);border:4px solid #d9f2ff;animation:talk .2s infinite alternate}
+.sleeping #mouth{width:5%;height:4%}
+@keyframes talk{from{transform:translateX(-50%) scaleY(.45)}to{transform:translateX(-50%) scaleY(1.15)}}
+#zzz{position:absolute;top:2%;right:6%;font-size:42px;color:#bcd7ff;opacity:0}
+.sleeping #zzz{opacity:1;animation:floaty 2.4s ease-in-out infinite}
+#name{font-size:clamp(30px,5vw,48px);font-weight:900;color:#eaf6ff;margin-top:.5vh}
+#status{font-size:clamp(16px,2.8vw,21px);color:#cfe8ff;min-height:1.5em;margin-top:6px;text-align:center;padding:0 20px}
+#bar{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 16px);display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:0 12px}
+button{background:rgba(120,190,255,.12);color:#eaf6ff;border:1.5px solid rgba(150,210,255,.55);border-radius:999px;padding:11px 20px;font-size:16px;font-family:inherit;cursor:pointer}
+button:active{background:rgba(120,190,255,.35)}
+</style></head><body>
+<div id="app">
+<div id="hud"><span id="clock"></span><span id="batt"></span></div>
+<div id="listenDot"><i></i><span id="listenTxt">بيسمع…</span></div>
+<div id="face">
+<div class="eye" id="eyeL"><div class="pupil"></div></div>
+<div class="eye" id="eyeR"><div class="pupil"></div></div>
+<div class="cheek" id="cheekL"></div><div class="cheek" id="cheekR"></div>
+<div id="mouth"></div><div id="zzz">Z z</div>
+</div>
+<div id="name">ونيس</div><div id="status">أنا ونيس يا عبدالسلام، كلّمني على طول</div>
+<div id="bar">
+<button data-s="happy">😊 مبسوط</button>
+<button data-s="love">💙 بحبك</button>
+<button data-s="thinking">🤔 بفكر</button>
+<button data-s="sleeping">😴 نام</button>
+<button id="fs">⛶ ملء الشاشة</button>
+</div></div>
+<script>
+const app=document.getElementById('app'),face=document.getElementById('face'),statusEl=document.getElementById('status'),listenTxt=document.getElementById('listenTxt');
+let state='awake',idleTimer,currentAudio=null,helloDone=false,lastCmd='',lastCmdAt=0;
+function setState(s,msg){state=s;face.className=s==='awake'?'':s;app.classList.toggle('sleep',s==='sleeping');if(msg)statusEl.textContent=msg;armIdle();}
+function armIdle(){clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if(state!=='sleeping')setState('sleeping','نمت… قولّي اصحى يا ونيس')},300000);}
+setInterval(()=>{if(state!=='sleeping'&&Math.random()<.9){face.classList.add('blink');setTimeout(()=>face.classList.remove('blink'),150);}},2600);
+setInterval(()=>{if(state==='awake'){const x=(Math.random()*56-28),y=(Math.random()*34-17);document.querySelectorAll('.pupil').forEach(p=>p.style.transform='translate(calc(-50% + '+x+'px),calc(-50% + '+y+'px))');}},2400);
+/* Egyptian voice clips embedded in the page — no external files, works offline after load */
+const CLIPS=__CLIPS__;
+function playClip(name,text){
+ statusEl.textContent=text;
+ try{
+  if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;}
+  const a=new Audio(CLIPS[name]);currentAudio=a;
+  a.onplay=()=>face.classList.add('speaking');
+  a.onended=a.onerror=()=>face.classList.remove('speaking');
+  const p=a.play();if(p&&p.catch)p.catch(()=>{face.classList.add('speaking');setTimeout(()=>face.classList.remove('speaking'),1800);});
+ }catch(e){face.classList.add('speaking');setTimeout(()=>face.classList.remove('speaking'),1800);}
+}
+const lines={happy:'أنا مبسوط أوي النهاردة يا عبدالسلام',love:'وأنا كمان بحبك يا عبدالسلام',thinking:'ثانية واحدة… بفكّر',sleeping:'حاضر، هنام. صحّيني لما تحتاجني',awake:'صحيت يا عبدالسلام، أنا معاك',hello:'أهلاً يا عبدالسلام، أنا ونيس، صاحبك ومعاك على طول',fine:'أنا تمام، إنت عامل إيه في المذاكرة؟',listening:'سامعك… اتكلم'};
+function doCmd(cmd){
+ const now=Date.now();if(cmd===lastCmd&&now-lastCmdAt<3500)return;lastCmd=cmd;lastCmdAt=now;
+ if(cmd==='sleeping'){setState('sleeping');playClip('sleeping',lines.sleeping);}
+ else if(cmd==='awake'){setState('awake');playClip('awake',lines.awake);}
+ else if(cmd==='love'){setState('love');playClip('love',lines.love);setTimeout(()=>{if(state==='love')setState('awake','أنا معاك يا عبدالسلام')},3500);}
+ else if(cmd==='fine'){setState('happy');playClip('fine',lines.fine);setTimeout(()=>{if(state==='happy')setState('awake','أنا معاك يا عبدالسلام')},4000);}
+ else if(cmd==='hello'){helloDone=true;setState('happy');playClip('hello',lines.hello);setTimeout(()=>{if(state==='happy')setState('awake','أنا معاك يا عبدالسلام')},5000);}
+ else if(cmd==='happy'){setState('happy');playClip('happy',lines.happy);setTimeout(()=>{if(state==='happy')setState('awake','أنا معاك يا عبدالسلام')},4000);}
+ else{setState('thinking');playClip('thinking',lines.thinking);setTimeout(()=>{if(state==='thinking')setState('awake','أنا معاك يا عبدالسلام')},3000);}
+}
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();doCmd(b.dataset.s);}));
+face.addEventListener('click',()=>{startListening();doCmd(state==='sleeping'?'awake':(helloDone?'happy':'hello'));});
+document.getElementById('fs').addEventListener('click',e=>{e.stopPropagation();if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();});
+/* Always listening — no button. Starts on load; if the browser needs a
+   permission gesture first, the first tap anywhere starts it and it keeps
+   restarting itself after every phrase. */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,listening=false,listenBlocked=false;
+function handleSpeech(t){
+ t=(t||'').trim();if(!t)return;
+ if(/نام|نوم|اسكت/.test(t))doCmd('sleeping');
+ else if(/اصح|صحي|قوم/.test(t))doCmd('awake');
+ else if(/بحبك|حبك/.test(t))doCmd('love');
+ else if(/ازيك|عامل ايه|عامل إيه|أخبارك|اخبارك/.test(t))doCmd('fine');
+ else if(/ونيس|سلام|أهلا|اهلا|هاي/.test(t))doCmd('hello');
+ else if(/مبسوط|فرحان/.test(t))doCmd('happy');
+ else if(state!=='sleeping')doCmd('thinking');
+}
+function startListening(){
+ if(!SR){listenTxt.textContent='السماع مش متاح في المتصفح ده — دوس عليّا';return;}
+ if(listening||listenBlocked)return;
+ try{
+  rec=new SR();rec.lang='ar-EG';rec.continuous=true;rec.interimResults=false;rec.maxAlternatives=1;
+  rec.onstart=()=>{listening=true;listenTxt.textContent='بيسمع… كلّمني';};
+  rec.onresult=ev=>{for(let i=ev.resultIndex;i<ev.results.length;i++){if(ev.results[i].isFinal)handleSpeech(ev.results[i][0].transcript);}};
+  rec.onerror=ev=>{
+   listening=false;
+   if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){listenBlocked=true;listenTxt.textContent='دوس أي مكان مرة واحدة عشان أسمح بالمايك';}
+  };
+  rec.onend=()=>{listening=false;if(!listenBlocked)setTimeout(startListening,600);};
+  rec.start();
+ }catch(e){listening=false;setTimeout(startListening,1500);}
+}
+document.addEventListener('pointerdown',()=>{if(listenBlocked){listenBlocked=false;}startListening();wake();},{passive:true});
+startListening();
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});}
+tick();setInterval(tick,20000);
+if(navigator.getBattery)navigator.getBattery().then(b=>{const up=()=>document.getElementById('batt').textContent=(b.charging?'⚡ ':'🔋 ')+Math.round(b.level*100)+'%';up();b.onlevelchange=b.onchargingchange=up;});
+async function wake(){try{if('wakeLock' in navigator)await navigator.wakeLock.request('screen');}catch(e){}}
+wake();document.addEventListener('visibilitychange',()=>{if(!document.hidden){wake();startListening();}});
+armIdle();
+</script></body></html>

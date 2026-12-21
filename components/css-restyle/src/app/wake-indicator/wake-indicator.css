@@ -1,0 +1,72 @@
+.wake-indicator-surface {
+  align-items: flex-start;
+  background: transparent;
+  display: flex;
+  height: 100vh;
+  justify-content: center;
+  padding-top: 5px;
+  pointer-events: none;
+  width: 100vw;
+}
+
+.wake-indicator-light {
+  backdrop-filter: blur(20px) saturate(1.2);
+  /* Selena brand: gold glow (was purple). Light mode uses Gold Deep so the
+     light stays visible on Warm Ivory. */
+  background: rgba(169, 120, 32, 0.62);
+  border: 1px solid rgba(221, 179, 63, 0.82);
+  border-radius: 999px;
+  box-shadow:
+    0 0 10px rgba(169, 120, 32, 0.7),
+    0 0 24px rgba(221, 179, 63, 0.48);
+  height: 28px;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 500ms ease-out,
+    transform 500ms ease-out;
+  width: 120px;
+}
+
+/* Dark mode: brighter gold glow on Obsidian. */
+:root.dark .wake-indicator-light {
+  background: rgba(221, 179, 63, 0.62);
+  border: 1px solid rgba(244, 222, 138, 0.82);
+  box-shadow:
+    0 0 10px rgba(221, 179, 63, 0.7),
+    0 0 24px rgba(244, 222, 138, 0.48);
+}
+
+.wake-indicator-surface[data-state='detected'] .wake-indicator-light {
+  animation: wake-indicator-breathe 2.5s ease-in-out infinite;
+}
+
+.wake-indicator-surface[data-state='capturing'] .wake-indicator-light {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes wake-indicator-breathe {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: scale(0.96);
+  }
+
+  50% {
+    opacity: 0.94;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wake-indicator-light {
+    transition: opacity 200ms ease-out;
+  }
+
+  .wake-indicator-surface[data-state='detected'] .wake-indicator-light {
+    animation: none;
+    opacity: 0.72;
+    transform: scale(1);
+  }
+}

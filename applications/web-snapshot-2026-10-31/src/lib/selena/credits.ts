@@ -1,0 +1,831 @@
+// ═══════════════════════════════════════════════════════════════════
+// Credits / Quota pipeline (أمر المالك نقاط ١٧-١٨ + ٣٤) —
+// authorize → reserve(consume ذري) → execute → settle → ledger/usage.
+//
+// المصادر الحقيقية (لا اختراع تسعير):
+//   • الحصص اليومية/الأسبوعية: محرك حصص المنصة (dashboard REST
+//     /api/abdelsalam/quota/check + /consume — استهلاك ذري يرفض
+//     التجاوز بدون كتابة). الأنواع: chat_paid | chat_free | work |
+//     image | doc. حدود قابلة للتعديل أدمنيًا من المنصة نفسها.
+//   • الكريدتس (القيمة المالية): رصيد المحفظة من
+//     /api/abdelsalam/quota (credits.balance) — نفس عقد المنصة:
+//     موديل مدفوع + رصيد ≤ 0 → 402 type=credits_exhausted.
+//   • الإجراءات اللي محرك المنصة ما بيغطيهاش (tts/asr/vision/search/
+//     web_read/sandbox/live_voice): حصص يومية محلية عدّاد صفوف
+//     CreditUsage بنفس الجدول — قابلة للتعديل أدمنيًا بمفاتيح
+//     quota.local.* في جدول Setting.
+//
+// الفصل الصريح (نقطة ١٨): Daily quota ≠ Credits ≠ Entitlement —
+// تلات فحوص منفصلة، وكل واحد له سبب رفض وكود HTTP مختلف:
+//   entitlement → 403 · credits → 402 (credits_exhausted) · quota → 429
+// ═══════════════════════════════════════════════════════════════════
+import type { PlatformUser } from "./types";
+import type { NextRequest } from "next/server";
+import { db } from "@/lib/db";
+import { gatewayCall } from "./gateway";
+import { isProdBackend } from "./llm";
+
+export type QuotaKind = "chat_paid" | "chat_free" | "work" | "image" | "doc";
+
+export type BillableAction =
+  | "chat"
+  | "chat_paid_model"
+  | "work"
+  | "image"
+  | "doc"
+  | "vision"
+  | "tts"
+  | "asr"
+  | "search"
+  | "web_read"
+  | "sandbox"
+  | "live_voice";
+
+// الأفعال المغطاة بمحرك حصص المنصة (الباقي حصص محلية)
+const PLATFORM_KIND: Partial<Record<BillableAction, QuotaKind>> = {
+  chat: "chat_free",
+  chat_paid_model: "chat_paid",
+  work: "work",
+  image: "image",
+  doc: "doc",
+};
+
+// ── الحصص المحلية (افتراضات متحفظة — أدمن يعدلها من Setting) ──
+const LOCAL_DEFAULTS: Record<string, number> = {
+  "quota.local.tts.per_day": 60,
+  "quota.local.asr.per_day": 60,
+  "quota.local.vision.per_day": 40,
+  "quota.local.search.per_day": 60,
+  "quota.local.web_read.per_day": 60,
+  "quota.local.sandbox.per_day": 12,
+  "quota.local.live_voice.per_day": 90,
+  // (WORK-DAILY 2026-10-06 · أمر المالك) المستخدمون الجدد (مجاني):
+  // «الشغل» مرة واحدة يوميًا — قابل للتعديل أدمنيًا من Setting.
+  "quota.local.work.per_day": 5,
+};
+
+// ── Entitlement (نقطة ١٨ — فحص مستقل) ──
+// الأفعال المقيّدة بالباقة. كل قائمة قابلة للتعديل أدمنيًا من Setting
+// بمفتاح entitlement.<action>.minPlan (free | plus | pro | ultra).
+const ENTITLEMENT_DEFAULTS: Record<string, string> = {
+  "entitlement.chat_paid_model.minPlan": "plus",
+  "entitlement.live_voice.minPlan": "free", // الوضع الحي: الباقات التجريبية بتضيفه للمجانية — قابل للتعديل أدمنيًا
+  "entitlement.sandbox.minPlan": "free",
+  "entitlement.work.minPlan": "free",
+};
+
+const PLAN_RANK: Record<string, number> = { free: 0, sid: 0, plus: 1, pro: 2, ultra: 3, boss: 4, team: 2 };
+
+// ═══ WELCOME-50 (أمر المالك 2026-10-19): «اعمل لأي مستخدم يدخل المنصة
+// ٥٠ رسالة ترحيبية — مفيش عليها أي ليمت أو قيود إلا إرسال الملفات بس» ═══
+// كل مستخدم له ٥٠ رسالة ترحيبية (شات/سريع/شغل): بلا فحص باقة (entitlement)
+// وبلا محفظة (credits) وبلا حصص (منصة/محلية) وبلا فاصل انتظار — الاستثناء
+// الوحيد: إرسال الملفات (doc/المرفقات) بيتشد عليه كل البوابات زي ما هو.
+// العدّ = صفوف CreditUsage بمؤشر detail="welcome" — بيبدأ من الصفر عند
+// التنشيط فكل مستخدم (جديد أو قديم) بياخد الخمسين كاملة مرة واحدة.
+export const WELCOME_MESSAGES = 50;
+const WELCOME_ACTIONS: BillableAction[] = ["chat", "chat_paid_model", "work"];
+
+export async function welcomeUsed(uid: string): Promise<number> {
+  if (!uid) return 0;
+  try {
+    return await db.creditUsage.count({
+      where: {
+        userId: uid,
+        action: { in: WELCOME_ACTIONS },
+        detail: "welcome",
+        status: { in: ["executed", "succeeded", "failed"] },
+      },
+    });
+  } catch {
+    return 0; // fail-open — الترحيب ما يتحجبش بخطأ عدّ
+  }
+}
+
+/** المتبقي من الرسايل الترحيبية للمستخدم (٥٠ → 0) */
+export async function welcomeRemaining(uid: string): Promise<number> {
+  return Math.max(0, WELCOME_MESSAGES - (await welcomeUsed(uid)));
+}
+
+async function settingValue(key: string): Promise<string | null> {
+  try {
+    const row = await db.setting.findUnique({ where: { key } });
+    return row?.value ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function planAtLeast(plan: string, minPlan: string): boolean {
+  return (PLAN_RANK[plan] ?? 0) >= (PLAN_RANK[minPlan] ?? 0);
+}
+
+async function entitlementCheck(user: PlatformUser, action: BillableAction): Promise<{ ok: boolean; minPlan: string; reasonAr?: string }> {
+  // الأدمن/السوبر أدمن: إعفاء كامل (نفس سلوك المنصة)
+  if (user.role === "admin" || user.role === "superadmin") return { ok: true, minPlan: "" };
+  const def = ENTITLEMENT_DEFAULTS[`entitlement.${action}.minPlan`];
+  if (!def) return { ok: true, minPlan: "" };
+  const minPlan = (await settingValue(`entitlement.${action}.minPlan`)) ?? def;
+  const ok = planAtLeast(user.plan ?? "free", minPlan);
+  return {
+    ok,
+    minPlan,
+    reasonAr: ok ? undefined : `الميزة دي باقتك الحالية مش بتشملها — أدنى باقة: ${minPlan}`,
+  };
+}
+
+// ── Credits (نقطة ١٨ — فحص مستقل تاني) ──
+// عقد المنصة: رصيد ≤ 0 + فعل مدفوع → 402 credits_exhausted.
+// الرصيد من /api/abdelsalam/quota (resolveUser بيجيبه مع كل طلب) —
+// null = غير معروف (المنصة ما رجعتش رصيد) → مفيش رفض ببناءً على مجهول
+// (نفس fail-open بتاع المنصة) لكن بيتسجل في الاستخدام للمراجعة.
+export function creditsGate(user: PlatformUser): { ok: boolean; balance: number | null } {
+  if (user.role === "admin" || user.role === "superadmin") return { ok: true, balance: null };
+  const bal = typeof user.credits === "number" ? user.credits : null;
+  if (bal == null) return { ok: true, balance: null };
+  return { ok: bal > 0, balance: bal };
+}
+
+// ── حصص المنصة (check + consume ذري) ──
+interface QuotaState {
+  allowed: boolean;
+  used?: number;
+  limit?: number;
+  remaining?: number;
+  period?: string;
+}
+
+async function platformQuota(
+  cookie: string,
+  kind: QuotaKind,
+  n: number,
+  mode: "check" | "consume"
+): Promise<QuotaState | null> {
+  // السندبوكس (معاينة بلا داشبورد): مفيش فرض حصص منصة — بيتسجل بصدق.
+  if (!isProdBackend()) return null;
+  try {
+    const res = await gatewayCall(
+      "dashboard",
+      `/api/abdelsalam/quota/${mode}`,
+      "POST",
+      { kind, n },
+      undefined,
+      cookie
+    );
+    // fail-open مطابق لسياسة المنصة نفسها (محرك الحصص معطل/مسار غايب
+    // → المفتاح يتسقط): لو المسار مش موجود (404) أو رد غير صالح →
+    // null (مفيش فرض) — لكن رد صالح بـallowed:false = رفض حقيقي.
+    // (drift الإنتاج: الداشبورد الحالي أقدم ومفيهوش مسارات محرك الحصص
+    // — استرجاعها في مرحلة الداشبورد هي اللي بيفعّل الفرض الكامل)
+    if (res.status === 404 || res.status === 405 || res.status === 503) return null;
+    const d = (res.data ?? {}) as Record<string, unknown>;
+    if (typeof d.allowed !== "boolean") return null;
+    return {
+      allowed: d.allowed === true,
+      used: typeof d.used === "number" ? d.used : undefined,
+      limit: typeof d.limit === "number" ? d.limit : undefined,
+      remaining: typeof d.remaining === "number" ? d.remaining : undefined,
+      period: typeof d.period === "string" ? d.period : undefined,
+    };
+  } catch {
+    // فشل النداء: fail-open (مثل المنصة) لكن مسجل عبر القيمة null
+    return null;
+  }
+}
+
+// ── الحصص المحلية (عدّاد صفوف CreditUsage لليوم بتوقيت القاهرة) ──
+// نافذة اليوم القاهري محسوبة بـUTC صح: يوم القاهرة X يبدأ من
+// 21:00 UTC ليوم X-1 وينتهي 21:00 UTC ليوم X (UTC+3 ثابت).
+// (إصلاح FIX-C2-OPS: الحساب القديم كان بيبني حدود UTC من مفتاح يوم
+// القاهرة فكان بيعمل ثغرة ~٣ ساعات/يوم)
+function cairoDayWindow(now = new Date()): { start: Date; end: Date } {
+  const shifted = new Date(now.getTime() + 3 * 3600_000); // "الآن" بتوقيت القاهرة
+  const cairoMidnightUtc = Date.UTC(shifted.getUTCFullYear(), shifted.getUTCMonth(), shifted.getUTCDate());
+  return {
+    start: new Date(cairoMidnightUtc - 3 * 3600_000),
+    end: new Date(cairoMidnightUtc + 24 * 3600_000 - 3 * 3600_000),
+  };
+}
+
+export async function localQuotaUsed(uid: string, action: BillableAction): Promise<number> {
+  try {
+    const { start, end } = cairoDayWindow();
+    return await db.creditUsage.count({
+      where: {
+        userId: uid,
+        action,
+        // الصف بيتحسب في الحصة لما يكون اتخصم فعلًا: executed (شغال/اتخصم)
+        // أو succeeded/failed (اتقفل بالتسوية) — المرفوضات (denied_*)
+        // ما بتهاجمش حصة. (إصلاح FIX-C2-OPS: كانت بتستبعد succeeded
+        // فالتسوية بالـsweep كانت بتفرغ العدّاد)
+        status: { in: ["executed", "succeeded", "failed"] },
+        createdAt: { gte: start, lt: end },
+      },
+    });
+  } catch {
+    return 0;
+  }
+}
+
+async function localQuotaLimit(action: BillableAction): Promise<number> {
+  const key = `quota.local.${action === "chat_paid_model" ? "chat_paid" : action}.per_day`;
+  const def = LOCAL_DEFAULTS[`${key}`] ?? LOCAL_DEFAULTS[`quota.local.${action}.per_day`] ?? 0;
+  const raw = await settingValue(`${key}`);
+  const n = raw != null ? Number(raw) : NaN;
+  return Number.isFinite(n) && n >= 0 ? n : def;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// authorizeBillable — الفحوص التلاتة المنفصلة (entitlement →
+// credits → quota) مع تسجيل صف الاستخدام الأولي (denied_* أو
+// allowed) — يرجع كود/نوع الرفض بعقد HTTP موحّد:
+//   403 entitlement · 402 credits_exhausted · 429 quota_exceeded
+// ═══════════════════════════════════════════════════════════════
+export interface AuthorizeInput {
+  user: PlatformUser;
+  req: NextRequest;
+  action: BillableAction;
+  /** عدد الوحدات (رسائل/صور/مرفقات) — افتراضي 1 */
+  n?: number;
+  /** مرجع التنفيذ (رسالة/مهمة) للتسوية بعدين */
+  refId?: string;
+}
+
+export interface AuthorizeOutcome {
+  ok: boolean;
+  httpStatus?: number;
+  errorType?: string;
+  messageAr?: string;
+  quota?: { used?: number; limit?: number; remaining?: number; period?: string; source: "platform" | "local" | "none" | "welcome" };
+  creditsBalance?: number | null;
+  usageId?: string;
+  /** WELCOME-50 — الدور ده رسالة ترحيبية (بلا بوابات) */
+  welcome?: boolean;
+}
+
+export async function authorizeBillable(input: AuthorizeInput): Promise<AuthorizeOutcome> {
+  const { user, req, action } = input;
+  const n = Math.max(1, Math.min(Number(input.n) || 1, 50));
+  const uid = user.authenticated && user.userId ? String(user.userId) : "dev";
+  const cookie = req.headers.get("cookie") ?? "";
+  const isAdmin = user.role === "admin" || user.role === "superadmin";
+
+  // (0) WELCOME-50 — الرسايل الترحيبية بلا أي بوابات: لا باقة ولا محفظة
+  // ولا حصص. doc (الملفات) مش ضمن أفعال الترحيب فبوابات الملفات كاملة.
+  if (
+    !isAdmin &&
+    WELCOME_ACTIONS.includes(action) &&
+    (await welcomeRemaining(uid)) > 0
+  ) {
+    return { ok: true, quota: { source: "welcome" }, creditsBalance: null, welcome: true };
+  }
+
+  // (1) entitlement
+  const ent = await entitlementCheck(user, action);
+  if (!ent.ok) {
+    const usageId = await recordUsage({
+      userId: uid,
+      action,
+      status: "denied_entitlement",
+      detail: `minPlan=${ent.minPlan} plan=${user.plan}`,
+    });
+    return {
+      ok: false,
+      httpStatus: 403,
+      errorType: "entitlement_required",
+      messageAr: ent.reasonAr ?? "باقتك ما بتشملش الميزة دي",
+      usageId,
+    };
+  }
+
+  // (2) credits — الوضع الحي بس (تكلفة صوت حقيقية لكل استخدام)
+  // ROOYA-FLAT (أمر المالك 2026-10-19): الشات/الشغل شغالين باشتراك رؤية
+  // الشهري الثابت (٢٠٠٠ج · ٢٠٠ طلب/دقيقة) — محفظة الكريدتس مبقتش معناها
+  // لأي رسالة شات فمفيش 402 credits_exhausted علي الشات خالص (نفس قرار
+  // تعطيل بوابة المحفظة في هيرمس — selena_credits.gate_credits_submit).
+  const CREDIT_GATED: BillableAction[] = ["live_voice"];
+  let creditsBalance: number | null = null;
+  if (CREDIT_GATED.includes(action) && !isAdmin) {
+    const gate = creditsGate(user);
+    creditsBalance = gate.balance;
+    if (!gate.ok) {
+      const usageId = await recordUsage({
+        userId: uid,
+        action,
+        status: "denied_credits",
+        creditsBalance: gate.balance ?? 0,
+        detail: "wallet <= 0",
+      });
+      return {
+        ok: false,
+        httpStatus: 402,
+        errorType: "credits_exhausted",
+        messageAr: "رصيد الكريدتس خلص — جدّد خطتك أو اطلب شحن من الإدارة",
+        creditsBalance: gate.balance,
+        usageId,
+      };
+    }
+  }
+
+  // (3) quota — منصة أو محلية
+  const platformKind = PLATFORM_KIND[action] ?? null;
+  if (platformKind) {
+    const state = await platformQuota(cookie, platformKind, n, "check");
+    if (state && !state.allowed) {
+      const usageId = await recordUsage({
+        userId: uid,
+        action,
+        status: "denied_quota",
+        quotaKind: platformKind,
+        quotaUsed: state.used ?? 0,
+        quotaLimit: state.limit ?? 0,
+        creditsBalance,
+        detail: `platform ${platformKind} period=${state.period ?? "?"}`,
+      });
+      return {
+        ok: false,
+        httpStatus: 429,
+        errorType: "quota_exceeded",
+        messageAr: `الحصة اليومية خلصت (${state.used ?? "?"}/${state.limit ?? "?"}) — بتتجدد بكره`,
+        quota: { ...state, source: "platform" },
+        creditsBalance,
+        usageId,
+      };
+    }
+    // (WORK-DAILY 2026-10-06 · أمر المالك) «الشغل» مرة واحدة يوميًا
+    // للمستخدمين الجدد (باقة مجانية): سقف يومي محلي فوق حصة المنصة
+    // الأسبوعية — الحد قابل للتعديل أدمنيًا: quota.local.work.per_day
+    if (action === "work" && !isAdmin && (user.plan ?? "free") === "free") {
+      const dailyLimit = await localQuotaLimit("work");
+      if (dailyLimit > 0) {
+        const usedToday = await localQuotaUsed(uid, "work");
+        if (usedToday + n > dailyLimit) {
+          const usageId = await recordUsage({
+            userId: uid,
+            action,
+            status: "denied_quota",
+            quotaKind: null,
+            quotaUsed: usedToday,
+            quotaLimit: dailyLimit,
+            creditsBalance,
+            detail: "local work daily cap",
+          });
+          return {
+            ok: false,
+            httpStatus: 429,
+            errorType: "quota_exceeded",
+            messageAr: `«الشغل» متاح ${dailyLimit} مرات في اليوم (${usedToday}/${dailyLimit}) — جرّب بكره`,
+            quota: { used: usedToday, limit: dailyLimit, remaining: Math.max(0, dailyLimit - usedToday), source: "local" },
+            creditsBalance,
+            usageId,
+          };
+        }
+      }
+    }
+    return {
+      ok: true,
+      quota: state ? { ...state, source: "platform" } : { source: "none" },
+      creditsBalance,
+    };
+  }
+
+  // محلية
+  if (!isAdmin) {
+    const limit = await localQuotaLimit(action);
+    if (limit > 0) {
+      const used = await localQuotaUsed(uid, action);
+      if (used + n > limit) {
+        const usageId = await recordUsage({
+          userId: uid,
+          action,
+          status: "denied_quota",
+          quotaKind: null,
+          quotaUsed: used,
+          quotaLimit: limit,
+          creditsBalance,
+          detail: `local ${action}`,
+        });
+        return {
+          ok: false,
+          httpStatus: 429,
+          errorType: "quota_exceeded",
+          messageAr: `وصلت الحد اليومي للميزة دي (${used}/${limit}) — جرّب بكرة`,
+          quota: { used, limit, remaining: Math.max(0, limit - used), source: "local" },
+          creditsBalance,
+          usageId,
+        };
+      }
+    }
+  }
+  return { ok: true, quota: { source: "local" }, creditsBalance };
+}
+
+// ═══════════════════════════════════════════════════════════════
+// reserveBillable — الخصم الذري قبل التنفيذ (reservation):
+// للأنواع المنصة: consume ذري (يرفض بدون كتابة لو هيتجاوز).
+// للمحلية: تحويل صف الاستخدام لـ executed (العدّاد نفسه).
+// ═══════════════════════════════════════════════════════════════
+export async function reserveBillable(input: AuthorizeInput): Promise<AuthorizeOutcome & { usageId?: string }> {
+  const { user, req, action } = input;
+  const n = Math.max(1, Math.min(Number(input.n) || 1, 50));
+  const uid = user.authenticated && user.userId ? String(user.userId) : "dev";
+  const cookie = req.headers.get("cookie") ?? "";
+  const isAdmin = user.role === "admin" || user.role === "superadmin";
+
+  // authorize أولًا (تلات فحوص)
+  const auth = await authorizeBillable(input);
+  if (!auth.ok) return auth;
+
+  // WELCOME-50 — الرسالة الترحيبية: بلا خصم حصص أصلًا (لا منصة ولا
+  // محلي) — بتتسجل صف executed بمؤشر detail="welcome" وهو نفسه عدّاد
+  // الترحيب، فبلا أي أثر علي الحصص اليومية العادية.
+  if (auth.welcome) {
+    const usageId = await recordUsage({
+      userId: uid,
+      action,
+      status: "executed",
+      quotaKind: null,
+      quotaCharged: 0,
+      refId: input.refId,
+      creditsBalance: null,
+      detail: "welcome",
+    });
+    return { ...auth, usageId };
+  }
+
+  const platformKind = PLATFORM_KIND[action] ?? null;
+  if (platformKind && isProdBackend() && !isAdmin) {
+    // الخصم الذري من المنصة — لو رفض (سباق مع طلب تاني) → 429.
+    // لو المسار معطل/غايب (drift) → fail-open زي المنصة نفسها، والصف
+    // بيتسجل بصدق quotaCharged=0 + سبب (مفيش خصم وهمي).
+    const consumed = await platformQuota(cookie, platformKind, n, "consume");
+    if (consumed && !consumed.allowed) {
+      const usageId = await recordUsage({
+        userId: uid,
+        action,
+        status: "denied_quota",
+        quotaKind: platformKind,
+        quotaUsed: consumed.used ?? 0,
+        quotaLimit: consumed.limit ?? 0,
+        detail: `platform-race ${platformKind}`,
+      });
+      return {
+        ok: false,
+        httpStatus: 429,
+        errorType: "quota_exceeded",
+        messageAr: "الحصة اليومية خلصت — بتتجدد بكره",
+        quota: { ...consumed, source: "platform" },
+        usageId,
+      };
+    }
+    const usageId = await recordUsage({
+      userId: uid,
+      action,
+      status: "executed",
+      quotaKind: platformKind,
+      quotaCharged: consumed ? n : 0,
+      refId: input.refId,
+      creditsBalance: auth.creditsBalance,
+      detail: consumed ? undefined : "platform-quota-unavailable (fail-open)",
+    });
+    return { ...auth, usageId };
+  }
+
+  // محلية / سندبوكس: سجل التنفيذ (العدّاد المحلي = صفوف executed)
+  const usageId = await recordUsage({
+    userId: uid,
+    action,
+    status: "executed",
+    quotaKind: platformKind,
+    quotaCharged: platformKind ? n : 0,
+    refId: input.refId,
+    creditsBalance: auth.creditsBalance,
+  });
+  return { ...auth, usageId };
+}
+
+// ═══════════════════════════════════════════════════════════════
+// V32 — AI Capability Parity: حجز الحصة لأدوات الوكيلة نفسها.
+// نفس التلات فحوص + نفس صفوف CreditUsage + نفس العدّاد المحلي اللي
+// بتستخدمه مسارات المستخدم — الأداة اللي بتناديها الوكيلة جوه الدور
+// بتدفع من نفس الحصة اليومية اللي بيدفع منها زرار الواجهة.
+// (V31 كان فيها ثغرة: image_generate/web_search/web_read/vision_describe
+// من جوه الشات كانت بتعدي بلا أي حجز — دي الإصلاح الجذري.)
+// الفرق الوحيد عن المسار: مفيش NextRequest — الباقة/الدور بيتوصلا من
+// سياق الدور، وحصص المنصة بتتحاول بالكوكي لو موجود (المهام المجدولة
+// بلا كوكي → fail-open موثق بصدق quotaCharged=0).
+// ═══════════════════════════════════════════════════════════════
+export interface ToolBillingUser {
+  userId: string;
+  plan?: string | null;
+  role?: string | null;
+  credits?: number | null;
+}
+
+export async function reserveToolUsage(opts: {
+  user: ToolBillingUser;
+  action: BillableAction;
+  n?: number;
+  cookie?: string;
+  refId?: string;
+}): Promise<AuthorizeOutcome & { usageId?: string }> {
+  const n = Math.max(1, Math.min(Number(opts.n) || 1, 50));
+  const uid = String(opts.user.userId || "dev").slice(0, 64);
+  const cookie = opts.cookie ?? "";
+  const isAdmin = opts.user.role === "admin" || opts.user.role === "superadmin";
+  const pseudo: PlatformUser = {
+    authenticated: true,
+    userId: uid,
+    displayName: "",
+    role: String(opts.user.role ?? "user"),
+    plan: String(opts.user.plan ?? "free"),
+    paying: false,
+    credits: typeof opts.user.credits === "number" ? opts.user.credits : null,
+  } as unknown as PlatformUser;
+
+  // (1) entitlement — نفس الجدول الأدمني
+  const ent = await entitlementCheck(pseudo, opts.action);
+  if (!ent.ok) {
+    const usageId = await recordUsage({
+      userId: uid,
+      action: opts.action,
+      status: "denied_entitlement",
+      detail: `tool minPlan=${ent.minPlan} plan=${pseudo.plan}`,
+    });
+    return {
+      ok: false,
+      httpStatus: 403,
+      errorType: "entitlement_required",
+      messageAr: ent.reasonAr ?? "باقتك ما بتشملش الميزة دي",
+      usageId,
+    };
+  }
+
+  // (2) credits — الوضع الحي بس (ROOYA-FLAT: محفظة الشات متعطلة —
+  // نفس قرار authorizeBillable أعلاه؛ أدوات الوكيلة مش رسايل ترحيبية)
+  const CREDIT_GATED: BillableAction[] = ["live_voice"];
+  let creditsBalance: number | null = null;
+  if (CREDIT_GATED.includes(opts.action) && !isAdmin) {
+    const bal = typeof pseudo.credits === "number" ? pseudo.credits : null;
+    creditsBalance = bal;
+    if (bal != null && bal <= 0) {
+      const usageId = await recordUsage({
+        userId: uid,
+        action: opts.action,
+        status: "denied_credits",
+        creditsBalance: bal,
+        detail: "tool wallet <= 0",
+      });
+      return {
+        ok: false,
+        httpStatus: 402,
+        errorType: "credits_exhausted",
+        messageAr: "رصيد الكريدتس خلص — جدّد خطتك أو اطلب شحن من الإدارة",
+        creditsBalance: bal,
+        usageId,
+      };
+    }
+  }
+
+  // (3) quota — منصة (بالإنتاج + كوكي) أو محلية (عدّاد صفوف CreditUsage)
+  const platformKind = PLATFORM_KIND[opts.action] ?? null;
+  if (platformKind && isProdBackend() && cookie) {
+    const state = await platformQuota(cookie, platformKind, n, "check");
+    if (state && !state.allowed) {
+      const usageId = await recordUsage({
+        userId: uid,
+        action: opts.action,
+        status: "denied_quota",
+        quotaKind: platformKind,
+        quotaUsed: state.used ?? 0,
+        quotaLimit: state.limit ?? 0,
+        creditsBalance,
+        detail: `tool platform ${platformKind}`,
+      });
+      return {
+        ok: false,
+        httpStatus: 429,
+        errorType: "quota_exceeded",
+        messageAr: `الحصة اليومية خلصت (${state.used ?? "?"}/${state.limit ?? "?"}) — بتتجدد بكره`,
+        quota: { ...state, source: "platform" },
+        creditsBalance,
+        usageId,
+      };
+    }
+    const consumed = await platformQuota(cookie, platformKind, n, "consume");
+    if (consumed && !consumed.allowed) {
+      const usageId = await recordUsage({
+        userId: uid,
+        action: opts.action,
+        status: "denied_quota",
+        quotaKind: platformKind,
+        quotaUsed: consumed.used ?? 0,
+        quotaLimit: consumed.limit ?? 0,
+        detail: `tool platform-race ${platformKind}`,
+      });
+      return {
+        ok: false,
+        httpStatus: 429,
+        errorType: "quota_exceeded",
+        messageAr: "الحصة اليومية خلصت — بتتجدد بكره",
+        quota: { ...consumed, source: "platform" },
+        usageId,
+      };
+    }
+    const usageId = await recordUsage({
+      userId: uid,
+      action: opts.action,
+      status: "executed",
+      quotaKind: platformKind,
+      quotaCharged: consumed ? n : 0,
+      refId: opts.refId,
+      creditsBalance,
+      detail: consumed ? undefined : "tool platform-quota-no-cookie (fail-open موثق)",
+    });
+    return { ok: true, quota: { source: "platform" }, creditsBalance, usageId };
+  }
+  if (platformKind && isProdBackend() && !cookie) {
+    // مهمة مجدولة بلا كوكي: الصف بيتسجل بصدق بلا خصم منصة (fail-open)
+    const usageId = await recordUsage({
+      userId: uid,
+      action: opts.action,
+      status: "executed",
+      quotaKind: platformKind,
+      quotaCharged: 0,
+      refId: opts.refId,
+      creditsBalance,
+      detail: "tool platform-quota-unavailable (no cookie — fail-open موثق)",
+    });
+    return { ok: true, quota: { source: "none" }, creditsBalance, usageId };
+  }
+
+  // محلية (tts/asr/vision/search/web_read/sandbox/live_voice): نفس العدّاد
+  if (!isAdmin) {
+    const limit = await localQuotaLimit(opts.action);
+    if (limit > 0) {
+      const used = await localQuotaUsed(uid, opts.action);
+      if (used + n > limit) {
+        const usageId = await recordUsage({
+          userId: uid,
+          action: opts.action,
+          status: "denied_quota",
+          quotaKind: null,
+          quotaUsed: used,
+          quotaLimit: limit,
+          creditsBalance,
+          detail: `tool local ${opts.action}`,
+        });
+        return {
+          ok: false,
+          httpStatus: 429,
+          errorType: "quota_exceeded",
+          messageAr: `وصلت الحد اليومي للميزة دي (${used}/${limit}) — جرّب بكرة`,
+          quota: { used, limit, remaining: Math.max(0, limit - used), source: "local" },
+          creditsBalance,
+          usageId,
+        };
+      }
+    }
+  }
+  const usageId = await recordUsage({
+    userId: uid,
+    action: opts.action,
+    status: "executed",
+    refId: opts.refId,
+    creditsBalance,
+    detail: "ai-tool",
+  });
+  return { ok: true, quota: { source: "local" }, creditsBalance, usageId };
+}
+
+/** رد نصي موحّد لأدوات الوكيلة عند الرفض (بدل HTTP — النتيجة بترجع للموديل) */
+export function toolDeniedMessageAr(outcome: AuthorizeOutcome): string {
+  return `${outcome.messageAr ?? "مرفوض"}${
+    outcome.quota && typeof outcome.quota.used === "number"
+      ? ` (استهلاك اليوم: ${outcome.quota.used}/${outcome.quota.limit ?? "?"})`
+      : ""
+  }`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// V32 — ملخص استهلاك اليوم (نافذة القاهرة) لأداة account_usage:
+// نفس العدّاد المحلي + نفس الحدود الأدمنية — أرقام حقيقية من CreditUsage.
+// ═══════════════════════════════════════════════════════════════
+export async function localUsageSummary(
+  uid: string
+): Promise<Array<{ action: string; labelAr: string; used: number; limit: number | null }>> {
+  const ACTIONS: Array<{ action: BillableAction; labelAr: string }> = [
+    { action: "tts", labelAr: "تحويل نص لصوت" },
+    { action: "asr", labelAr: "تفريغ الصوت" },
+    { action: "vision", labelAr: "تحليل الصور" },
+    { action: "search", labelAr: "البحث" },
+    { action: "web_read", labelAr: "قراءة الصفحات" },
+    { action: "image", labelAr: "توليد الصور" },
+    { action: "sandbox", labelAr: "الساندبوكس" },
+    { action: "chat", labelAr: "الشات (مجاني)" },
+    { action: "chat_paid_model", labelAr: "الشات (مدفوع)" },
+    { action: "work", labelAr: "مهام الشغل" },
+  ];
+  const out: Array<{ action: string; labelAr: string; used: number; limit: number | null }> = [];
+  for (const a of ACTIONS) {
+    try {
+      const used = await localQuotaUsed(uid, a.action);
+      const limit = await localQuotaLimit(a.action);
+      // الأنواع المنصية (chat/work/image) الحد الحقيقي عند محرك المنصة —
+      // null = بيظهر "∞" مع توضيح إن الحد من محرك المنصة
+      const isPlatformKind = Boolean(PLATFORM_KIND[a.action]);
+      if (used > 0 || !isPlatformKind) {
+        out.push({
+          action: a.action,
+          labelAr: a.labelAr,
+          used,
+          limit: isPlatformKind ? null : limit,
+        });
+      }
+    } catch {
+      // عدّ واحد يفشل مش بيوقف الباقي
+    }
+  }
+  return out;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// settleUsage — التسوية بعد التنفيذ (نجاح/فشل) — المرجع
+// (messageId/taskId) بيتقفل من حالة المصدر الحقيقي. خصم المنصة
+// غير قابل للاسترجاع عبر REST (نفس سلوك مسار الشات بالمنصة نفسها)
+// والفشل بيتسجل بصدق للاسترداد اليدوي/المراجعة.
+// ═══════════════════════════════════════════════════════════════
+export async function settleUsage(
+  usageId: string | undefined,
+  status: "succeeded" | "failed",
+  extra: { errorClass?: string; latencyMs?: number } = {}
+): Promise<void> {
+  if (!usageId) return;
+  try {
+    await db.creditUsage.update({
+      where: { id: usageId },
+      data: {
+        status: status === "failed" ? "failed" : "succeeded",
+        errorClass: extra.errorClass?.slice(0, 80) ?? null,
+        latencyMs: extra.latencyMs ?? null,
+        settledAt: new Date(),
+      },
+    });
+  } catch {
+    // تسوية أفضل-جهد — الصف نفسه هو سجل الاستخدام
+  }
+}
+
+// ── ledger/usage recording (نقطة ٣٤ — مراقبية بدون أسرار) ──
+interface RecordUsageInput {
+  userId: string;
+  action: BillableAction;
+  status: string;
+  quotaKind?: QuotaKind | null;
+  quotaCharged?: number;
+  quotaUsed?: number;
+  quotaLimit?: number;
+  creditsBalance?: number | null;
+  refId?: string;
+  detail?: string;
+}
+async function recordUsage(x: RecordUsageInput): Promise<string | undefined> {
+  try {
+    const row = await db.creditUsage.create({
+      data: {
+        userId: x.userId.slice(0, 64),
+        action: x.action,
+        quotaKind: x.quotaKind ?? null,
+        quotaCharged: x.quotaCharged ?? 0,
+        quotaUsed: x.quotaUsed ?? null,
+        quotaLimit: x.quotaLimit ?? null,
+        creditsBalance: typeof x.creditsBalance === "number" ? x.creditsBalance : null,
+        status: x.status.slice(0, 32),
+        messageId: x.refId?.slice(0, 64) ?? null,
+        detail: x.detail?.slice(0, 200) ?? null,
+      },
+    });
+    return row.id;
+  } catch {
+    return undefined;
+  }
+}
+
+/** رد HTTP موحّد للرفض (عقد المنصة للـ402) */
+export function billingDeniedResponse(outcome: AuthorizeOutcome): {
+  status: number;
+  body: Record<string, unknown>;
+} {
+  return {
+    status: outcome.httpStatus ?? 403,
+    body: {
+      error: {
+        code: outcome.httpStatus ?? 403,
+        type: outcome.errorType ?? "billing_denied",
+        messageAr: outcome.messageAr ?? "مرفوض",
+      },
+      quota: outcome.quota ?? undefined,
+      balance: outcome.creditsBalance ?? undefined,
+    },
+  };
+}
